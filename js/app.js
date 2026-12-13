@@ -1,0 +1,610 @@
+{
+const D = window.DATA, E = window.Engine;
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const hm = d => d ? pad(d.getHours()) + ':' + pad(d.getMinutes()) : '—';
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const FD = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const DIA = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const store = { get(k, d) { try { const v = localStorage.getItem('myp-' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('myp-' + k, JSON.stringify(v)); } catch { } } };
+const SP = Object.fromEntries(D.species.map(s => [s.id, s]));
+const SPOT = Object.fromEntries(D.spots.map(s => [s.id, s]));
+const isFresh = s => s.tipo === 'rio' || s.tipo === 'embalse';
+const COTO = Object.fromEntries((D.cotos || []).map(c => [c.id, c]));
+const ORD = ['Comunidad de Madrid', 'Castilla-La Mancha', 'Castilla y León'];
+const comRank = c => { const i = ORD.indexOf(c); return i < 0 ? 9 : i; };
+const AGUA = { libre: 'Aguas libres', coto: 'Coto', vedado: 'Vedado: prohibido pescar', mixto: 'Libre con tramos acotados o vedados' };
+const PH = D.photos || {};
+const spPhoto = id => PH['sp-' + id] || null;
+const spotPhoto = p => PH['pl-' + p.id] ? Object.assign({ own: true }, PH['pl-' + p.id]) : (p.especies.map(spPhoto).find(Boolean) ? Object.assign({ own: false }, p.especies.map(spPhoto).find(Boolean)) : null);
+const bg = ph => ph ? `background-image:url('${ph.file}')` : '';
+const credit = ph => ph ? `Foto: ${ph.autor} · ${ph.licencia} · Wikimedia Commons` : '';
+let favs = store.get('favs', []), prefs = store.get('prefs', null);
+const safeUrl = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
+const TIPO = { 'mar-costa': 'Costa', 'mar-puerto': 'Puerto', playa: 'Playa', rio: 'Río', embalse: 'Embalse', delta: 'Delta', ria: 'Ría', mar: 'Mar', mixto: 'Mar y estuario' };
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const inSeason = (sp, m) => (sp.temporada_mejor || []).includes(m);
+
+/* ---------- estado ---------- */
+const st = Object.assign({ spot: 'rias-baixas', sp: 'lubina', cond: { presion: 'estable', viento: 12, costa: false, nubes: 30, lluvia: 'no', agua: 'clara' } }, store.get('st', {}));
+if (st.v !== 2) { st.v = 2; st.spot = 'emb_valmayor'; st.sp = 'black_bass'; }
+if (!SPOT[st.spot]) st.spot = 'emb_valmayor'; if (!SP[st.sp]) st.sp = 'black_bass';
+st.date = ymd(today()); st.temp = null;
+if (!st.mode) st.mode = 'real';
+const save = () => store.set('st', { spot: st.spot, sp: st.sp, cond: st.cond, mode: st.mode, v: 2 });
+
+/* ---------- datos reales: Open-Meteo (tiempo, oleaje, temperatura del mar y nivel del mar con marea) ---------- */
+let LIVE = null, liveSrc = '';
+const LW = 'pressure_msl,wind_speed_10m,wind_direction_10m,cloud_cover,precipitation', LM = 'wave_height,wave_direction,sea_surface_temperature,sea_level_height_msl';
+async function getJson(url, ms) { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms); try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(tm); } }
+async function fetchDirect() {
+  const sea = D.spots.filter(x => !isFresh(x)), q = l => 'latitude=' + l.map(x => x.lat).join(',') + '&longitude=' + l.map(x => x.lon).join(',');
+  const [w, m] = await Promise.all([
+    getJson('https://api.open-meteo.com/v1/forecast?' + q(D.spots) + '&hourly=' + LW + '&past_days=2&forecast_days=8&timezone=GMT&timeformat=unixtime', 9000),
+    getJson('https://marine-api.open-meteo.com/v1/marine?' + q(sea) + '&hourly=' + LM + '&past_days=1&forecast_days=8&timezone=GMT&timeformat=unixtime', 9000)]);
+  const out = { updated: Date.now(), spots: {} };
+  D.spots.forEach((x, i) => { const h = w[i].hourly; out.spots[x.id] = { w: { t0: h.time[0], p: h.pressure_msl, ws: h.wind_speed_10m, wd: h.wind_direction_10m, cc: h.cloud_cover, pr: h.precipitation } }; });
+  sea.forEach((x, i) => { const h = m[i]?.hourly; if (h) out.spots[x.id].m = { t0: h.time[0], wh: h.wave_height, wdir: h.wave_direction, sst: h.sea_surface_temperature, sl: h.sea_level_height_msl }; });
+  return out;
+}
+async function loadLive() {
+  setLiveMsg('Cargando datos reales de Open-Meteo…');
+  try { LIVE = await fetchDirect(); liveSrc = 'Open-Meteo en directo, ' + hm(new Date()); }
+  catch { try { LIVE = await getJson('js/live.json', 9000); const u = new Date(LIVE.updated); liveSrc = 'Open-Meteo, copia del ' + u.getDate() + ' ' + MES[u.getMonth()] + ' a las ' + hm(u); } catch { LIVE = null; } }
+  cache.clear(); for (const k in todayScores) delete todayScores[k];
+  if (!LIVE) setLiveMsg('No se pudieron cargar datos reales: usa el modo manual.');
+  route();
+}
+function setLiveMsg(t) { const el = $('#c-live'); if (el) el.textContent = t; }
+// valor de una serie horaria en el instante t (interpolación lineal); null si no hay dato
+function serie(arr, t0, t) { if (!arr) return null; const x = (t / 1000 - t0) / 3600, i = Math.floor(x); if (i < 0 || i + 1 >= arr.length) return null; const a = arr[i], b = arr[i + 1]; if (a == null || b == null) return a ?? b; return a + (b - a) * (x - i); }
+function liveAt(spot, t) {
+  const L = LIVE?.spots?.[spot.id]; if (!L || st.mode !== 'real') return null;
+  const w = L.w, g = (k, tt = t) => serie(w[k], w.t0, +tt); const p = g('p'); if (p == null) return null;
+  const H = 36e5, p3 = g('p', +t - 3 * H); let pmin = p; for (let k = 1; k <= 12; k++) { const v = g('p', +t - k * H); if (v != null) pmin = Math.min(pmin, v); }
+  let rain48 = 0; for (let k = 0; k < 48; k++) rain48 += g('pr', +t - k * H) || 0;
+  const m = L.m, gm = (k, tt = t) => m ? serie(m[k], m.t0, +tt) : null;
+  return { p, trend: p3 == null ? 0 : p - p3, rise12: p - pmin, ws: g('ws'), wd: g('wd'), cc: g('cc'), pr: g('pr'), rain48, wh: gm('wh'), sst: gm('sst'), slAt: tt => gm('sl', tt) };
+}
+function condFrom(spot, x) {
+  const fresh = isFresh(spot);
+  const presion = x.trend <= -1 ? 'bajando' : x.trend >= .8 && x.rise12 >= 4 ? 'post-frente' : x.trend >= 1 ? 'subiendo' : 'estable';
+  const agua = fresh ? (x.rain48 > 40 ? 'turbia' : x.rain48 > 12 ? 'tomada' : 'clara') : ((x.wh ?? 0) > 2 || x.rain48 > 30 ? 'tomada' : 'clara');
+  return { presion, viento: x.ws ?? 10, nubes: x.cc ?? 30, lluvia: x.pr >= 2 ? 'fuerte' : x.pr >= .2 ? 'ligera' : 'no', agua, costa: !fresh && x.wh != null && x.wh >= .6 && x.wh <= 2.5, olas: fresh ? null : x.wh };
+}
+function realTide(spot, x, t) {
+  if (!x || !spot.port || spot.port.range < .5) return null;
+  const H = 36e5, h0 = x.slAt(+t); if (h0 == null) return null;
+  let sum = 0, n = 0, mx = -99, mn = 99;
+  for (let k = -12; k <= 12; k++) { const v = x.slAt(+t + k * H); if (v == null) continue; sum += v; n++; if (Math.abs(k) <= 7) { mx = Math.max(mx, v); mn = Math.min(mn, v); } }
+  const a1 = x.slAt(+t + H / 2), a0 = x.slAt(+t - H / 2); if (a1 == null || a0 == null || n < 12) return null;
+  const a = Math.max(.05, (mx - mn) / 2), spring = Math.max(0, Math.min(1, (2 * a / spot.port.range - .6) / .8));
+  return { h: h0 - sum / n, rate: a1 - a0, a, spring, coef: Math.round(45 + 70 * spring), real: true };
+}
+
+/* ---------- cálculo ---------- */
+function sstFor(spot, date) {
+  const a = E.SST[spot.sst], m = date.getMonth(), f = (date.getDate() - 15) / 30;
+  const n = f >= 0 ? (m + 1) % 12 : (m + 11) % 12;
+  return Math.round((a[m] + (a[n] - a[m]) * Math.abs(f)) * 2) / 2;
+}
+const cache = new Map();
+function forecast(spotId, spId, day, cond, temp) {
+  const spot = SPOT[spotId], sp = SP[spId];
+  const key = [spotId, spId, day.valueOf(), JSON.stringify(cond), temp, st.mode, LIVE?.updated].join('|');
+  if (cache.has(key)) return cache.get(key);
+  const ev = E.dayEvents(day.valueOf(), spot.lat, spot.lon);
+  const ill = E.moonIllum(new Date(day.valueOf() + 12 * 36e5));
+  const port = isFresh(spot) ? null : spot.port;
+  const wt = temp ?? sstFor(spot, day);
+  const m = day.getMonth() + 1;
+  const season = !sp.temporada_mejor?.length ? .7 : inSeason(sp, m) ? 1 : .82;
+  const ctx = { ev, prof: sp.prof, cond, port, ill, waterTemp: wt, sunAltAt: t => E.sunAlt(t, spot.lat, spot.lon) };
+  const lx = new Map(), LX = t => { if (!lx.has(+t)) lx.set(+t, liveAt(spot, t)); return lx.get(+t); };
+  if (LIVE && st.mode === 'real') {
+    ctx.condAt = t => { const x = LX(t); return x ? condFrom(spot, x) : cond; };
+    ctx.tideAt = t => port ? realTide(spot, LX(t), t) : null;
+    ctx.waterTempAt = t => { const x = LX(t); return temp ?? (x?.sst ?? wt); };
+  }
+  const pts = [];
+  for (let i = 0; i <= 96; i++) {
+    const t = new Date(day.valueOf() + i * 9e5);
+    const r = E.score(t, ctx);
+    pts.push({ t, v: Math.max(2, Math.min(100, r.v * season)), parts: r.parts, mult: r.mult, tide: port ? (ctx.tideAt?.(t) || E.tide(t, port)) : null, live: ctx.condAt ? LX(t) : null, cond: ctx.condAt ? ctx.condAt(t) : cond });
+  }
+  const sorted = pts.map(p => p.v).sort((a, b) => b - a);
+  const dayScore = Math.round(sorted.slice(0, 16).reduce((a, b) => a + b, 0) / 16);
+  // ventanas: máximos locales, ±zona con v >= pico-9
+  const wins = [];
+  const used = new Set();
+  const order = pts.map((p, i) => i).sort((a, b) => pts[b].v - pts[a].v);
+  for (const i of order) {
+    if (used.has(i) || wins.length >= 3) continue;
+    let a = i, b = i; const lim = pts[i].v - 9;
+    while (a > 0 && pts[a - 1].v >= lim && !used.has(a - 1)) a--;
+    while (b < 96 && pts[b + 1].v >= lim && !used.has(b + 1)) b++;
+    for (let k = Math.max(0, a - 4); k <= Math.min(96, b + 4); k++) used.add(k);
+    if (pts[i].v < 25) break;
+    wins.push({ a: pts[a].t, b: pts[b].t, peak: pts[i].t, v: Math.round(pts[i].v), i });
+  }
+  const noon = pts[48]; const r = { spot, sp, ev, ill, pts, dayScore, wins, wt: noon.live?.sst != null && temp == null ? Math.round(noon.live.sst * 2) / 2 : wt, season, port, real: !!noon.live, realTide: !!noon.tide?.real };
+  if (cache.size > 400) cache.clear();
+  cache.set(key, r); return r;
+}
+const verdict = v => v >= 75 ? 'Excelente' : v >= 60 ? 'Muy bueno' : v >= 45 ? 'Bueno' : v >= 30 ? 'Regular' : 'Flojo';
+const phaseName = p => p < .03 || p > .97 ? 'Luna nueva' : p < .22 ? 'Creciente' : p < .28 ? 'Cuarto creciente' : p < .47 ? 'Gibosa creciente' : p < .53 ? 'Luna llena' : p < .72 ? 'Gibosa menguante' : p < .78 ? 'Cuarto menguante' : 'Menguante';
+
+/* ---------- colores y dibujos ---------- */
+const COL = [['chartreuse', '#c6e63a'], ['fluor', '#d6f53a'], ['blanc', '#f4f4ef'], ['perla', '#efece2'], ['plat', '#c3ccd3'], ['sardin', '#93acbd'], ['anchoa', '#a2b5c2'], ['anchovy', '#a2b5c2'], ['holo', '#cfd6e6'], ['verde', '#4f8f57'], ['negr', '#1b1b1d'], ['black', '#1b1b1d'], ['roj', '#d23b2b'], ['naranja', '#ff7a2a'], ['firetiger', '#f08a1c'], ['rosa', '#f08bb2'], ['amarill', '#f2d23a'], ['azul', '#2b5fd1'], ['marr', '#8a5a2b'], ['cangrejo', '#9a6a3a'], ['calabaza', '#a0602a'], ['dorad', '#d4a640'], ['oro', '#d4a640'], ['morad', '#6b3fa0'], ['natural', '#8fa38f'], ['ghost', '#e0e6e2'], ['lumin', '#e9f7c9'], ['ayu', '#9aa86a'], ['caballa', '#4f7f8f'], ['camar', '#e7a07e'], ['gamba', '#e7a07e'], ['pulpo', '#b9555d']];
+function colorsOf(txt) { const t = (txt || '').toLowerCase(); const out = []; for (const [k, c] of COL) if (t.includes(k) && !out.includes(c)) out.push(c); return out.length ? out : ['#8fa38f', '#e6ebe8']; }
+function lureSvg(l) {
+  const [a, b = '#eef1f0'] = colorsOf(l.color), t = (l.tipo || '').toLowerCase();
+  if (/jibion|egi|calamar|potera/.test(t)) return `<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M8 18 Q18 8 40 12 L48 18 L40 24 Q18 28 8 18z" fill="${a}"/><path d="M8 18 Q20 20 40 18" stroke="${b}" stroke-width="3" fill="none"/><g stroke="#666" stroke-width="1.2">${[0, 1, 2, 3].map(i => `<path d="M48 18 l8 ${-6 + i * 4}"/>`).join('')}</g><circle cx="14" cy="16" r="2" fill="#111"/></svg>`;
+  if (/vinilo|shad|paddle|gusano|texas|craw|cangrejo/.test(t)) return `<svg viewBox="0 0 64 36" aria-hidden="true"><circle cx="11" cy="18" r="6" fill="#6b6f73"/><path d="M14 13 Q36 10 48 16 L58 10 L56 26 L48 20 Q36 26 14 23z" fill="${a}"/><path d="M16 20 Q34 23 47 19" stroke="${b}" stroke-width="3" fill="none"/><circle cx="10" cy="16.5" r="1.6" fill="#ffc24a"/></svg>`;
+  if (/cucharilla|spinner|giratoria/.test(t)) return `<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M6 18 H26" stroke="#888" stroke-width="1.5"/><ellipse cx="22" cy="14" rx="6" ry="9" fill="${a}" transform="rotate(-25 22 14)"/><path d="M28 18 Q38 12 48 18 Q38 24 28 18z" fill="${b}"/><path d="M48 18 l6 -4 M48 18 l6 4" stroke="#666" stroke-width="1.5"/></svg>`;
+  if (/jig|metal|cuchar/.test(t)) return `<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M8 18 Q22 9 50 15 Q56 18 50 21 Q22 27 8 18z" fill="${a}"/><path d="M12 18 Q28 21 50 18" stroke="${b}" stroke-width="2.5" fill="none"/><path d="M8 18 l-4 -4 M8 18 l-4 4" stroke="#666" stroke-width="1.5"/></svg>`;
+  if (/popper|superficie|walker|stick|pencil|paseante/.test(t)) return `<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M6 18 Q8 10 30 11 Q52 12 58 18 Q52 24 30 25 Q8 26 6 18z" fill="${b}"/><path d="M8 15 Q30 9 57 17" stroke="${a}" stroke-width="5" fill="none"/><circle cx="14" cy="17" r="2.2" fill="#111"/><path d="M2 30 Q16 26 30 30 T62 30" stroke="#3cc6b8" stroke-width="1.5" fill="none"/></svg>`;
+  if (/mosca|ninfa/.test(t)) return `<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M20 22 Q32 6 46 16" stroke="${a}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M22 20 Q34 26 44 18" stroke="${b}" stroke-width="3" fill="none"/><path d="M46 16 q6 6 0 12" stroke="#777" stroke-width="1.5" fill="none"/></svg>`;
+  return `<svg viewBox="0 0 64 36" aria-hidden="true"><path d="M6 18 Q10 8 32 9 Q50 10 54 18 Q50 26 32 27 Q10 28 6 18z" fill="${b}"/><path d="M8 15 Q30 7 53 16" stroke="${a}" stroke-width="6" fill="none"/><path d="M6 19 L0 24 L4 18z" fill="#c9d0d4" opacity=".8"/><circle cx="13" cy="16" r="2.4" fill="#111"/><path d="M54 18 l6 -3 M54 18 l6 3" stroke="#666" stroke-width="1.5"/></svg>`;
+}
+const GCOL = { costa: '#4a7d93', esparido: '#a9b7bf', pelagico: '#2f6f8a', cefalopodo: '#c98aa0', fondo: '#b39a74', dulce: '#5f8a4a', ciprinido: '#b8913c', siluro: '#5b5f55', salmonido: '#9a8a7a' };
+function fishSvg(sp) {
+  const c = GCOL[sp.grupo] || '#6b8a94';
+  if (sp.grupo === 'cefalopodo') return `<svg class="fish" viewBox="0 0 200 70" aria-hidden="true"><path d="M20 35 Q50 12 120 22 L132 35 L120 48 Q50 58 20 35z" fill="${c}"/><path d="M24 30 Q60 20 118 26" stroke="#fff6" stroke-width="3" fill="none"/>${[0, 1, 2, 3, 4].map(i => `<path d="M132 35 Q160 ${22 + i * 6} 186 ${18 + i * 9}" stroke="${c}" stroke-width="3" fill="none"/>`).join('')}<circle cx="122" cy="31" r="3" fill="#111"/></svg>`;
+  return `<svg class="fish" viewBox="0 0 200 70" aria-hidden="true"><path d="M150 35 L190 14 L182 35 L190 56z" fill="${c}"/><path d="M14 36 Q40 10 100 12 Q146 14 158 35 Q146 56 100 58 Q40 60 14 36z" fill="${c}"/><path d="M18 38 Q60 52 150 38" stroke="#ffffff55" stroke-width="7" fill="none"/><path d="M70 13 Q90 2 120 14z" fill="${c}"/><path d="M28 30 Q34 36 30 44" stroke="#0003" stroke-width="2" fill="none"/><circle cx="26" cy="31" r="3.4" fill="#111"/><circle cx="25" cy="30" r="1" fill="#fff"/></svg>`;
+}
+
+/* ---------- PREVISIÓN ---------- */
+function fillSelects() {
+  const spots = [...D.spots].sort((a, b) => comRank(a.comunidad) - comRank(b.comunidad) || a.comunidad.localeCompare(b.comunidad) || a.nombre.localeCompare(b.nombre));
+  const byCom = {}; spots.forEach(s => (byCom[s.comunidad] ||= []).push(s));
+  const spotOpts = Object.entries(byCom).map(([c, l]) => `<optgroup label="${esc(c)}">${l.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.tipo_agua === 'vedado' ? 'vedado' : TIPO[s.tipo] || s.tipo)}</option>`).join('')}</optgroup>`).join('');
+  $('#q-spot').innerHTML = spotOpts; $('#d-spot').innerHTML = spotOpts;
+  const all = [...D.species].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(s => `<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
+  $('#l-sp').innerHTML = all; $('#d-sp').innerHTML = all;
+}
+function fillSpecies() {
+  const spot = SPOT[st.spot], here = spot.especies.filter(id => SP[id]);
+  const other = D.species.filter(s => !here.includes(s.id) && (isFresh(spot) ? s.tipo !== 'mar' : s.tipo !== 'rio' && s.tipo !== 'embalse'));
+  $('#q-sp').innerHTML = `<optgroup label="Típicas de este lugar">${here.map(id => `<option value="${id}">${esc(SP[id].nombre)}</option>`).join('')}</optgroup><optgroup label="Otras del mismo medio">${other.map(s => `<option value="${s.id}">${esc(s.nombre)}</option>`).join('')}</optgroup>`;
+  if (![...here, ...other.map(s => s.id)].includes(st.sp)) st.sp = here[0] || other[0].id;
+  $('#q-sp').value = st.sp;
+}
+const segs = {
+  presion: [['bajando', 'Bajando (llega frente)'], ['estable', 'Estable'], ['subiendo', 'Subiendo'], ['post-frente', 'Tras el frente']],
+  lluvia: [['no', 'Sin lluvia'], ['ligera', 'Ligera'], ['fuerte', 'Fuerte']],
+  agua: [['clara', 'Clara'], ['tomada', 'Tomada'], ['turbia', 'Muy turbia']]
+};
+const heat = v => v >= 70 ? '#ff6a2b' : v >= 55 ? '#ffc24a' : v >= 40 ? '#3cc6b8' : v >= 25 ? '#1f7d86' : '#164552';
+function renderSegs() {
+  for (const [k, opts] of Object.entries(segs)) $('#c-' + k).innerHTML = opts.map(([v, l]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${st.cond[k] === v}">${l}</button>`).join('');
+  $('#c-viento').value = st.cond.viento; $('#c-viento-v').textContent = st.cond.viento + ' km/h';
+  $('#c-nubes').value = st.cond.nubes; $('#c-nubes-v').textContent = st.cond.nubes + ' %';
+  $('#c-costa').checked = st.cond.costa;
+  $('#c-costa').closest('label').style.display = isFresh(SPOT[st.spot]) ? 'none' : 'flex';
+  $('#c-mode').innerHTML = [['real', 'Datos reales'], ['manual', 'Manual']].map(([v, l]) => `<button type="button" data-mode="${v}" aria-pressed="${st.mode === v}">${l}</button>`).join('');
+  $('#c-manual').style.display = st.mode === 'manual' ? 'grid' : 'none';
+}
+let F = null, hover = null;
+function renderHoy() {
+  const day = parseYmd(st.date), spot = SPOT[st.spot], sp = SP[st.sp];
+  if (st.temp == null) $('#q-temp').value = sstFor(spot, day);
+  F = forecast(st.spot, st.sp, day, st.cond, st.temp);
+  $('#h-title').textContent = sp.nombre.split(' (')[0] + ' en ' + spot.nombre;
+  $('#o-score').textContent = F.dayScore;
+  $('#o-verdict').textContent = verdict(F.dayScore) + ' para pescar';
+  { const name = sp.nombre.split(' (')[0].toLowerCase(), isT = st.date === ymd(today()); const nx = isT ? F.wins.filter(x => +x.b + 9e5 > Date.now() && x.v >= F.wins[0].v - 15).sort((a, b) => a.peak - b.peak)[0] : null; const w = isT ? (nx || F.wins[0]) : F.wins[0];
+    $('#o-plain').innerHTML = spot.tipo_agua === 'vedado' ? 'Este sitio está <b>vedado</b>: elige otro lugar.' : w ? `${isT && !nx ? 'Hoy ya pasaron las buenas horas. Mañana, mira hacia las' : isT && nx !== F.wins[0] ? 'La mejor hora ya pasó, pero aún queda otra buena hacia las' : isT ? 'Sal a pescar hacia las' : 'Ese día, la mejor hora es hacia las'} <b>${hm(w.peak)}</b>. ${F.dayScore >= 60 ? 'El ' + esc(name) + ' debería picar bien.' : F.dayScore >= 40 ? 'Día normal para el ' + esc(name) + '.' : 'Día flojo para el ' + esc(name) + ': ve con poca expectativa.'}` : '';
+    const ph = spotPhoto(spot), el = $('#h-photo');
+    el.style.backgroundImage = ph ? `url('${ph.file}')` : ''; el.classList.toggle('on', !!ph);
+    const cr = $('#h-credit'); cr.textContent = ph ? (ph.own ? '' : 'Foto de la especie. ') + credit(ph) : ''; if (ph) cr.href = ph.url; else cr.removeAttribute('href');
+    $('#h-fav').setAttribute('aria-pressed', favs.includes(spot.id));
+    const hrs = []; for (let k = 0; k < 24; k++) hrs.push(Math.max(...F.pts.slice(k * 4, k * 4 + 4).map(p => p.v)));
+    const bk = hrs.indexOf(Math.max(...hrs));
+    $('#o-strip').innerHTML = hrs.map((v, k) => `<span class="${k === bk ? 'best' : ''}" style="background:${heat(v)}" title="${pad(k)}:00 · ${Math.round(v)}"></span>`).join('');
+  }
+  const isToday = st.date === ymd(today());
+  const now = new Date(), ni = Math.round(((now - day) / 9e5));
+  const nowTxt = isToday && ni >= 0 && ni <= 96 ? `Ahora ${Math.round(F.pts[ni].v)} · ` : '';
+  const best = F.wins[0];
+  $('#o-now').textContent = nowTxt + (best ? `mejor hora ${hm(best.peak)} (${best.v})` : '');
+  const ev = F.ev, ill = F.ill;
+  const tideTxt = F.port && F.port.range > .5 ? ` · Coeficiente ${F.realTide ? '' : 'aprox. '}${F.pts[48].tide.coef}` : F.port ? ' · Marea casi nula en el Mediterráneo' : '';
+  $('#o-astro').textContent = `Sol ${hm(ev.sunrise)}–${hm(ev.sunset)} · ${phaseName(ill.phase)} ${Math.round(ill.fraction * 100)} % · Agua ${F.wt} °C${tideTxt}${F.season < 1 ? (F.season < .8 ? ' · Especie protegida o sin temporada' : ' · Fuera de su mejor temporada') : ''}`;
+  $('#o-wins').innerHTML = F.wins.map((w, i) => `<div class="win${i ? '' : ' top'}"><b>${hm(w.a)}–${hm(new Date(+w.b + 9e5))}</b>${i ? 'Ventana ' + (i + 1) : 'Mejor ventana'} · pico ${w.v} a las ${hm(w.peak)}</div>`).join('');
+  renderLive(isToday && ni >= 0 && ni <= 96 ? ni : best ? best.i : 48); drawChart(); renderWhy(isToday && ni >= 0 && ni <= 96 ? ni : best ? best.i : 48); renderLures(); renderWeek();
+}
+const svgEl = $('#chart');
+function drawChart() {
+  if (!F) return;
+  const W = svgEl.clientWidth || 600, H = svgEl.clientHeight || 300, l = 34, r = F.port && F.port.range > .5 ? 34 : 10, t = 14, b = 28;
+  const X = i => l + (W - l - r) * i / 96, Y = v => t + (H - t - b) * (1 - v / 100);
+  const day = parseYmd(st.date), ix = d => d ? (d - day) / 9e5 : null;
+  let s = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc24a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc24a" stop-opacity=".04"/></linearGradient></defs>`;
+  const ev = F.ev, sr = ix(ev.sunrise), ss = ix(ev.sunset);
+  if (sr != null) s += `<rect x="${X(0)}" y="${t}" width="${X(sr) - X(0)}" height="${H - t - b}" fill="#ffffff10"/>`;
+  if (ss != null) s += `<rect x="${X(ss)}" y="${t}" width="${X(96) - X(ss)}" height="${H - t - b}" fill="#ffffff10"/>`;
+  for (const [k, w, lab] of [['transit', 4, 'Mayor'], ['under', 4, 'Mayor'], ['moonrise', 2, 'Menor'], ['moonset', 2, 'Menor']]) {
+    const c = ix(ev[k]); if (c == null) continue;
+    s += `<rect x="${X(Math.max(0, c - w))}" y="${t}" width="${X(Math.min(96, c + w)) - X(Math.max(0, c - w))}" height="${H - t - b}" fill="#ff6a2b" opacity="${w > 2 ? .16 : .1}"/><text x="${X(c)}" y="${t + 12}" fill="#ffb28f" font-size="11" text-anchor="middle">${lab}</text>`;
+  }
+  for (const g of [25, 50, 75]) s += `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#ffffff1f"/><text x="${l - 6}" y="${Y(g) + 4}" fill="#8fb4ba" font-size="11" text-anchor="end">${g}</text>`;
+  for (let h = 0; h <= 24; h += 3) s += `<text x="${X(h * 4)}" y="${H - 8}" fill="#8fb4ba" font-size="11" text-anchor="middle">${pad(h)}h</text>`;
+  if (F.port && F.port.range > .5) {
+    const A = F.realTide ? Math.max(.3, ...F.pts.map(p => Math.abs(p.tide.h))) * 1.08 : F.port.range / 2 * 1.05, TY = h => t + (H - t - b) * (0.5 - h / (2 * A)) ;
+    s += `<path d="${F.pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + TY(p.tide.h).toFixed(1)).join('')}" stroke="#3cc6b8" stroke-width="2" fill="none" stroke-dasharray="5 4"/>`;
+    s += `<text x="${W - r + 4}" y="${t + 10}" fill="#3cc6b8" font-size="11">plea</text><text x="${W - r + 4}" y="${H - b - 2}" fill="#3cc6b8" font-size="11">baja</text>`;
+  }
+  const line = F.pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join('');
+  s += `<path d="${line}L${X(96)} ${Y(0)}L${X(0)} ${Y(0)}z" fill="url(#ga)"/><path d="${line}" stroke="#ffc24a" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  for (const w of F.wins.slice(0, 1)) s += `<circle cx="${X(w.i)}" cy="${Y(w.v)}" r="6" fill="#ff6a2b" stroke="#08303d" stroke-width="2"/><text x="${Math.min(W - r - 30, Math.max(l + 30, X(w.i)))}" y="${Math.max(t + 26, Y(w.v) - 12)}" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">${w.v}</text>`;
+  if (sr != null) s += `<text x="${X(sr)}" y="${H - b - 6}" fill="#ffc24a" font-size="11" text-anchor="middle">☀ ${hm(ev.sunrise)}</text>`;
+  if (ss != null) s += `<text x="${X(ss)}" y="${H - b - 6}" fill="#ffc24a" font-size="11" text-anchor="middle">☾ ${hm(ev.sunset)}</text>`;
+  if (st.date === ymd(today())) { const n = (Date.now() - day) / 9e5; s += `<line x1="${X(n)}" x2="${X(n)}" y1="${t}" y2="${H - b}" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 3"/><text x="${X(n)}" y="${H - b + 0}" dy="-18" fill="#fff" font-size="11" text-anchor="middle">ahora</text>`; }
+  if (hover != null) s += `<line x1="${X(hover)}" x2="${X(hover)}" y1="${t}" y2="${H - b}" stroke="#ffffff88"/><circle cx="${X(hover)}" cy="${Y(F.pts[hover].v)}" r="5" fill="#fff"/>`;
+  svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`); svgEl.innerHTML = s;
+  svgEl._geom = { l, r, W };
+}
+function pick(e) {
+  const g = svgEl._geom; if (!g) return null; const rc = svgEl.getBoundingClientRect();
+  return Math.max(0, Math.min(96, Math.round((e.clientX - rc.left - g.l) / (g.W - g.l - g.r) * 96)));
+}
+svgEl.addEventListener('pointermove', e => {
+  const i = pick(e); if (i == null) return; hover = i; drawChart(); renderWhy(i); renderLive(i);
+  const p = F.pts[i], tip = $('#tip'), box = svgEl.parentElement.getBoundingClientRect();
+  tip.innerHTML = `<b>${hm(p.t)} · índice ${Math.round(p.v)}</b><br>${verdict(p.v)}${p.tide && F.port.range > .5 ? `<br>Marea ${p.tide.h >= 0 ? '+' : ''}${p.tide.h.toFixed(1)} m, ${p.tide.rate > 0 ? 'subiendo' : 'bajando'}` : ''}`;
+  tip.style.display = 'block';
+  const x = e.clientX - box.left; tip.style.left = Math.min(box.width - 200, Math.max(6, x + 12)) + 'px'; tip.style.top = '18px';
+});
+svgEl.addEventListener('keydown', e => {
+  if (!F || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return; e.preventDefault();
+  const cur = hover ?? (F.wins[0]?.i ?? 48);
+  hover = e.key === 'Home' ? 0 : e.key === 'End' ? 96 : Math.max(0, Math.min(96, cur + (e.key === 'ArrowRight' ? 4 : -4)));
+  drawChart(); renderWhy(hover); renderLive(hover); renderLures();
+});
+svgEl.addEventListener('blur', () => { hover = null; drawChart(); });
+svgEl.addEventListener('pointerleave', () => { hover = null; $('#tip').style.display = 'none'; drawChart(); });
+const RUMBO = d => ['N', 'NE', 'E', 'SE', 'S', 'SO', 'O', 'NO'][Math.round(((d % 360) + 360) % 360 / 45) % 8];
+const PRES = { bajando: 'bajando (llega un frente)', estable: 'estable', subiendo: 'subiendo', 'post-frente': 'subiendo tras el frente' };
+function renderLive(i) {
+  const el = $('#c-live');
+  if (st.mode !== 'real') { el.textContent = ''; return; }
+  if (!LIVE) return;
+  const p = F.pts[i], x = p.live;
+  if (!x) { el.innerHTML = '<p class="mut" style="margin:0">No hay previsión real para este día (solo cubre hoy y los próximos 7 días). Se usan los valores manuales.</p>'; return; }
+  const c = p.cond, rows = [['Presión', Math.round(x.p) + ' hPa, ' + PRES[c.presion] + ' (' + (x.trend >= 0 ? '+' : '') + x.trend.toFixed(1) + ' en 3 h)'], ['Viento', Math.round(x.ws) + ' km/h del ' + RUMBO(x.wd)], ['Nubes', Math.round(x.cc) + ' %'], ['Lluvia', x.pr.toFixed(1) + ' mm/h · ' + Math.round(x.rain48) + ' mm en 48 h'], ['Agua', c.agua === 'clara' ? 'clara' : c.agua === 'tomada' ? 'tomada' : 'muy turbia']];
+  if (x.wh != null) rows.push(['Oleaje', x.wh.toFixed(1) + ' m' + (c.costa ? ' · buena espuma' : x.wh > 2.5 ? ' · mar grande' : '')]);
+  if (x.sst != null) rows.push(['Temp. del mar', x.sst.toFixed(1) + ' °C']);
+  if (p.tide?.real) rows.push(['Marea', (p.tide.h >= 0 ? '+' : '') + p.tide.h.toFixed(2) + ' m, ' + (p.tide.rate > 0 ? 'subiendo' : 'bajando')]);
+  el.innerHTML = `<p style="margin:0 0 6px;font-weight:700">A las ${hm(p.t)}</p><table><tbody>${rows.map(([a, b]) => `<tr><th style="width:38%">${a}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table><p class="mut" style="font-size:13px;margin:8px 0 0">Fuente: ${esc(liveSrc)}. Pasa el dedo o el ratón por la gráfica para ver otra hora.</p>`;
+}
+const roChart = new ResizeObserver(() => drawChart()); roChart.observe(svgEl);
+
+function renderWhy(i) {
+  const p = F.pts[i], pr = F.sp.prof;
+  $('#w-hour').textContent = `A las ${hm(p.t)}: índice ${Math.round(p.v)}. Puntos que suma o resta cada factor.`;
+  const rows = [
+    ['Luz y hora', p.parts.luz, pr.luz + pr.noche],
+    ['Marea', p.parts.marea, pr.marea || 1],
+    ['Solunar', p.parts.solunar, pr.solunar * 1.5],
+    ['Fase lunar', p.parts.luna, 10],
+    ['Temperatura agua', (p.parts.temp - .5) * 20, 10],
+    ['Meteo (multiplica)', (p.mult - 1) * 50, 15],
+    ['Temporada', (F.season - 1) * 60, 18]
+  ].filter(r => !(r[0] === 'Marea' && !F.port));
+  $('#w-f').innerHTML = rows.map(([n, v, max]) => { const w = Math.min(100, Math.abs(v) / max * 100); return `<div class="f"><span>${n}</span><span class="t"><span class="${v < 0 ? 'neg' : ''}" style="width:${w.toFixed(0)}%"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(0)}</span></div>`; }).join('');
+}
+function lightAt(t) {
+  const alt = E.sunAlt(t, F.spot.lat, F.spot.lon);
+  return alt < -6 ? 'noche' : alt < 10 ? 'alba' : st.cond.nubes > 60 ? 'nublado' : 'sol';
+}
+function rankLures(sp, luz, agua) {
+  const K = { alba: /amanec|alba|primeras|atardec|crep|poca luz|baja luz|ocaso/, noche: /noche|nocturn|oscur/, sol: /sol|d[ií]a|luz|claro|caz|superficie/, nublado: /nublad|cubierto|gris/ };
+  const W = { clara: /clara|cristal|natural/, tomada: /tomad|turbi|espuma|movid|corriente/, turbia: /turbi|sucia|crecida|ruido|vibra/ };
+  return (sp.senuelos || []).map(l => {
+    const txt = (l.cuando + ' ' + l.tipo + ' ' + l.color).toLowerCase(); let sc = 1, why = [];
+    if (K[luz].test(txt)) { sc += 2; why.push('encaja con la luz'); }
+    if (W[agua].test(txt)) { sc += 1.5; why.push('encaja con el agua'); }
+    const cols = (l.color || '').toLowerCase();
+    if ((agua !== 'clara' || luz === 'noche' || luz === 'alba') && /chartreuse|blanc|negr|fluor|naranja|firetiger|perla|lumin/.test(cols)) { sc += 1; why.push('color de contraste'); }
+    if (agua === 'clara' && luz === 'sol' && /natural|sardin|anchoa|plat|ghost|ayu|verde/.test(cols)) { sc += 1; why.push('color natural'); }
+    return { l, sc, why };
+  }).sort((a, b) => b.sc - a.sc);
+}
+function lureRow(x, top) {
+  const l = x.l;
+  return `<div class="lure"><div>${lureSvg(l)}</div><div><b>${esc(l.tipo)}</b>${top ? ' <span class="pill" style="background:var(--lure);color:#1b0b03">Primera opción</span>' : ''}<div style="font-size:14px">${esc(l.color)} · ${esc(l.peso_tamano)}</div><div class="mut" style="font-size:14px">${esc(l.modelo_ejemplo)}${l.cuando ? ' — ' + esc(l.cuando) : ''}</div>${x.why.length ? `<div class="mut" style="font-size:13px">Por qué: ${x.why.join(', ')}</div>` : ''}</div></div>`;
+}
+function renderLures() {
+  const sp = F.sp, i = hover ?? (F.wins[0]?.i ?? 48), t = F.pts[i].t, luz = lightAt(t), agua = st.cond.agua;
+  const isToday = st.date === ymd(today());
+  $('#r-title').textContent = isToday ? 'Qué poner hoy' : 'Qué poner ese día';
+  const L = rankLures(sp, luz, agua);
+  $('#r-lures').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') : '<p class="mut">Para esta especie se pesca sobre todo con cebo natural.</p>') +
+    (sp.cebos_naturales?.length ? `<p style="font-size:14px;margin:.8em 0 0"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
+  const inv = ['black_bass', 'lucio', 'lucioperca', 'carpa', 'alburno', 'trucha_arcoiris', 'carpin', 'cangrejo_rojo', 'siluro'].includes(sp.id);
+  const legal = F.spot.comunidad === 'Comunidad de Madrid' && inv ? '<p class="warn" style="margin:.6em 0">En la Comunidad de Madrid es especie exótica invasora: se puede pescar sin cupo ni talla, pero <b>no se puede devolver al agua</b>.</p>' : F.spot.tipo_agua === 'vedado' ? '<p class="warn" style="margin:.6em 0"><b>Este lugar está vedado:</b> no se puede pescar.</p>' : '';
+  $('#r-tips').innerHTML = legal + `<p class="mut" style="font-size:14px;margin:.6em 0 .3em">Pensado para la mejor ventana (${luz === 'alba' ? 'luz de amanecer o atardecer' : luz === 'noche' ? 'de noche' : luz === 'nublado' ? 'día cubierto' : 'pleno sol'}, agua ${agua}).</p><ul style="margin:0;padding-left:1.1em;font-size:15px">${(sp.consejos || []).slice(0, 3).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+}
+function renderWeek() {
+  const base = today(), days = [];
+  for (let k = 0; k < 7; k++) { const d = new Date(base); d.setDate(d.getDate() + k); days.push({ d, f: forecast(st.spot, st.sp, d, st.cond, null) }); }
+  const mx = Math.max(...days.map(x => x.f.dayScore));
+  $('#wk-title').textContent = `Los próximos 7 días · ${SP[st.sp].nombre.split(' (')[0]}`;
+  $('#o-week').innerHTML = days.map(({ d, f }) => `<button class="day${f.dayScore === mx ? ' best' : ''}" type="button" data-d="${ymd(d)}" aria-pressed="${ymd(d) === st.date}"><small>${DIA[d.getDay()]} ${d.getDate()}</small><span class="bar"><span style="height:${f.dayScore}%"></span></span><b style="font-size:20px">${f.dayScore}</b><small>${hm(f.wins[0]?.peak)}</small></button>`).join('');
+}
+$('#o-week').addEventListener('click', e => { const b = e.target.closest('.day'); if (!b) return; st.date = b.dataset.d; $('#q-date').value = st.date; st.temp = null; renderHoy(); });
+$('#q-spot').addEventListener('change', e => { st.spot = e.target.value; st.temp = null; fillSpecies(); renderSegs(); save(); renderHoy(); });
+$('#q-sp').addEventListener('change', e => { st.sp = e.target.value; save(); renderHoy(); });
+$('#q-date').addEventListener('change', e => { if (!e.target.value) return; st.date = e.target.value; st.temp = null; renderHoy(); });
+$('#q-temp').addEventListener('change', e => { const v = parseFloat(e.target.value); st.temp = isNaN(v) ? null : v; renderHoy(); });
+document.addEventListener('click', e => { const b = e.target.closest('.seg button[data-k]'); if (!b) return; st.cond[b.dataset.k] = b.dataset.v; save(); renderSegs(); renderHoy(); });
+$('#c-viento').addEventListener('input', e => { st.cond.viento = +e.target.value; $('#c-viento-v').textContent = st.cond.viento + ' km/h'; save(); renderHoy(); });
+$('#c-nubes').addEventListener('input', e => { st.cond.nubes = +e.target.value; $('#c-nubes-v').textContent = st.cond.nubes + ' %'; save(); renderHoy(); });
+$('#c-costa').addEventListener('change', e => { st.cond.costa = e.target.checked; st.cond.vientoCosta = e.target.checked; save(); renderHoy(); });
+
+/* ---------- LUGARES ---------- */
+const PROJ = { x: lon => 20 + (lon + 9.6) / 14.1 * 760, y: lat => 20 + (43.9 - lat) / 8.1 * 570 };
+const INSET = { x: lon => 30 + (lon + 18.3) / 5 * 220, y: lat => 530 + (29.5 - lat) / 2 * 88 };
+const proj = s => s.lat < 30 ? [INSET.x(s.lon), INSET.y(s.lat)] : [PROJ.x(s.lon), PROJ.y(s.lat)];
+const ES = [[-1.78, 43.37], [-2.4, 43.42], [-3.0, 43.4], [-3.8, 43.48], [-4.5, 43.4], [-5.4, 43.56], [-5.85, 43.66], [-6.5, 43.56], [-7.05, 43.56], [-7.7, 43.78], [-8.3, 43.56], [-8.95, 43.3], [-9.3, 42.9], [-9.0, 42.5], [-8.85, 42.1], [-8.85, 41.87], [-8.2, 42.1], [-7.4, 41.95], [-6.6, 41.95], [-6.2, 41.6], [-6.9, 41.0], [-6.95, 40.3], [-7.0, 39.65], [-7.5, 39.65], [-7.0, 39.1], [-7.25, 38.7], [-7.0, 38.2], [-7.5, 37.6], [-7.4, 37.18], [-6.9, 37.2], [-6.4, 36.8], [-6.3, 36.5], [-6.0, 36.2], [-5.6, 36.0], [-5.35, 36.15], [-5.0, 36.45], [-4.4, 36.7], [-3.5, 36.72], [-2.6, 36.7], [-2.19, 36.72], [-1.9, 37.0], [-1.6, 37.4], [-0.75, 37.6], [-0.7, 37.95], [-0.5, 38.3], [0.2, 38.75], [-0.15, 39.0], [-0.3, 39.5], [0.0, 39.9], [0.5, 40.4], [0.85, 40.7], [1.2, 41.1], [2.1, 41.3], [3.2, 41.9], [3.2, 42.3], [3.15, 42.43], [2.0, 42.4], [1.4, 42.6], [0.7, 42.85], [-0.3, 42.8], [-1.0, 43.0], [-1.5, 43.1]];
+const PT = [[-8.85, 41.87], [-8.75, 41.0], [-8.9, 40.2], [-9.5, 38.7], [-8.8, 38.4], [-8.8, 37.95], [-9.0, 37.0], [-8.0, 37.0], [-7.4, 37.18], [-7.5, 37.6], [-7.0, 38.2], [-7.25, 38.7], [-7.0, 39.1], [-7.5, 39.65], [-7.0, 39.65], [-6.95, 40.3], [-6.9, 41.0], [-6.2, 41.6], [-6.6, 41.95], [-7.4, 41.95], [-8.2, 42.1]];
+const ISL = [[[2.35, 39.55], [2.7, 39.95], [3.2, 39.95], [3.45, 39.7], [3.25, 39.35], [2.95, 39.35], [2.7, 39.55]], [[3.8, 39.95], [4.3, 40.05], [4.33, 39.82], [3.85, 39.92]], [[1.2, 38.95], [1.55, 39.1], [1.6, 38.95], [1.35, 38.85]]];
+const CAN = [[-16.55, 28.27, .32, .18, -30], [-15.6, 27.95, .22, .2, 0], [-13.65, 29.05, .3, .1, -40], [-14.05, 28.4, .45, .12, -45], [-17.85, 28.66, .1, .2, 0], [-17.22, 28.1, .1, .08, 0], [-18.0, 27.75, .12, .07, 0]];
+const poly = (pts, P = PROJ) => 'M' + pts.map(([x, y]) => P.x(x).toFixed(1) + ' ' + P.y(y).toFixed(1)).join('L') + 'z';
+let mapF = 'centro', mapSel = null;
+const ZOOM = { x: lon => 20 + (lon + 5.6) / 4.6 * 760, y: lat => 20 + (41.7 - lat) / 2.4 * 600 };
+const CITIES = [['Madrid', -3.7038, 40.4168], ['Toledo', -4.0273, 39.8628], ['Guadalajara', -3.1667, 40.6333], ['Segovia', -4.1184, 40.9429], ['Ávila', -4.6973, 40.6565], ['Cuenca', -2.1374, 40.0704], ['Aranjuez', -3.6026, 40.0311], ['Talavera', -4.8307, 39.9635]];
+const centro = () => mapF === 'centro' || mapF === 'madrid';
+const todayScores = {};
+function spotScore(s) {
+  if (todayScores[s.id] != null) return todayScores[s.id];
+  const best = s.especies.filter(id => SP[id]).map(id => forecast(s.id, id, today(), st.cond, null).dayScore);
+  return todayScores[s.id] = best.length ? Math.max(...best) : 0;
+}
+function mapList() {
+  const m = new Date().getMonth() + 1;
+  return D.spots.filter(s => (mapF === 'centro' && s.area) || (mapF === 'madrid' && s.area === 'madrid') || (mapF === 'dulceES' && isFresh(s)) || mapF === 'todos' || (mapF === 'mar' && !isFresh(s)) || (mapF === 'dulce' && isFresh(s)) || (mapF === 'temporada' && s.especies.some(id => SP[id] && inSeason(SP[id], m))));
+}
+function renderMap() {
+  $('#m-f').innerHTML = [['centro', 'Madrid y alrededores'], ['madrid', 'Solo Comunidad de Madrid'], ['dulceES', 'Agua dulce en España'], ['mar', 'Mar'], ['todos', 'Toda España'], ['temporada', 'En temporada este mes']].map(([v, l]) => `<button type="button" data-mf="${v}" aria-pressed="${mapF === v}">${l}</button>`).join('');
+  const list = mapList().sort((a, b) => (a.tipo_agua === 'vedado') - (b.tipo_agua === 'vedado') || spotScore(b) - spotScore(a));
+  const Z = centro(); let s = Z ? `<rect width="800" height="640" class="land" opacity=".55"/>${CITIES.map(([n, lo, la]) => `<circle class="city" cx="${ZOOM.x(lo)}" cy="${ZOOM.y(la)}" r="${n === 'Madrid' ? 6 : 3.5}"/><text x="${ZOOM.x(lo) + 8}" y="${ZOOM.y(la) + 4}" style="font-weight:${n === 'Madrid' ? 800 : 600};fill:var(--ink);font-size:${n === 'Madrid' ? 15 : 12}px">${n}</text>`).join('')}` : `<path class="land" d="${poly(PT)}" opacity=".55"/><path class="land" d="${poly(ES)}"/>${ISL.map(i => `<path class="land" d="${poly(i)}"/>`).join('')}`;
+  s += `<rect x="22" y="520" width="236" height="104" rx="10" fill="none" stroke="currentColor" opacity=".25"/><text x="32" y="614">Canarias</text>`;
+  s += CAN.map(([lo, la, rx, ry, rot]) => `<ellipse class="land" cx="${INSET.x(lo)}" cy="${INSET.y(la)}" rx="${rx / 5 * 220}" ry="${ry / 2 * 88}" transform="rotate(${rot} ${INSET.x(lo)} ${INSET.y(la)})"/>`).join('');
+  s += `<text x="560" y="120">Francia</text><text x="60" y="380">Portugal</text><text x="560" y="560">Mar Mediterráneo</text><text x="80" y="90">Océano Atlántico</text><text x="300" y="38">Mar Cantábrico</text>`;
+  if (Z) s = s.split('<rect x="22" y="520"')[0];
+  s += list.map(p => { const [x, y] = Z ? [ZOOM.x(p.lon), ZOOM.y(p.lat)] : proj(p); return `<circle class="pt${p.tipo_agua === 'vedado' ? ' ved' : isFresh(p) ? ' fresh' : ''}${mapSel === p.id ? ' on' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mapSel === p.id ? 9 : 6}" data-spot="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.nombre)}"><title>${esc(p.nombre)}</title></circle>`; }).join('');
+  $('#map').innerHTML = s;
+  $('#m-list').innerHTML = list.map(p => `<button class="spot" type="button" data-spot="${esc(p.id)}" aria-pressed="${mapSel === p.id}"><span class="thumb" style="${bg(spotPhoto(p))}"></span><span class="st"><span style="display:flex;justify-content:space-between;gap:8px">${favs.includes(p.id) ? '★ ' : ''}<b>${esc(p.nombre)}</b><span class="pill" title="Mejor índice hoy">${p.tipo_agua === 'vedado' ? 'vedado' : spotScore(p)}</span></span><span class="mut" style="font-size:14px">${esc(TIPO[p.tipo] || p.tipo)}${p.tipo_agua ? ' · ' + esc(AGUA[p.tipo_agua] || p.tipo_agua) : ''} · ${esc(p.municipio || p.provincia)}${p.distancia_madrid ? ' · ' + esc(p.distancia_madrid) : ''} · ${p.especies.filter(id => SP[id]).map(id => esc(SP[id].nombre.split(' (')[0])).join(', ')}</span></span></button>`).join('');
+  renderSpotCard();
+}
+function cotoBox(p) {
+  const c = COTO[p.coto]; if (!c) return '';
+  const u = safeUrl(c.url_reserva) || safeUrl(D.regiones.find(r => r.comunidad === c.comunidad)?.url_reserva_cotos);
+  return `<div class="card" style="background:var(--bg);margin:.6em 0"><b>${esc(c.nombre)}</b><div style="font-size:14px">${esc(c.tipo)} · ${esc(c.temporada)}${c.precio ? ' · ' + esc(c.precio) : ''}</div>${u ? `<a class="btn" style="margin-top:8px" href="${esc(u)}" rel="noopener">Reservar y pagar el permiso</a>` : '<div class="mut" style="font-size:14px">Sin enlace de reserva verificado: ' + esc(c.como_reservar || '') + '</div>'}</div>`;
+}
+function renderSpotCard() {
+  const p = SPOT[mapSel];
+  if (!p) { $('#m-card').innerHTML = `<h3>Elige un lugar</h3><p class="mut" style="margin:.4em 0 0">Pulsa un punto del mapa o de la lista. El número es el mejor índice de hoy entre sus especies típicas, con las condiciones que tengas puestas.</p>`; return; }
+  const ph = spotPhoto(p);
+  $('#m-card').innerHTML = `${ph ? `<div class="mapphoto" style="${bg(ph)}"><small>${ph.own ? '' : 'Foto de la especie · '}${esc(ph.licencia)}</small></div>` : ''}<div class="titlerow"><h3>${esc(p.nombre)}</h3><button class="btn ghost" type="button" data-fav="${esc(p.id)}">${favs.includes(p.id) ? '★ En mis sitios' : '☆ Guardar'}</button></div><div class="tags" style="margin:.5em 0"><span class="pill">${esc(TIPO[p.tipo] || p.tipo)}</span><span class="pill">${esc(p.comunidad)}</span><span class="pill">${esc(p.mejor_epoca)}</span></div><p style="margin:.3em 0">${esc(p.descripcion)}</p>${p.tipo_agua === 'vedado' ? '<p class="warn"><b>Vedado:</b> aquí no se puede pescar.</p>' : ''}<p style="margin:.3em 0;font-size:15px">${p.tipo_agua ? `<b>Tipo de agua:</b> ${esc(AGUA[p.tipo_agua] || p.tipo_agua)}<br>` : ''}${p.municipio ? `<b>Municipio:</b> ${esc(p.municipio)}${p.distancia_madrid ? ' · ' + esc(p.distancia_madrid) + ' desde Madrid' : ''}<br>` : ''}<b>Técnicas:</b> ${esc(p.tecnicas)}<br><b>Acceso:</b> ${esc(p.acceso)}<br><b>Normas:</b> ${esc(p.licencia_notas)}</p>${cotoBox(p)}${p.coord_fiabilidad && /estimad|aprox/i.test(p.coord_fiabilidad) ? '<p class="mut" style="font-size:13px;margin:0">Ubicación aproximada en el mapa.</p>' : ''}${safeUrl(p.fuente_url) ? `<p style="font-size:13px;margin:.3em 0"><a href="${esc(p.fuente_url)}" rel="noopener">Fuente oficial</a></p>` : ''}<div class="tags" style="margin:.6em 0">${p.especies.filter(id => SP[id]).map(id => `<button type="button" class="pill" style="border:0;min-height:36px" data-sp="${id}">${esc(SP[id].nombre.split(' (')[0])}</button>`).join('')}</div><button class="btn" type="button" data-go="${esc(p.id)}">Ver previsión aquí</button>`;
+}
+$('#v-mapa').addEventListener('click', e => {
+  const f = e.target.closest('[data-mf]'); if (f) { mapF = f.dataset.mf; renderMap(); return; }
+  const g = e.target.closest('[data-go]'); if (g) { goSpot(g.dataset.go); return; }
+  const sb = e.target.closest('[data-sp]'); if (sb) { openSpecies(sb.dataset.sp); return; }
+  const s = e.target.closest('[data-spot]'); if (s) { mapSel = s.dataset.spot; renderMap(); if (innerWidth < 900) $('#m-card').scrollIntoView({ block: 'start' }); }
+});
+$('#map').addEventListener('keydown', e => { const s = e.target.closest('[data-spot]'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); mapSel = s.dataset.spot; renderMap(); } });
+function goSpot(id, sp) { st.spot = id; if (sp) st.sp = sp; st.temp = null; $('#q-spot').value = id; fillSpecies(); renderSegs(); save(); location.hash = 'hoy'; renderHoy(); scrollTo(0, 0); }
+
+/* ---------- ESPECIES ---------- */
+let eF = 'todas';
+function renderEsp() {
+  const q = $('#e-q').value.trim().toLowerCase(), m = new Date().getMonth() + 1, onlyNow = $('#e-now').checked;
+  $('#e-f').innerHTML = [['todas', 'Todas'], ['mar', 'Mar'], ['rio', 'Río'], ['embalse', 'Embalse']].map(([v, l]) => `<button type="button" data-ef="${v}" aria-pressed="${eF === v}">${l}</button>`).join('');
+  const RK = { rio: 0, embalse: 0, mixto: 1, mar: 2 }; const list = [...D.species].sort((a, b) => (RK[a.tipo] ?? 1) - (RK[b.tipo] ?? 1)).filter(s => (eF === 'todas' || s.tipo === eF || (eF === 'mar' && s.tipo === 'mixto')) && (!q || (s.nombre + ' ' + s.cientifico).toLowerCase().includes(q)) && (!onlyNow || inSeason(s, m)));
+  $('#e-grid').innerHTML = list.map(s => `<button class="sp" type="button" data-open="${s.id}">${spPhoto(s.id) ? `<img class="spimg" src="${spPhoto(s.id).file}" alt="${esc(s.nombre)}" width="560" height="300" loading="lazy" decoding="async">` : fishSvg(s)}<span><b style="font-size:19px">${esc(s.nombre)}</b><br><i class="mut" style="font-size:14px">${esc(s.cientifico)}</i></span><span class="tags"><span class="pill" style="background:var(--bg)">${esc(TIPO[s.tipo] || s.tipo)}</span>${s.talla_minima_cm ? `<span class="pill" style="background:var(--bg)">Talla ${s.talla_minima_cm} cm*</span>` : ''}<span class="pill" style="background:var(--bg)">Dificultad ${'●'.repeat(s.dificultad || 0)}${'○'.repeat(5 - (s.dificultad || 0))}</span></span><span class="months">${MES.map((n, i) => `<span class="${inSeason(s, i + 1) ? 'on' : ''}${i + 1 === m ? ' now' : ''}">${n[0].toUpperCase()}</span>`).join('')}</span><span class="mut" style="font-size:14px">${esc(s.horas_mejores)}</span></button>`).join('') || '<p class="mut">Ninguna especie coincide con la búsqueda.</p>';
+}
+function openSpecies(id) {
+  const s = SP[id]; if (!s) return;
+  const spots = D.spots.filter(p => p.especies.includes(id));
+  const sph = spPhoto(id);
+  $('#dlg-b').innerHTML = `${sph ? `<img class="spimg" style="height:220px" src="${sph.file}" alt="${esc(s.nombre)}" width="760" height="220" decoding="async"><a class="credit" style="color:var(--mut)" href="${esc(sph.url)}" rel="noopener">${esc(credit(sph))}</a>` : fishSvg(s)}<h2>${esc(s.nombre)}</h2><p class="mut" style="margin:0"><i>${esc(s.cientifico)}</i> · ${esc(D.groups[s.grupo]?.g || '')}</p>
+  <div class="months" style="margin:4px 0">${MES.map((n, i) => `<span class="${inSeason(s, i + 1) ? 'on' : ''}">${n}</span>`).join('')}</div>
+  <p style="margin:0"><b>Dónde vive:</b> ${esc(s.habitat)}</p><p style="margin:0"><b>Mejores horas:</b> ${esc(s.horas_mejores)}</p><p style="margin:0"><b>Condiciones ideales:</b> ${esc(s.condiciones_ideales)}</p>
+  <p style="margin:0"><b>Temperatura del agua:</b> activa entre ${s.prof.temp[0]} y ${s.prof.temp[2]} °C, mejor hacia ${s.prof.temp[1]} °C (estimación del modelo)</p>
+  <p style="margin:0"><b>Talla mínima:</b> ${s.talla_minima_cm ? s.talla_minima_cm + ' cm' : 'consultar normativa'}${s.talla_nota ? ' — ' + esc(s.talla_nota) : ''}</p><p style="margin:0"><b>Vedas y cupos:</b> ${esc(s.veda_notas || 'Verificar normativa autonómica')}</p>
+  <p style="margin:0"><b>Técnicas:</b> ${(s.tecnicas || []).map(esc).join(', ')}</p>
+  ${(s.senuelos || []).length ? `<h3>Señuelos</h3><div>${s.senuelos.map(l => lureRow({ l, why: [] }, false)).join('')}</div>` : ''}
+  ${(s.cebos_naturales || []).length ? `<p style="margin:0"><b>Cebos naturales:</b> ${s.cebos_naturales.map(esc).join(', ')}</p>` : ''}
+  ${(s.consejos || []).length ? `<h3>Consejos</h3><ul style="margin:0;padding-left:1.1em">${s.consejos.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+  ${spots.length ? `<h3>Dónde buscarla</h3><div class="tags">${spots.map(p => `<button type="button" class="pill" style="border:0;min-height:40px" data-go="${esc(p.id)}" data-gosp="${id}">${esc(p.nombre)}</button>`).join('')}</div>` : ''}
+  <p class="mut" style="font-size:13px;margin:0">* Datos orientativos: tallas, cupos y vedas cambian por comunidad y caladero.</p>`;
+  const d = $('#dlg'); if (!d.open) d.showModal();
+}
+$('#e-grid').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openSpecies(b.dataset.open); });
+$('#e-f').addEventListener('click', e => { const b = e.target.closest('[data-ef]'); if (b) { eF = b.dataset.ef; renderEsp(); } });
+$('#e-q').addEventListener('input', renderEsp); $('#e-now').addEventListener('change', renderEsp);
+$('#dlg-x').addEventListener('click', () => $('#dlg').close());
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('#dlg').close(); const g = e.target.closest('[data-go]'); if (g) { $('#dlg').close(); goSpot(g.dataset.go, g.dataset.gosp); } });
+
+/* ---------- SEÑUELOS ---------- */
+const CR = {
+  clara: { sol: [['Natural translúcido', '#c3ccd3', 'Sardina, anchoa, ghost: imitar lo que hay, sin destellos exagerados.'], ['Verde agua / ayu', '#9aa86a', 'Lomo oscuro y vientre claro, como el pez pasto.']], alba: [['Plateado con destello', '#cfd6e6', 'El flash se ve de lejos con poca luz.'], ['Blanco perla', '#efece2', 'Silueta clara contra el fondo.']], nublado: [['Plateado / holográfico', '#cfd6e6', 'Aprovecha la poca luz para reflejar.'], ['Sardina natural', '#93acbd', 'Seguro en agua clara.']], noche: [['Negro', '#1b1b1d', 'La mejor silueta vista desde abajo contra el cielo.'], ['Blanco perla', '#efece2', 'Alternativa visible con luna.']] },
+  tomada: { sol: [['Chartreuse', '#c6e63a', 'El color más visible en agua verdosa.'], ['Blanco', '#f4f4ef', 'Contraste sin asustar.']], alba: [['Chartreuse / blanco', '#c6e63a', 'Contraste máximo en la transición de luz.'], ['Naranja / firetiger', '#f08a1c', 'Destaca en agua tomada y teñida.']], nublado: [['Firetiger', '#f08a1c', 'Funciona bien en días grises.'], ['Blanco', '#f4f4ef', 'Silueta clara.']], noche: [['Negro', '#1b1b1d', 'Silueta.'], ['Luminiscente', '#e9f7c9', 'Calamar y sepia: tela o cuerpo fosforescente.']] },
+  turbia: { sol: [['Negro / azul', '#1b1b1d', 'La silueta oscura se ve mejor que cualquier color en agua sucia.'], ['Chartreuse fluor', '#d6f53a', 'Si quieres color, el más visible.']], alba: [['Negro / azul', '#1b1b1d', 'Silueta más ruido o vibración.'], ['Chartreuse fluor', '#d6f53a', 'Visible a corta distancia.']], nublado: [['Negro / azul', '#1b1b1d', 'Silueta.'], ['Rojo / naranja', '#d23b2b', 'Contraste en agua color café.']], noche: [['Negro', '#1b1b1d', 'Silueta y señuelos con ruido.'], ['Luminiscente', '#e9f7c9', 'Solo cefalópodos y pesca a corta distancia.']] }
+};
+const TYPES = [
+  ['Minnow / jerkbait', /minnow|jerk/, 'Pez de plástico duro con babero: nada a una profundidad fija y se para en tirones.', 'Amanecer, atardecer, espumas, agua tomada.'],
+  ['Vinilo con cabeza plomada', /vinilo|shad|paddle|jig ?head|cabeza/, 'Cuerpo blando con cola vibrátil; se pesca a cualquier profundidad.', 'Corriente, pleno día, fondo, agua fría.'],
+  ['Superficie (paseante, popper)', /superficie|popper|walker|stick|pencil|paseante/, 'Trabaja arriba, en zigzag o salpicando. Picadas visibles.', 'Poca luz, calma o rizado leve, peces cazando arriba.'],
+  ['Jig metálico / casting jig', /jig met|metal|casting|jigging|cuchar[oó]n/, 'Pieza de metal pesada: se lanza lejos y baja rápido.', 'Pelágicos en superficie, viento, corriente fuerte.'],
+  ['Cucharilla giratoria', /cucharilla|giratoria|spinner/, 'Pala que gira y vibra: clásica de río.', 'Trucha, lucio, black bass, agua tomada.'],
+  ['Crankbait / vibración', /crank|lipless|vibra/, 'Babero grande o sin babero: vibra fuerte y rebota en el fondo.', 'Black bass, lucioperca, agua turbia.'],
+  ['Spinnerbait / chatterbait', /spinnerbait|chatter|buzz/, 'Brazo de alambre con palas: no se engancha y hace mucho ruido.', 'Vegetación, agua turbia, viento.'],
+  ['Montajes texas / drop shot / ned', /texas|drop|ned|carolina|wacky/, 'Vinilos finos sin anzuelo a la vista, pesca lenta.', 'Peces apáticos, frío, tras el frente, pleno sol.'],
+  ['Jibionera / egi / potera', /jibion|egi|potera|calamar/, 'Imitación de gamba o pez con coronas de púas.', 'Calamar y sepia; de noche con luz cerca.'],
+  ['Mosca / ninfa', /mosca|ninfa|seca|streamer/, 'Pesca con cola de rata; imita insectos o alevines.', 'Trucha y salmón, ríos de montaña.']
+];
+function renderLureTool() {
+  const sp = SP[$('#l-sp').value] || SP.lubina, luz = $('#l-luz').value, agua = $('#l-agua').value;
+  const L = rankLures(sp, luz, agua);
+  $('#l-out').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') : '<p class="mut">Esta especie se pesca sobre todo con cebo natural.</p>') + (sp.cebos_naturales?.length ? `<p style="font-size:15px"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
+  $('#l-colors').innerHTML = CR[agua][luz].map(([n, c, d]) => `<div class="sw"><i style="background:${c}"></i><div><b>${n}</b><div class="mut" style="font-size:14px">${d}</div></div></div>`).join('');
+}
+function renderTypes() {
+  const who = rx => D.species.filter(s => (s.senuelos || []).some(l => rx.test((l.tipo || '').toLowerCase()))).map(s => s.nombre.split(' (')[0]);
+  $('#l-types').innerHTML = `<thead><tr><th>Tipo</th><th>Qué hace</th><th>Cuándo</th><th>Especies</th></tr></thead><tbody>${TYPES.map(([n, rx, a, b]) => `<tr><td><b>${n}</b></td><td>${a}</td><td>${b}</td><td>${esc(who(rx).join(', ') || '—')}</td></tr>`).join('')}</tbody>`;
+}
+['#l-sp', '#l-luz', '#l-agua'].forEach(id => $(id).addEventListener('change', renderLureTool));
+
+/* ---------- CIENCIA ---------- */
+function renderCiencia() {
+  $('#s-lead').textContent = 'Lo que más decide es la temperatura del agua y la temporada; después, la luz del amanecer y el atardecer y, en el mar, que el agua se mueva con la marea. La presión, la luna y las tablas solunares pesan poco según los estudios: esta app las cuenta, pero con poco peso.';
+  $('#s-toc').innerHTML = D.science.headings.map(h => `<a href="#ciencia" data-to="${h.id}">${esc(h.t)}</a>`).join('');
+  const EV = [['Temperatura y temporada', 3, 'Puerta multiplicativa', 'Fuera del rango de la especie el índice cae hasta un 55 %.'], ['Luz: amanecer y atardecer', 3, 'hasta 38 puntos', 'Curva gaussiana de ~1 h centrada en el orto y el ocaso.'], ['Marea y corriente', 2, 'hasta 28 puntos', 'Máxima a media marea; la estoa resta. Casi nula en el Mediterráneo.'], ['Viento, oleaje y turbidez', 2, '±8–30 %', 'Brisa y espuma suman; temporal y agua muy sucia restan.'], ['Presión (tendencia)', 1, '±15 %', 'Útil como señal de frente: bajando suma, tras el frente resta.'], ['Fase lunar', 1, 'hasta 4 puntos', 'Efecto pequeño (~5 % en estudios con lucio y muskie).'], ['Periodos solunares', 1, 'hasta 10 puntos', 'Estudios de 1950 y 2023 no hallaron relación con las capturas.']];
+  $('#s-ev').innerHTML = EV.map(([n, l, w, d]) => `<div class="ev"><b>${n}</b><p class="mut" style="margin:0;font-size:14px">${d}</p><div style="text-align:right"><div class="lvl" title="Evidencia ${['', 'baja', 'media', 'alta'][l]}">${[1, 2, 3].map(k => `<i class="${k <= l ? 'on' : ''}"></i>`).join('')}</div><small class="mut">${w}</small></div></div>`).join('');
+  $('#s-model').innerHTML = `<p>Para cada cuarto de hora del día la app calcula la posición del sol y de la luna en tu lugar, la marea aproximada y suma puntos:</p><p><b>Índice = (base + luz + solunar + luna + marea) × meteo × temperatura × temporada</b></p><ul style="padding-left:1.1em"><li><b>Luz:</b> e<sup>−(Δt)²/2σ²</sup> con σ ≈ 57 min alrededor del orto y el ocaso, más un extra nocturno en especies de noche y una resta con sol alto.</li><li><b>Solunar:</b> tránsito y antitránsito lunar (σ ≈ 42 min) y salida o puesta de luna, al 60 %.</li><li><b>Marea:</b> velocidad del agua |dh/dt| respecto al máximo; la estoa resta. Mareas vivas suman un 30 %.</li><li><b>Temperatura:</b> lineal entre mínimo, óptimo y máximo de la especie: de ×0,64 a ×1.</li><li><b>Temporada:</b> ×0,82 fuera de los mejores meses.</li></ul><p class="mut" style="font-size:14px">Los pesos salen del informe de abajo. Los rangos de temperatura por especie son estimaciones: tu diario de capturas es la mejor forma de calibrarlos.</p>`;
+  $('#s-body').innerHTML = D.science.html;
+  $('#s-src').innerHTML = D.fuentes.map(u => /^https?:/.test(u) ? `<li><a href="${esc(u)}" rel="noopener">${esc(u)}</a></li>` : `<li>${esc(u)}</li>`).join('') + `<li>${esc(D.licencias)}</li>` + Object.values(PH).map(p => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.file.replace('images/', ''))}</a>: ${esc(p.autor)}, ${esc(p.licencia)}</li>`).join('');
+}
+$('#s-toc').addEventListener('click', e => { const a = e.target.closest('[data-to]'); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: 'smooth' }); });
+
+/* ---------- COTOS Y NORMAS ---------- */
+let kReg = 'Comunidad de Madrid';
+const CLAVES = {
+  'Comunidad de Madrid': ['Norma: Orden 815/2026 (BOCM 9 de abril de 2026), prorrogada hasta la siguiente.', 'Los lunes, captura y suelta obligatoria de especies autóctonas en toda la Comunidad.', 'Zona truchera: trucha del 2.º domingo de marzo al 3.er domingo de julio; los jueves no festivos no se pesca.', 'Black bass, lucio, lucioperca, carpa, alburno, trucha arcoíris y cangrejos: sin cupo ni talla, y no se pueden devolver al agua.', 'Pez gato, gambusia y percasol no son pescables.', 'Vedado: todas las aguas del Parque Nacional de la Sierra de Guadarrama, El Batán y el perímetro no acotado de Santillana y Pedrezuela. En 2026 el coto V Horcajo está vedado.', 'Licencia autonómica: 15 € un año, 55 € cinco años; interautonómica 25 €.', 'La nueva Ley 4/2026 de Caza y Pesca entra en vigor el 6 de enero de 2027, según la web de la Comunidad: revisa si cambia algo.'],
+  'Castilla-La Mancha': ['Norma: Orden 20/2026 (DOCM 12 de febrero de 2026).', 'Trucha común: solo sin muerte en toda la comunidad.', 'Aguas trucheras: baja montaña del 1 de abril al 30 de septiembre; alta montaña del 1 de mayo al 15 de octubre.', 'Guadalajara cierra casi todas las trucheras el 31 de julio (30 de septiembre en El Vado, Pálmaces, Alcorlo, Beleña, Henares y Tajo).', 'Lucio, lucioperca, siluro y carpa solo en las masas listadas: Entrepeñas, Buendía, Bolarque, Alarcón, Contreras, Tajo toledano, etc.', 'Embarcaciones prohibidas en aguas trucheras y en el Tajo entre las presas de Zorita y Almoguera.', 'Alarcón prohíbe pez vivo, boilies de huevo y clonks; en Azután se prohíbe cebar.', 'Licencia: unos 8,88 € al año según la ficha de tasa (sin confirmar); los residentes no pagan.'],
+  'Castilla y León': ['Plazo abierto: la solicitud del sorteo de cotos de 2027 es del 1 al 15 de diciembre. El sorteo es el 8 de enero de 2027, la elección desde el 18 de enero y los permisos sobrantes desde el 9 de marzo.', 'Aguas libres: trucha con cupo 0 (en la práctica, sin muerte).', 'Ávila y Segovia abren el 3.er sábado de marzo y cierran el 15 de julio (Ávila) y el 31 de julio (Segovia); Alberche, Tormes bajo, Eresma, Moros y Riaza siguen hasta el 15 de octubre.', 'Ciprínidos: 2 por especie y día; 0 del 1 de mayo al 15 de julio.', 'Licencia: 15,20 € por 5 años, bonificada al 100 % en 2026 y 2027; interautonómica 25 €.', 'Pago de cotos solo con tarjeta; el permiso es nominal con localizador.', 'Norma leída: Orden MAV/1570/2024. La de cotos vigente en 2026 (MAV/1506/2025) no se pudo abrir: consulta la web.']
+};
+const para = t => esc(t).split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ(])/).reduce((a, x) => { const l = a[a.length - 1]; if (l && l.length < 380) a[a.length - 1] += ' ' + x; else a.push(x); return a; }, []).map(x => `<p style="margin:.3em 0 .7em">${x}</p>`).join('');
+function renderCotos() {
+  $('#k-reg').innerHTML = D.regiones.map(r => `<button type="button" data-reg="${esc(r.comunidad)}" aria-pressed="${r.comunidad === kReg}">${esc(r.comunidad)}</button>`).join('');
+  const r = D.regiones.find(x => x.comunidad === kReg) || D.regiones[0];
+  const link = (u, t, ghost) => safeUrl(u) ? `<a class="btn${ghost ? ' ghost' : ''}" href="${esc(u)}" rel="noopener">${t}</a>` : '';
+  $('#k-norm').innerHTML = `<div class="card" style="grid-column:span 2"><h3>Normas de pesca</h3><p class="mut" style="font-size:14px;margin:.3em 0 .8em">${esc(r.norma_vigente || '')}</p><ul style="padding-left:1.1em;margin:.2em 0 1em">${(CLAVES[r.comunidad] || []).map((x, i) => `<li style="margin-bottom:6px">${i === 0 && /Plazo abierto/.test(x) ? '<b>' + esc(x) + '</b>' : esc(x)}</li>`).join('')}</ul><details><summary style="cursor:pointer;font-weight:700;min-height:44px">Normativa completa (resumen de la investigación)</summary><div style="font-size:15px;margin-top:8px">${para(r.normativa_resumen || '')}</div></details><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${link(r.url_norma, 'Leer la norma oficial', true)}</div></div>
+  <div class="card"><h3>Licencia</h3><div style="font-size:15px;margin:.5em 0 1em">${para(r.licencia || '')}</div><div style="display:grid;gap:8px">${link(r.url_licencia, 'Sacar y pagar la licencia')}${link(r.url_licencia_inmediata, 'Licencia de 1 mes al momento', true)}</div><h3 style="margin-top:18px">Permisos de cotos</h3><p style="font-size:15px">${esc(r.como_reservar || '')}</p>${link(r.url_reserva_cotos, 'Reservar y pagar cotos')}</div>`;
+  const q = $('#k-q').value.trim().toLowerCase(), f = $('#k-sp').value;
+  const list = D.cotos.filter(c => c.comunidad === r.comunidad && (!f || c.especies.includes(f)) && (!q || [c.nombre, c.rio_o_embalse, c.municipio, c.provincia].join(' ').toLowerCase().includes(q)));
+  $('#k-ct').textContent = list.length + ' cotos en ' + r.comunidad;
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
+  $('#k-cotos').innerHTML = list.map(c => { const u = safeUrl(c.url_reserva) || safeUrl(r.url_reserva_cotos); const sp = D.spots.find(p => p.coto === c.id); return `<div class="coto"><b style="font-size:18px">${esc(c.nombre)}</b><span class="tags"><span class="pill" style="background:var(--bg)">${esc(c.tipo)}</span><span class="pill" style="background:var(--bg)">${esc(c.provincia || '')}</span>${c.especies.map(e => `<span class="pill" style="background:var(--bg)">${esc(SP[e]?.nombre.split(' (')[0] || e)}</span>`).join('')}</span><dl>${row('Agua', c.rio_o_embalse)}${row('Municipio', c.municipio)}${row('Temporada', c.temporada)}${row('Días', c.dias_habiles)}${row('Permisos', c.permisos_dia)}${row('Precio', c.precio || 'no publicado')}${row('Cupo', c.cupo)}</dl>${c.como_reservar || c.notas ? `<details style="font-size:14px"><summary style="cursor:pointer;font-weight:600;min-height:36px">Cómo reservar y notas</summary>${c.como_reservar ? `<p style="margin:.3em 0">${esc(c.como_reservar)}</p>` : ''}${c.notas ? `<p class="mut" style="margin:.3em 0">${esc(c.notas)}</p>` : ''}</details>` : ''}<div style="display:flex;gap:8px;flex-wrap:wrap">${u ? `<a class="btn" href="${esc(u)}" rel="noopener">Reservar y pagar</a>` : ''}${sp ? `<button class="btn ghost" type="button" data-go="${esc(sp.id)}">Previsión</button>` : ''}</div></div>`; }).join('') || '<p class="mut">Ningún coto coincide.</p>';
+  const T = D.tramos.filter(t => t.comunidad === r.comunidad);
+  $('#k-ved').innerHTML = `<thead><tr><th>Tramo</th><th>Río</th><th>Desde – hasta</th><th>Qué es</th><th>Vigencia</th></tr></thead><tbody>${T.map(t => `<tr><td><b>${esc(t.nombre)}</b>${t.provincia ? '<br><span class="mut">' + esc(t.provincia) + '</span>' : ''}</td><td>${esc(t.rio)}</td><td>${esc([t.desde, t.hasta].filter(x => x && x !== '-').join(' – '))}</td><td>${/vedad|prohib|refugio/i.test(t.motivo) ? '<span class="pill" style="background:#d0505a;color:#fff">Vedado</span> ' : /suelta|sin muerte/i.test(t.motivo) ? '<span class="pill">Sin muerte</span> ' : ''}${esc(t.motivo)}</td><td>${esc(t.vigencia)}${safeUrl(t.fuente_url) ? ` · <a href="${esc(t.fuente_url)}" rel="noopener">fuente</a>` : ''}</td></tr>`).join('')}</tbody>`;
+  $('#k-src').textContent = (r.comunidad === 'Comunidad de Madrid' ? (D.madridMeta?.aviso || '') : (D.alrAviso || '')) + ' Precios y plazas cambian cada temporada: confirma siempre en la web oficial antes de ir.';
+}
+$('#k-reg').addEventListener('click', e => { const b = e.target.closest('[data-reg]'); if (!b) return; kReg = b.dataset.reg; renderCotos(); });
+$('#k-q').addEventListener('input', renderCotos); $('#k-sp').addEventListener('change', renderCotos);
+$('#k-cotos').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) goSpot(g.dataset.go); });
+
+/* ---------- DIARIO ---------- */
+let log = store.get('log', null), trash = null;
+if (!log) { const d = today(); const ago = n => { const x = new Date(d); x.setDate(x.getDate() - n); return ymd(x); }; log = [{ id: 1, date: ago(9), hora: '08:40', sp: 'trucha_comun', spot: 'rio_lozoya_alto', kg: .4, cm: 31, lure: 'Ninfa de tungsteno', sol: true, ej: true }, { id: 2, date: ago(5), hora: '18:10', sp: 'black_bass', spot: 'emb_san_juan', kg: 1.2, cm: 41, lure: 'Vinilo texas verde calabaza', sol: false, ej: true }, { id: 3, date: ago(2), hora: '17:30', sp: 'carpa', spot: 'emb_valmayor', kg: 6.2, cm: 68, lure: 'Maíz en method feeder', sol: false, ej: true }]; store.set('log', log); }
+function idxFor(e) {
+  const s = SPOT[e.spot], sp = SP[e.sp]; if (!s || !sp) return '';
+  const day = parseYmd(e.date), f = forecast(e.spot, e.sp, day, st.cond, null);
+  const m = /^(\d{1,2}):?(\d{2})?$/.exec(e.hora || ''); if (!m) return f.dayScore;
+  const i = Math.min(96, Math.round((+m[1] * 60 + +(m[2] || 0)) / 15)); return Math.round(f.pts[i].v);
+}
+function renderDiario() {
+  const n = log.length, kinds = new Set(log.map(e => e.sp)).size, big = log.reduce((a, e) => Math.max(a, +e.kg || 0), 0), rel = n ? Math.round(log.filter(e => e.sol).length / n * 100) : 0;
+  const idx = log.map(idxFor).filter(v => v !== ''), avg = idx.length ? Math.round(idx.reduce((a, b) => a + b, 0) / idx.length) : 0;
+  $('#d-stats').innerHTML = [[n, 'capturas'], [kinds, 'especies'], [big ? big.toFixed(1) + ' kg' : '—', 'mayor pieza'], [rel + ' %', 'devueltas'], [avg || '—', 'índice medio al picar']].map(([v, l]) => `<div class="card stat"><b>${v}</b>${l}</div>`).join('');
+  $('#d-table').innerHTML = `<thead><tr><th>Fecha</th><th>Especie</th><th>Lugar</th><th>Peso / talla</th><th>Señuelo</th><th>Índice</th><th></th></tr></thead><tbody>${[...log].sort((a, b) => (b.date + b.hora).localeCompare(a.date + a.hora)).map(e => `<tr><td>${esc(FD.format(parseYmd(e.date)))} ${esc(e.hora)}${e.ej ? ' <span class="pill">Ejemplo</span>' : ''}</td><td>${esc(SP[e.sp]?.nombre.split(' (')[0] || e.sp)}</td><td>${esc(SPOT[e.spot]?.nombre || e.spot)}</td><td>${e.kg ? esc(e.kg) + ' kg' : ''}${e.cm ? ' · ' + esc(e.cm) + ' cm' : ''}${e.sol ? ' · devuelta' : ''}</td><td>${esc(e.lure)}</td><td>${idxFor(e)}</td><td><button class="btn ghost" type="button" data-del="${e.id}" aria-label="Borrar captura">Borrar</button></td></tr>`).join('')}</tbody>`;
+  if (!n) $('#d-table').innerHTML = '<tbody><tr><td class="mut">Aún no hay capturas. Apunta la primera con el formulario.</td></tr></tbody>';
+  $('#d-undo').disabled = !trash;
+}
+$('#d-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = { id: Date.now(), date: $('#d-date').value || ymd(today()), hora: $('#d-hora').value.trim(), sp: $('#d-sp').value, spot: $('#d-spot').value, kg: parseFloat($('#d-kg').value) || null, cm: parseFloat($('#d-cm').value) || null, lure: $('#d-lure').value.trim(), sol: $('#d-sol').checked };
+  log.push(r); store.set('log', log); renderDiario(); $('#d-msg').textContent = `Guardada: ${SP[r.sp].nombre.split(' (')[0]}, índice ${idxFor(r)} en ese momento.`;
+  ['#d-kg', '#d-cm', '#d-hora'].forEach(id => $(id).value = '');
+});
+$('#d-table').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; const i = log.findIndex(x => String(x.id) === b.dataset.del); if (i < 0) return; trash = log.splice(i, 1)[0]; store.set('log', log); renderDiario(); });
+$('#d-undo').addEventListener('click', () => { if (!trash) return; log.push(trash); trash = null; store.set('log', log); renderDiario(); });
+$('#d-copy').addEventListener('click', async () => {
+  const csv = ['fecha;hora;especie;lugar;kg;cm;senuelo;devuelta', ...log.map(e => [e.date, e.hora, SP[e.sp]?.nombre, SPOT[e.spot]?.nombre, e.kg ?? '', e.cm ?? '', e.lure, e.sol ? 'sí' : 'no'].map(v => String(v ?? '').replace(/;/g, ',')).join(';'))].join('\n');
+  try { await navigator.clipboard.writeText(csv); $('#d-msg').textContent = 'Diario copiado: pégalo en una hoja de cálculo.'; } catch { $('#d-msg').textContent = 'El navegador no dejó copiar.'; }
+});
+
+/* ---------- PORTADA: mejores sitios hoy, favoritos, bienvenida, buscador ---------- */
+const DEF_PREFS = ['black_bass', 'trucha_comun', 'carpa', 'lucio'];
+function renderTop() {
+  const want = prefs?.length ? prefs : DEF_PREFS, t0 = today();
+  const cand = D.spots.filter(p => p.area && p.tipo_agua !== 'vedado');
+  const rows = [];
+  for (const p of cand) {
+    const sps = p.especies.filter(id => want.includes(id)); if (!sps.length) continue;
+    let best = null; for (const id of sps) { const f = forecast(p.id, id, t0, st.cond, null); if (!best || f.dayScore > best.f.dayScore) best = { id, f }; }
+    rows.push({ p, ...best, fav: favs.includes(p.id) });
+  }
+  rows.sort((a, b) => b.fav - a.fav || b.f.dayScore - a.f.dayScore);
+  const names = want.map(id => SP[id]?.nombre.split(' (')[0].toLowerCase()).filter(Boolean);
+  $('#t-sub').textContent = 'Para ' + names.join(', ') + (favs.length ? '. Tus sitios guardados salen primero.' : '.') + ' Pulsa una tarjeta para ver su previsión.';
+  $('#t-rail').innerHTML = rows.slice(0, 12).map(({ p, id, f, fav }) => { const ph = spotPhoto(p); return `<button class="pc" type="button" data-go="${esc(p.id)}" data-gosp="${id}"><span class="ph" style="${bg(ph)}"><b>${f.dayScore}</b><span class="sp">${esc(SP[id].nombre.split(' (')[0])}</span></span><span class="tx"><strong>${fav ? '★ ' : ''}${esc(p.nombre)}</strong><span class="mut" style="font-size:14px">Mejor hora ${hm(f.wins[0]?.peak)} · ${esc(p.distancia_madrid || p.municipio || p.provincia || '')}</span><span style="font-size:14px">${esc(AGUA[p.tipo_agua] || '')}</span></span></button>`; }).join('') || '<p class="mut">No hay sitios para esas especies cerca de Madrid. Cambia tus especies.</p>';
+}
+$('#t-rail').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goSpot(b.dataset.go, b.dataset.gosp); });
+function toggleFav(id) { favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id]; store.set('favs', favs); }
+$('#h-fav').addEventListener('click', () => { toggleFav(st.spot); $('#h-fav').setAttribute('aria-pressed', favs.includes(st.spot)); renderTop(); });
+$('#v-mapa').addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (!b) return; e.stopPropagation(); toggleFav(b.dataset.fav); renderMap(); }, true);
+// bienvenida
+const ONB = ['black_bass', 'trucha_comun', 'carpa', 'lucio', 'lucioperca', 'barbo', 'siluro', 'perca', 'trucha_arcoiris', 'cacho', 'tenca', 'boga'];
+let chosen = new Set(prefs || DEF_PREFS);
+function openOnb() {
+  chosen = new Set(prefs || DEF_PREFS);
+  $('#onb-sp').innerHTML = ONB.filter(id => SP[id]).map(id => `<button type="button" class="chip" data-pick="${id}" aria-pressed="${chosen.has(id)}"><i style="${bg(spPhoto(id))}"></i>${esc(SP[id].nombre.split(' (')[0])}</button>`).join('');
+  $('#onb').showModal();
+}
+$('#onb-sp').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const id = b.dataset.pick; chosen.has(id) ? chosen.delete(id) : chosen.add(id); b.setAttribute("aria-pressed", chosen.has(id)); });
+$('#onb-ok').addEventListener('click', () => { prefs = [...chosen]; if (!prefs.length) prefs = DEF_PREFS; store.set('prefs', prefs); $('#onb').close(); if (!prefs.includes(st.sp)) { const p = D.spots.find(x => x.area === 'madrid' && x.tipo_agua !== 'vedado' && x.especies.includes(prefs[0])); if (p) { st.spot = p.id; st.sp = prefs[0]; $('#q-spot').value = p.id; fillSpecies(); save(); } } renderHoy(); renderTop(); });
+$('#onb-skip').addEventListener('click', () => { if (!prefs) { prefs = DEF_PREFS; store.set('prefs', prefs); } $('#onb').close(); });
+$('#t-prefs').addEventListener('click', openOnb);
+// buscador
+const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function search(q) {
+  q = norm(q.trim()); if (q.length < 2) return '<p class="mut">Escribe al menos 2 letras.</p>';
+  const r = [];
+  for (const p of D.spots) if (norm(p.nombre + ' ' + (p.municipio || '') + ' ' + (p.provincia || '')).includes(q)) r.push(`<button type="button" data-r="spot:${esc(p.id)}"><i style="${bg(spotPhoto(p))}"></i><span><b>${esc(p.nombre)}</b><small>Lugar · ${esc(p.municipio || p.provincia || p.comunidad)}</small></span></button>`);
+  for (const s of D.species) if (norm(s.nombre + ' ' + s.cientifico).includes(q)) r.push(`<button type="button" data-r="sp:${s.id}"><i style="${bg(spPhoto(s.id))}"></i><span><b>${esc(s.nombre)}</b><small>Especie</small></span></button>`);
+  for (const c of D.cotos) if (norm(c.nombre + ' ' + c.rio_o_embalse + ' ' + c.municipio).includes(q)) r.push(`<button type="button" data-r="coto:${esc(c.comunidad)}"><i></i><span><b>${esc(c.nombre)}</b><small>Coto · ${esc(c.provincia || '')}</small></span></button>`);
+  return r.slice(0, 30).join('') || '<p class="mut">Nada coincide. Prueba con el nombre del río, del embalse o del pueblo.</p>';
+}
+$('#b-search').addEventListener('click', () => { $('#srch-r').innerHTML = ''; $('#srch').showModal(); $('#srch-q').value = ''; $('#srch-q').focus(); });
+$('#srch-q').addEventListener('input', e => { $('#srch-r').innerHTML = search(e.target.value); });
+$('#srch').addEventListener('click', e => {
+  if (e.target.id === 'srch') { $('#srch').close(); return; }
+  const b = e.target.closest('[data-r]'); if (!b) return; const [k, v] = b.dataset.r.split(/:(.*)/); $('#srch').close();
+  if (k === 'spot') { mapSel = v; location.hash = 'mapa'; route(); renderMap(); }
+  if (k === 'sp') openSpecies(v);
+  if (k === 'coto') { kReg = v; location.hash = 'cotos'; }
+});
+
+/* ---------- navegación ---------- */
+const VIEWS = ['hoy', 'mapa', 'cotos', 'especies', 'senuelos', 'ciencia', 'diario'];
+const done = {};
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'hoy';
+  VIEWS.forEach(k => $('#v-' + k).classList.toggle('on', k === v));
+  document.querySelectorAll('nav a, .tabbar a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'hoy') { renderHoy(); renderTop(); }
+  if (v === 'mapa') renderMap();
+  if (v === 'especies' && !done.esp) { done.esp = 1; renderEsp(); }
+  if (v === 'senuelos' && !done.sen) { done.sen = 1; $('#l-sp').value = st.sp; renderLureTool(); renderTypes(); }
+  if (v === 'ciencia' && !done.cie) { done.cie = 1; renderCiencia(); }
+  if (v === 'diario') renderDiario();
+  if (v === 'cotos') renderCotos();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (!b) return; st.mode = b.dataset.mode; save(); renderSegs(); renderHoy(); });
+fillSelects(); $('#q-spot').value = st.spot; fillSpecies(); renderSegs();
+$('#q-date').value = st.date; $('#d-date').value = st.date; $('#d-sp').value = st.sp; $('#d-spot').value = st.spot;
+$('#k-sp').innerHTML = '<option value="">Todas</option>' + D.species.filter(x => x.tipo !== 'mar').sort((a, b) => a.nombre.localeCompare(b.nombre)).map(x => `<option value="${x.id}">${esc(x.nombre)}</option>`).join('');
+$('#m-intro').textContent = `${D.spots.length} zonas de mar, ríos y embalses, ordenadas por el mejor índice de hoy. En rojo, los vedados. ${D.aviso}`;
+$('#e-intro').textContent = `${D.species.length} especies de mar y agua dulce con temporada, horas, técnicas y señuelos. La franja verde marca los mejores meses; el contorno naranja, el mes actual.`;
+addEventListener('hashchange', route); route(); loadLive();
+if (!prefs) setTimeout(openOnb, 400);
+}

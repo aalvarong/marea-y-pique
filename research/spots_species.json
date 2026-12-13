@@ -1,0 +1,2296 @@
+{
+ "aviso": "Datos orientativos. Tallas, cupos y vedas cambian por caladero y comunidad: verificar siempre la normativa vigente. Campos null o 'verificar normativa autonómica' = dato no confirmado. Las coordenadas de los spots son aproximadas (zona general, no punto exacto de pesca).",
+ "species": [
+  {
+   "id": "lubina",
+   "nombre": "Lubina (róbalo)",
+   "cientifico": "Dicentrarchus labrax",
+   "tipo": "mar",
+   "temporada_mejor": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "veda_notas": "Cantábrico-Noroeste y Golfo de Cádiz: Reglamento UE 2024/257 y RD 664/2023 limitan cupo (en Euskadi: 1 ejemplar/día al este de Donostia, 5 kg al oeste, según web del Gobierno Vasco). Cataluña 2025: cupos diarios reducidos (fuente prensa). Verificar normativa autonómica.",
+   "talla_minima_cm": 42,
+   "talla_nota": "42 cm al oeste de Donostia/Noroeste según fuente oficial vasca; 44 cm al este de Isla Santa Clara. Mediterráneo: verificar normativa autonómica (fuentes dan 36-40).",
+   "habitat": "Costa rocosa batida, espumeros, desembocaduras, rías, puertos, playas con rompiente, estuarios y rías.",
+   "horas_mejores": "Amanecer, atardecer y noche; cambio de marea.",
+   "condiciones_ideales": "Mar movido y agua algo turbia; corriente de marea; baja luz; viento moderado hacia la costa; coeficientes de marea medios-altos.",
+   "tecnicas": [
+    "spinning ligero/medio",
+    "surfcasting",
+    "pesca a fondo con cebo vivo",
+    "jigheads con vinilos",
+    "pesca nocturna con minnow"
+   ],
+   "senuelos": [
+    {
+     "tipo": "minnow flotante/suspending",
+     "modelo_ejemplo": "Daiwa Shoreline Shiner, Savage Gear Sandeel, Duo Tide Minnow",
+     "color": "anchovy, sardina, verdoso con lomo oscuro",
+     "peso_tamano": "13-17 cm",
+     "cuando": "primeras luces y espumeros"
+    },
+    {
+     "tipo": "vinilo plomado (paddle tail)",
+     "modelo_ejemplo": "Fiiish Black Minnow, Keitech Easy Shiner",
+     "color": "natural, blanco, chartreuse",
+     "peso_tamano": "15-30 g, 9-13 cm",
+     "cuando": "con más luz o corriente"
+    },
+    {
+     "tipo": "pez de superficie (walker)",
+     "modelo_ejemplo": "Duo Realis Pencil, Xorus Patchinko",
+     "color": "blanco/plata",
+     "peso_tamano": "10-12 cm",
+     "cuando": "agua calma al alba/ocaso"
+    }
+   ],
+   "cebos_naturales": [
+    "gusana americana",
+    "cangrejo",
+    "sardina",
+    "lombriz de arena",
+    "anguila pequeña",
+    "camarón vivo"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Trabaja los espumeros y las bocas de ría con marea entrante o saliente",
+    "Usa trenzado 0,12-0,16 mm y fluorocarbono 0,30-0,40 mm",
+    "Respeta talla y cupo; devuelve con cuidado las piezas grandes"
+   ]
+  },
+  {
+   "id": "dorada",
+   "nombre": "Dorada",
+   "cientifico": "Sparus aurata",
+   "tipo": "mar",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Cupos autonómicos (Baleares y Cataluña han fijado cupos diarios; en Cataluña 2025 se citan 7 doradas/día). Verificar normativa autonómica.",
+   "talla_minima_cm": 20,
+   "talla_nota": "20 cm en tablas de Andalucía y Mediterráneo (algunas fuentes dan 19 cm en Cantábrico; Cataluña ha subido a 30 cm según prensa). Verificar normativa autonómica.",
+   "habitat": "Fondos de arena y roca cercanos, lagunas costeras, puertos, bocas de estuario y salinas.",
+   "horas_mejores": "Amanecer, atardecer y noche.",
+   "condiciones_ideales": "Agua templada, mar tranquilo a moderado, marea en movimiento.",
+   "tecnicas": [
+    "pesca a fondo",
+    "surfcasting",
+    "pesca con boya y cebo",
+    "spinning con vinilos pequeños (poco común)"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo pequeño",
+     "modelo_ejemplo": "Keitech Easy Shiner 2\"",
+     "color": "natural, rosa",
+     "peso_tamano": "3-7 g",
+     "cuando": "puertos y bocas con agua clara"
+    }
+   ],
+   "cebos_naturales": [
+    "mejillón",
+    "coquina",
+    "gamba",
+    "cangrejo",
+    "gusana",
+    "berberecho"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Aparejos finos y sensibles",
+    "Cebos de molusco en fondos mixtos"
+   ]
+  },
+  {
+   "id": "sargo",
+   "nombre": "Sargo",
+   "cientifico": "Diplodus sargus",
+   "tipo": "mar",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    9,
+    10,
+    11
+   ],
+   "veda_notas": "Cupos/vedas variables según CCAA; verificar normativa autonómica.",
+   "talla_minima_cm": 15,
+   "talla_nota": "15 cm en RD 560/1995 (Diplodus spp.), 22 cm en Canarias según su normativa; verificar normativa vigente.",
+   "habitat": "Roca y escollera, zonas de oleaje, algas y puertos.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Mar con algo de oleaje y agua clara; marea moviendo.",
+   "tecnicas": [
+    "pesca a la boya o inglesa",
+    "fondo con cebo",
+    "spinning ultra ligero"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo mini",
+     "modelo_ejemplo": "Berkley Gulp Sandworm",
+     "color": "natural",
+     "peso_tamano": "3-5 cm",
+     "cuando": "agua clara"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "gusana",
+    "mejillón",
+    "cangrejo pequeño",
+    "pan de engodo"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Engodo con pan y sardina para atraer",
+    "Hilo fino y anzuelos pequeños"
+   ]
+  },
+  {
+   "id": "raya",
+   "nombre": "Raya",
+   "cientifico": "Raja spp. (R. clavata, R. brachyura)",
+   "tipo": "mar",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Varias especies protegidas o con captura prohibida; muchas rayas deben devolverse. Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Fondos de arena y fango, bahías y estuarios.",
+   "horas_mejores": "Tarde y noche.",
+   "condiciones_ideales": "Mar tranquilo, marea en movimiento.",
+   "tecnicas": [
+    "surfcasting",
+    "fondo desde barca"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "sardina",
+    "calamar",
+    "cangrejo",
+    "lanzón",
+    "caballa"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Manipular con cuidado y devolver las especies protegidas"
+   ]
+  },
+  {
+   "id": "pargo",
+   "nombre": "Pargo",
+   "cientifico": "Pagrus pagrus",
+   "tipo": "mar",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Fondos rocosos algo profundos, fuera de costa o acantilados.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Mar en calma, buena corriente.",
+   "tecnicas": [
+    "curricán ligero",
+    "fondo",
+    "jigging ligero"
+   ],
+   "senuelos": [
+    {
+     "tipo": "jig lento",
+     "modelo_ejemplo": "Major Craft Jigpara",
+     "color": "rosa, rojo",
+     "peso_tamano": "40-80 g",
+     "cuando": "fondos de 20-50 m"
+    }
+   ],
+   "cebos_naturales": [
+    "sardina",
+    "calamar",
+    "gamba"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Pescar fondos mixtos cerca de roca"
+   ]
+  },
+  {
+   "id": "denton",
+   "nombre": "Dentón",
+   "cientifico": "Dentex dentex",
+   "tipo": "mar",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Baleares fijó cupos diarios; verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Fondos rocosos con tapiz de algas, paredes y cabos, 10-60 m.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua clara, corrientes moderadas.",
+   "tecnicas": [
+    "jigging",
+    "curricán",
+    "fondo con cebo vivo"
+   ],
+   "senuelos": [
+    {
+     "tipo": "jig",
+     "modelo_ejemplo": "Shimano Ocea Stinger",
+     "color": "plata, rosa",
+     "peso_tamano": "60-150 g",
+     "cuando": "fondos 30-60 m"
+    }
+   ],
+   "cebos_naturales": [
+    "calamar vivo",
+    "sepia",
+    "sardina",
+    "jurel pequeño"
+   ],
+   "dificultad": 4,
+   "consejos": [
+    "Buscar caídas de fondo y cantiles"
+   ]
+  },
+  {
+   "id": "serviola",
+   "nombre": "Serviola / pez limón",
+   "cientifico": "Seriola dumerili",
+   "tipo": "mar",
+   "temporada_mejor": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Aguas abiertas cerca de roquedos, bajos y FADs; en Canarias costa.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua clara y corriente.",
+   "tecnicas": [
+    "jigging",
+    "vivo",
+    "popping"
+   ],
+   "senuelos": [
+    {
+     "tipo": "jig",
+     "modelo_ejemplo": "Shimano Ocea Jigger",
+     "color": "plata/azul",
+     "peso_tamano": "100-250 g",
+     "cuando": "bajos de 40-80 m"
+    },
+    {
+     "tipo": "popper",
+     "modelo_ejemplo": "Shimano Ocea Pop Orca",
+     "color": "blanco",
+     "peso_tamano": "130-190 mm",
+     "cuando": "superficie con actividad"
+    }
+   ],
+   "cebos_naturales": [
+    "caballa viva",
+    "jurel vivo",
+    "calamar"
+   ],
+   "dificultad": 5,
+   "consejos": [
+    "Material fuerte y freno bien ajustado"
+   ]
+  },
+  {
+   "id": "palometa",
+   "nombre": "Palometa / palometón",
+   "cientifico": "Trachinotus ovatus / Lichia amia",
+   "tipo": "mar",
+   "temporada_mejor": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Rompientes, playas y costa expuesta.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Mar con oleaje moderado, agua clara-verdosa.",
+   "tecnicas": [
+    "spinning",
+    "surfcasting ligero"
+   ],
+   "senuelos": [
+    {
+     "tipo": "popper/vinilo/cuchara",
+     "modelo_ejemplo": "Spoon Dexter, Cebo vinilo 7cm",
+     "color": "plata",
+     "peso_tamano": "10-30 g",
+     "cuando": "actividad en superficie"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "gusana",
+    "sardina"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Lanzar a zonas de agua blanca"
+   ]
+  },
+  {
+   "id": "anjova",
+   "nombre": "Anjova (pez azul)",
+   "cientifico": "Pomatomus saltatrix",
+   "tipo": "mar",
+   "temporada_mejor": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Desembocaduras, costas abiertas, zonas con bancos de sardina; Cantábrico/Galicia.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Mar picado con agua clara.",
+   "tecnicas": [
+    "spinning pesado",
+    "curricán",
+    "vivo"
+   ],
+   "senuelos": [
+    {
+     "tipo": "cuchara/popper/jig",
+     "modelo_ejemplo": "Kastmaster, popper de 120 mm",
+     "color": "plata",
+     "peso_tamano": "20-50 g",
+     "cuando": "cebaderos"
+    }
+   ],
+   "cebos_naturales": [
+    "sardina",
+    "caballa viva"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Usa cable acerado por los dientes"
+   ]
+  },
+  {
+   "id": "bonito",
+   "nombre": "Bonito del norte / bonito listado",
+   "cientifico": "Sarda sarda / Katsuwonus pelamis",
+   "tipo": "mar",
+   "temporada_mejor": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Mar abierto y costa en pasos de cardumen.",
+   "horas_mejores": "Primeras horas y tarde.",
+   "condiciones_ideales": "Corrientes y mar abierto.",
+   "tecnicas": [
+    "curricán",
+    "jigging",
+    "spinning desde costa en caídas de cabos"
+   ],
+   "senuelos": [
+    {
+     "tipo": "cucharilla/jig",
+     "modelo_ejemplo": "Rapala X-Rap",
+     "color": "plata, azul",
+     "peso_tamano": "15-60 g",
+     "cuando": "pasos de cardumen"
+    }
+   ],
+   "cebos_naturales": [
+    "sardina",
+    "calamar"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Escuchar y buscar aves y actividad"
+   ]
+  },
+  {
+   "id": "caballa",
+   "nombre": "Caballa",
+   "cientifico": "Scomber scombrus",
+   "tipo": "mar",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": 18,
+   "talla_nota": "18 cm en Cantábrico-Noroeste según tabla estatal (verificar).",
+   "habitat": "Puertos, bahías, escolleras y aguas abiertas.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua fresca, corriente.",
+   "tecnicas": [
+    "plumas",
+    "spinning ultra ligero",
+    "jigging pequeño"
+   ],
+   "senuelos": [
+    {
+     "tipo": "plumas/sabikis",
+     "modelo_ejemplo": "Sabiki 6-8 anzuelos",
+     "color": "multicolor",
+     "peso_tamano": "plomo 20-40 g",
+     "cuando": "puertos"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "trozo de caballa"
+   ],
+   "dificultad": 1,
+   "consejos": [
+    "Excelente especie para iniciarse"
+   ]
+  },
+  {
+   "id": "jurel",
+   "nombre": "Jurel",
+   "cientifico": "Trachurus trachurus",
+   "tipo": "mar",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": 15,
+   "talla_nota": "Referencia estatal 15 cm; verificar.",
+   "habitat": "Puertos y costa; bancos en aguas medias.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua tranquila o mar suave.",
+   "tecnicas": [
+    "plumas",
+    "spinning ligero",
+    "boya"
+   ],
+   "senuelos": [
+    {
+     "tipo": "plumas",
+     "modelo_ejemplo": "Sabiki",
+     "color": "rosa/plata",
+     "peso_tamano": "10-30 g",
+     "cuando": "cardumen visible"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "sardina"
+   ],
+   "dificultad": 1,
+   "consejos": [
+    "Muy útil como cebo vivo para depredadores"
+   ]
+  },
+  {
+   "id": "calamar",
+   "nombre": "Calamar",
+   "cientifico": "Loligo vulgaris",
+   "tipo": "mar",
+   "temporada_mejor": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Puertos y bahías con luz nocturna.",
+   "horas_mejores": "Noche y primeras luces.",
+   "condiciones_ideales": "Agua clara y tranquila, luna nueva.",
+   "tecnicas": [
+    "pesca con poteras/EGI",
+    "jigging ligero"
+   ],
+   "senuelos": [
+    {
+     "tipo": "EGI/potera",
+     "modelo_ejemplo": "Yo-Zuri Aurie-Q, Yamashita Egi Oh",
+     "color": "rosa, naranja, natural",
+     "peso_tamano": "2.5-3.5",
+     "cuando": "noche cerca de focos"
+    }
+   ],
+   "cebos_naturales": [],
+   "dificultad": 2,
+   "consejos": [
+    "Dejar hundir bien y dar tirones suaves"
+   ]
+  },
+  {
+   "id": "sepia",
+   "nombre": "Sepia / choco",
+   "cientifico": "Sepia officinalis",
+   "tipo": "mar",
+   "temporada_mejor": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Fondos de arena, praderas, lagunas y puertos.",
+   "horas_mejores": "Primeras horas y tarde.",
+   "condiciones_ideales": "Agua clara, calma.",
+   "tecnicas": [
+    "potera",
+    "EGI desde puerto o costa"
+   ],
+   "senuelos": [
+    {
+     "tipo": "EGI",
+     "modelo_ejemplo": "Yamashita Egi Oh",
+     "color": "natural, rosa",
+     "peso_tamano": "3.0-3.5",
+     "cuando": "fondos de arena"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "cangrejo"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Trabajar casi en el fondo"
+   ]
+  },
+  {
+   "id": "pulpo",
+   "nombre": "Pulpo",
+   "cientifico": "Octopus vulgaris",
+   "tipo": "mar",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Vedas variables por CCAA; verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "talla_nota": "Se regula por peso (aprox. 1 kg en algunos caladeros), verificar normativa autonómica.",
+   "habitat": "Roca, escollera y cuevas.",
+   "horas_mejores": "Atardecer y noche.",
+   "condiciones_ideales": "Mar en calma.",
+   "tecnicas": [
+    "pulpeira con cangrejo",
+    "jig con cebo",
+    "gancho (no permitido en algunas zonas)"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "cangrejo",
+    "gallina en algunas zonas"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Respetar normas locales sobre método"
+   ]
+  },
+  {
+   "id": "lenguado",
+   "nombre": "Lenguado",
+   "cientifico": "Solea solea",
+   "tipo": "mar",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": 24,
+   "talla_nota": "Referencia común 24 cm; verificar.",
+   "habitat": "Fondos de arena fina y fango, rías y estuarios.",
+   "horas_mejores": "Noche.",
+   "condiciones_ideales": "Aguas tranquilas, marea baja a subir.",
+   "tecnicas": [
+    "fondo",
+    "surfcasting"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "gusana",
+    "lombriz",
+    "gamba pequeña"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Cebo en el fondo sobre arena"
+   ]
+  },
+  {
+   "id": "mujol",
+   "nombre": "Mújol / lisa",
+   "cientifico": "Mugil cephalus / Chelon spp.",
+   "tipo": "mixto",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": 20,
+   "talla_nota": "Referencia común; verificar.",
+   "habitat": "Puertos, estuarios, desembocaduras y lagunas.",
+   "horas_mejores": "Mañana.",
+   "condiciones_ideales": "Agua tranquila, calor.",
+   "tecnicas": [
+    "boya con pan",
+    "fondo",
+    "fly (mosca)"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "pan",
+    "masa",
+    "gusana"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Engodar abundantemente"
+   ]
+  },
+  {
+   "id": "corvina",
+   "nombre": "Corvina",
+   "cientifico": "Argyrosomus regius",
+   "tipo": "mar",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": 45,
+   "talla_nota": "Referencia 45 cm; verificar.",
+   "habitat": "Estuarios y bocas de ría (Guadalquivir), rompientes.",
+   "horas_mejores": "Noche y atardecer.",
+   "condiciones_ideales": "Marea viva, agua turbia.",
+   "tecnicas": [
+    "fondo",
+    "spinning pesado"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo",
+     "modelo_ejemplo": "Fiiish Black Minnow",
+     "color": "blanco",
+     "peso_tamano": "30-60 g",
+     "cuando": "bocas de ría"
+    }
+   ],
+   "cebos_naturales": [
+    "calamar",
+    "sardina",
+    "anguila"
+   ],
+   "dificultad": 4,
+   "consejos": [
+    "Piezas grandes: manipular con guante"
+   ]
+  },
+  {
+   "id": "baila",
+   "nombre": "Baila / pequeña corvina",
+   "cientifico": "Dicentrarchus punctatus",
+   "tipo": "mar",
+   "temporada_mejor": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Aguas costeras someras, puertos.",
+   "horas_mejores": "Atardecer.",
+   "condiciones_ideales": "Agua tranquila.",
+   "tecnicas": [
+    "fondo",
+    "spinning ligero"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo",
+     "modelo_ejemplo": "Keitech",
+     "color": "natural",
+     "peso_tamano": "5-10 g",
+     "cuando": "puertos"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "gusana"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Pescar cerca de fondos con estructuras"
+   ]
+  },
+  {
+   "id": "black_bass",
+   "nombre": "Black bass",
+   "cientifico": "Micropterus salmoides",
+   "tipo": "embalse",
+   "temporada_mejor": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    10
+   ],
+   "veda_notas": "Catch-and-release obligatorio en muchas masas (consultar normativa autonómica); veda durante la freza en algunas CCAA.",
+   "talla_minima_cm": null,
+   "talla_nota": "Variable por comunidad (20-25 cm en algunas); verificar normativa autonómica.",
+   "habitat": "Embalses con vegetación, estructuras, orillas con troncos y rocas.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua 15-25 °C; cielo nublado; barométrica estable.",
+   "tecnicas": [
+    "spinning",
+    "casting",
+    "texas rig",
+    "drop shot",
+    "jerkbait",
+    "crankbait"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo texas",
+     "modelo_ejemplo": "Zoom Brush Hog, Gary Yamamoto Senko",
+     "color": "verde calabaza, negro-azul",
+     "peso_tamano": "4-5\"",
+     "cuando": "cualquier época"
+    },
+    {
+     "tipo": "crankbait",
+     "modelo_ejemplo": "Strike King 1.5",
+     "color": "craw, natural",
+     "peso_tamano": "6-10 cm",
+     "cuando": "primavera"
+    },
+    {
+     "tipo": "spinnerbait",
+     "modelo_ejemplo": "Booyah",
+     "color": "blanco/chartreuse",
+     "peso_tamano": "3/8-1/2 oz",
+     "cuando": "agua turbia"
+    }
+   ],
+   "cebos_naturales": [],
+   "dificultad": 3,
+   "consejos": [
+    "Pesca y suelta",
+    "Cuidar la manipulación en época de freza"
+   ]
+  },
+  {
+   "id": "lucio",
+   "nombre": "Lucio",
+   "cientifico": "Esox lucius",
+   "tipo": "embalse",
+   "temporada_mejor": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "veda_notas": "Veda y talla varían por CCAA (verificar).",
+   "talla_minima_cm": null,
+   "habitat": "Embalses y tramos lentos de ríos con vegetación sumergida.",
+   "horas_mejores": "Mediodía en invierno; amanecer en calor.",
+   "condiciones_ideales": "Agua fría (8-16 °C).",
+   "tecnicas": [
+    "spinning",
+    "jerkbait",
+    "swimbait",
+    "mosca"
+   ],
+   "senuelos": [
+    {
+     "tipo": "swimbait/jerkbait",
+     "modelo_ejemplo": "Rapala X-Rap, Savage Gear",
+     "color": "natural, fire tiger",
+     "peso_tamano": "12-20 cm",
+     "cuando": "agua fría"
+    }
+   ],
+   "cebos_naturales": [
+    "pez vivo (donde esté permitido)"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Usa bajo de acero o fluoro grueso"
+   ]
+  },
+  {
+   "id": "lucioperca",
+   "nombre": "Lucioperca",
+   "cientifico": "Sander lucioperca",
+   "tipo": "embalse",
+   "temporada_mejor": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "veda_notas": "Especie invasora; normativa por CCAA.",
+   "talla_minima_cm": null,
+   "habitat": "Embalses profundos y turbios.",
+   "horas_mejores": "Atardecer y noche.",
+   "condiciones_ideales": "Agua turbia, estructuras profundas.",
+   "tecnicas": [
+    "vertical",
+    "jigging",
+    "dropshot"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo con cabeza plomada",
+     "modelo_ejemplo": "Fiiish, Berkley",
+     "color": "natural",
+     "peso_tamano": "10-21 g",
+     "cuando": "fondos"
+    }
+   ],
+   "cebos_naturales": [
+    "pez vivo (donde permitido)"
+   ],
+   "dificultad": 4,
+   "consejos": [
+    "Recorre fondos con pausas largas"
+   ]
+  },
+  {
+   "id": "trucha_comun",
+   "nombre": "Trucha común",
+   "cientifico": "Salmo trutta fario",
+   "tipo": "rio",
+   "temporada_mejor": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "veda_notas": "Temporada reglamentada por CCAA (normalmente marzo-agosto); verificar.",
+   "talla_minima_cm": null,
+   "talla_nota": "19-22 cm según comunidad; verificar normativa autonómica.",
+   "habitat": "Ríos de montaña de aguas frías y oxigenadas.",
+   "horas_mejores": "Mañana temprana y tarde.",
+   "condiciones_ideales": "Agua clara fría.",
+   "tecnicas": [
+    "mosca seca",
+    "ninfa",
+    "spinning ligero",
+    "cucharilla"
+   ],
+   "senuelos": [
+    {
+     "tipo": "cucharilla/minnow",
+     "modelo_ejemplo": "Mepps Aglia, Rapala Countdown",
+     "color": "plata/oro",
+     "peso_tamano": "3-5 g",
+     "cuando": "caudal normal"
+    }
+   ],
+   "cebos_naturales": [
+    "lombriz (donde se permita)",
+    "saltamontes"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Aproximarse sin hacer ruido y contracorriente"
+   ]
+  },
+  {
+   "id": "trucha_arcoiris",
+   "nombre": "Trucha arcoíris",
+   "cientifico": "Oncorhynchus mykiss",
+   "tipo": "rio",
+   "temporada_mejor": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "veda_notas": "En cotos intensivos puede pescarse más tiempo; verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Cotos, embalses fríos y ríos con repoblación.",
+   "horas_mejores": "Mañana y tarde.",
+   "condiciones_ideales": "Agua fresca.",
+   "tecnicas": [
+    "cucharilla",
+    "mosca",
+    "cebo natural"
+   ],
+   "senuelos": [
+    {
+     "tipo": "cucharilla/spoon",
+     "modelo_ejemplo": "Mepps, Rapala",
+     "color": "naranja, rosa",
+     "peso_tamano": "3-8 g",
+     "cuando": "lagos"
+    }
+   ],
+   "cebos_naturales": [
+    "masa",
+    "maíz",
+    "lombriz"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Especie poco exigente"
+   ]
+  },
+  {
+   "id": "barbo",
+   "nombre": "Barbo",
+   "cientifico": "Luciobarbus spp.",
+   "tipo": "rio",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "veda_notas": "Veda en freza (primavera) en muchas CCAA; verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Ríos con fondos de grava y pozas.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua clara, caudal bajo-medio.",
+   "tecnicas": [
+    "fondo",
+    "feeder",
+    "inglesa"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "lombriz",
+    "maíz",
+    "boilie",
+    "masa"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Engodar con maíz y salvado"
+   ]
+  },
+  {
+   "id": "carpa",
+   "nombre": "Carpa",
+   "cientifico": "Cyprinus carpio",
+   "tipo": "embalse",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Verificar normativa autonómica; cotos de carpfishing con suelta obligatoria.",
+   "talla_minima_cm": null,
+   "habitat": "Embalses, lagos y ríos lentos.",
+   "horas_mejores": "Amanecer y atardecer.",
+   "condiciones_ideales": "Agua templada.",
+   "tecnicas": [
+    "carpfishing",
+    "feeder",
+    "fondo"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "boilies",
+    "maíz",
+    "pellets"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Pescar y soltar con colchón"
+   ]
+  },
+  {
+   "id": "siluro",
+   "nombre": "Siluro",
+   "cientifico": "Silurus glanis",
+   "tipo": "embalse",
+   "temporada_mejor": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "veda_notas": "Especie invasora en España (se puede pescar sin cupo en muchas zonas pero sin devolución al agua en algunas CCAA); verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Ríos grandes y embalses (Ebro: Mequinenza, Ribarroja).",
+   "horas_mejores": "Noche y atardecer.",
+   "condiciones_ideales": "Agua cálida.",
+   "tecnicas": [
+    "fondo con cebo",
+    "vertical con vinilos",
+    "clonk"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo grande",
+     "modelo_ejemplo": "Zeck, Savage Gear Cannibal",
+     "color": "oscuro",
+     "peso_tamano": "15-25 cm",
+     "cuando": "verano"
+    }
+   ],
+   "cebos_naturales": [
+    "lombriz",
+    "pez muerto",
+    "calamar",
+    "pellets"
+   ],
+   "dificultad": 3,
+   "consejos": [
+    "Material robusto"
+   ]
+  },
+  {
+   "id": "salmon",
+   "nombre": "Salmón atlántico",
+   "cientifico": "Salmo salar",
+   "tipo": "rio",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "veda_notas": "Pesca por cotos y cupos de capturas (Asturias, Cantabria, Galicia). Especie en riesgo; sistema de reservas y sorteos.",
+   "talla_minima_cm": null,
+   "habitat": "Ríos cantábricos (Sella, Narcea, Deva, Eo, Esva).",
+   "horas_mejores": "Mañana y tarde.",
+   "condiciones_ideales": "Caudal tras crecidas.",
+   "tecnicas": [
+    "cucharilla",
+    "mosca",
+    "cebo natural"
+   ],
+   "senuelos": [
+    {
+     "tipo": "cucharilla",
+     "modelo_ejemplo": "Mepps Black Fury",
+     "color": "plata/negro",
+     "peso_tamano": "5-20 g",
+     "cuando": "caudal medio"
+    }
+   ],
+   "cebos_naturales": [
+    "gamba",
+    "lombriz"
+   ],
+   "dificultad": 5,
+   "consejos": [
+    "Consultar resolución anual de pesca continental del Principado"
+   ]
+  },
+  {
+   "id": "perca",
+   "nombre": "Perca",
+   "cientifico": "Perca fluviatilis",
+   "tipo": "embalse",
+   "temporada_mejor": [
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Embalses con estructura y cañaverales.",
+   "horas_mejores": "Mañana y tarde.",
+   "condiciones_ideales": "Agua clara.",
+   "tecnicas": [
+    "spinning ligero",
+    "dropshot"
+   ],
+   "senuelos": [
+    {
+     "tipo": "vinilo pequeño",
+     "modelo_ejemplo": "Keitech 2\"",
+     "color": "natural",
+     "peso_tamano": "2-3\"",
+     "cuando": "cardumenes"
+    }
+   ],
+   "cebos_naturales": [
+    "lombriz",
+    "gusanos"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Pescar en cardúmenes"
+   ]
+  },
+  {
+   "id": "boga",
+   "nombre": "Boga",
+   "cientifico": "Pseudochondrostoma polylepis",
+   "tipo": "rio",
+   "temporada_mejor": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "veda_notas": "Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Ríos de corriente moderada.",
+   "horas_mejores": "Tarde.",
+   "condiciones_ideales": "Agua clara.",
+   "tecnicas": [
+    "feeder",
+    "inglesa",
+    "mosca"
+   ],
+   "senuelos": [],
+   "cebos_naturales": [
+    "masa",
+    "maíz",
+    "lombriz"
+   ],
+   "dificultad": 2,
+   "consejos": [
+    "Engodar ligeramente"
+   ]
+  },
+  {
+   "id": "mero",
+   "nombre": "Mero",
+   "cientifico": "Epinephelus marginatus",
+   "tipo": "mar",
+   "temporada_mejor": [],
+   "veda_notas": "Especie protegida: vedado en pesca recreativa en muchas zonas (Baleares limita cupos). Verificar normativa autonómica.",
+   "talla_minima_cm": null,
+   "habitat": "Roca profunda y cuevas.",
+   "horas_mejores": "n/d",
+   "condiciones_ideales": "n/d",
+   "tecnicas": [],
+   "senuelos": [],
+   "cebos_naturales": [],
+   "dificultad": 4,
+   "consejos": [
+    "No pescar si está prohibido"
+   ]
+  }
+ ],
+ "spots": [
+  {
+   "id": "delta-ebro",
+   "nombre": "Delta del Ebro",
+   "zona": "Delta",
+   "comunidad": "Cataluña",
+   "provincia": "Tarragona",
+   "lat": 40.7167,
+   "lon": 0.8,
+   "tipo": "delta",
+   "especies": [
+    "lubina",
+    "dorada",
+    "mujol",
+    "corvina",
+    "siluro"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Bocas, playas y canales del delta; lubina y mújol.",
+   "tecnicas": "Spinning y surfcasting",
+   "acceso": "Caminos del Parque Natural",
+   "licencia_notas": "Licencia marítima Cataluña; verificar restricciones del parque"
+  },
+  {
+   "id": "mequinenza",
+   "nombre": "Embalse de Mequinenza",
+   "zona": "Bajo Ebro",
+   "comunidad": "Aragón",
+   "provincia": "Zaragoza",
+   "lat": 41.3667,
+   "lon": 0.2833,
+   "tipo": "embalse",
+   "especies": [
+    "siluro",
+    "black_bass",
+    "carpa",
+    "lucioperca"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Famoso por siluros grandes.",
+   "tecnicas": "Barca, fondo, vertical",
+   "acceso": "Mequinenza, Caspe",
+   "licencia_notas": "Licencia continental Aragón"
+  },
+  {
+   "id": "ribarroja",
+   "nombre": "Embalse de Ribarroja",
+   "zona": "Ebro",
+   "comunidad": "Cataluña",
+   "provincia": "Tarragona",
+   "lat": 41.2833,
+   "lon": 0.4333,
+   "tipo": "embalse",
+   "especies": [
+    "siluro",
+    "black_bass",
+    "lucioperca"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Ebro bajo.",
+   "tecnicas": "Barca y orilla",
+   "acceso": "Ascó, Flix",
+   "licencia_notas": "Licencia continental Cataluña"
+  },
+  {
+   "id": "caspe",
+   "nombre": "Caspe (Ebro)",
+   "zona": "Bajo Aragón",
+   "comunidad": "Aragón",
+   "provincia": "Zaragoza",
+   "lat": 41.2333,
+   "lon": -0.0333,
+   "tipo": "embalse",
+   "especies": [
+    "siluro",
+    "black_bass"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Zona popular de pesca.",
+   "tecnicas": "Fondo",
+   "acceso": "Pueblo de Caspe",
+   "licencia_notas": "Licencia continental Aragón"
+  },
+  {
+   "id": "rias-baixas",
+   "nombre": "Ría de Arousa",
+   "zona": "Rías Baixas",
+   "comunidad": "Galicia",
+   "provincia": "Pontevedra",
+   "lat": 42.5333,
+   "lon": -8.8333,
+   "tipo": "ria",
+   "especies": [
+    "lubina",
+    "dorada",
+    "sargo",
+    "calamar"
+   ],
+   "mejor_epoca": "Todo el año",
+   "descripcion": "Rías ricas en fauna.",
+   "tecnicas": "Spinning y fondo",
+   "acceso": "Playas y puertos",
+   "licencia_notas": "Licencia marítima Galicia"
+  },
+  {
+   "id": "costa-morte",
+   "nombre": "Costa da Morte",
+   "zona": "Costa atlántica",
+   "comunidad": "Galicia",
+   "provincia": "A Coruña",
+   "lat": 43.1167,
+   "lon": -9.2667,
+   "tipo": "mar-costa",
+   "especies": [
+    "lubina",
+    "pargo",
+    "denton"
+   ],
+   "mejor_epoca": "Otoño-invierno",
+   "descripcion": "Costa brava con espumeros.",
+   "tecnicas": "Spinning",
+   "acceso": "Cabos",
+   "licencia_notas": "Licencia marítima Galicia"
+  },
+  {
+   "id": "cabo-gata",
+   "nombre": "Cabo de Gata",
+   "zona": "Almería",
+   "comunidad": "Andalucía",
+   "provincia": "Almería",
+   "lat": 36.7167,
+   "lon": -2.2,
+   "tipo": "mar-costa",
+   "especies": [
+    "dorada",
+    "sargo",
+    "denton"
+   ],
+   "mejor_epoca": "Primavera-verano",
+   "descripcion": "Parque Natural.",
+   "tecnicas": "Spinning y fondo",
+   "acceso": "Caminos",
+   "licencia_notas": "Licencia marítima Andalucía; zonas con restricciones"
+  },
+  {
+   "id": "tarifa",
+   "nombre": "Tarifa / Estrecho",
+   "zona": "Estrecho",
+   "comunidad": "Andalucía",
+   "provincia": "Cádiz",
+   "lat": 36.0139,
+   "lon": -5.6044,
+   "tipo": "mar-costa",
+   "especies": [
+    "lubina",
+    "bonito",
+    "caballa"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Corrientes ricas.",
+   "tecnicas": "Spinning y curricán",
+   "acceso": "Playa",
+   "licencia_notas": "Licencia marítima Andalucía"
+  },
+  {
+   "id": "menorca",
+   "nombre": "Menorca",
+   "zona": "Baleares",
+   "comunidad": "Islas Baleares",
+   "provincia": "Baleares",
+   "lat": 39.95,
+   "lon": 4.0833,
+   "tipo": "mar-costa",
+   "especies": [
+    "dorada",
+    "denton",
+    "serviola"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Cupos fijados por el Govern.",
+   "tecnicas": "Jigging",
+   "acceso": "Calas",
+   "licencia_notas": "Licencia Baleares"
+  },
+  {
+   "id": "mallorca",
+   "nombre": "Mallorca",
+   "zona": "Baleares",
+   "comunidad": "Islas Baleares",
+   "provincia": "Baleares",
+   "lat": 39.6953,
+   "lon": 3.0176,
+   "tipo": "mar-costa",
+   "especies": [
+    "dorada",
+    "serviola",
+    "calamar"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Variedad de spots.",
+   "tecnicas": "Spinning",
+   "acceso": "Puertos",
+   "licencia_notas": "Licencia Baleares"
+  },
+  {
+   "id": "canarias",
+   "nombre": "Gran Canaria",
+   "zona": "Canarias",
+   "comunidad": "Canarias",
+   "provincia": "Las Palmas",
+   "lat": 28.1,
+   "lon": -15.4167,
+   "tipo": "mar-costa",
+   "especies": [
+    "serviola",
+    "sargo",
+    "pargo"
+   ],
+   "mejor_epoca": "Todo el año",
+   "descripcion": "Pesca de altura cercana.",
+   "tecnicas": "Jigging",
+   "acceso": "Puertos",
+   "licencia_notas": "Licencia Canarias"
+  },
+  {
+   "id": "orellana",
+   "nombre": "Embalse de Orellana",
+   "zona": "La Serena",
+   "comunidad": "Extremadura",
+   "provincia": "Badajoz",
+   "lat": 39.0333,
+   "lon": -5.5167,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Fama por lucios.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "garcia-sola",
+   "nombre": "Embalse García de Sola",
+   "zona": "Badajoz",
+   "comunidad": "Extremadura",
+   "provincia": "Badajoz",
+   "lat": 39.1167,
+   "lon": -5.2833,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Gran población de bass.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "alqueva",
+   "nombre": "Alqueva",
+   "zona": "Frontera con Portugal",
+   "comunidad": "Extremadura",
+   "provincia": "Badajoz",
+   "lat": 38.2,
+   "lon": -7.5,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Embalse en Portugal/Extremadura.",
+   "tecnicas": "Spinning",
+   "acceso": "Barca",
+   "licencia_notas": "Normativa portuguesa/Extremadura; verificar"
+  },
+  {
+   "id": "alcantara",
+   "nombre": "Embalse de Alcántara",
+   "zona": "Cáceres",
+   "comunidad": "Extremadura",
+   "provincia": "Cáceres",
+   "lat": 39.7167,
+   "lon": -6.8833,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Sede de campeonatos.",
+   "tecnicas": "Spinning",
+   "acceso": "Barca",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "valdecanas",
+   "nombre": "Embalse de Valdecañas",
+   "zona": "Cáceres",
+   "comunidad": "Extremadura",
+   "provincia": "Cáceres",
+   "lat": 39.8,
+   "lon": -5.5833,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Gran embalse.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "sella",
+   "nombre": "Río Sella",
+   "zona": "Asturias",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "lat": 43.3667,
+   "lon": -5.0833,
+   "tipo": "rio",
+   "especies": [
+    "salmon",
+    "trucha_comun"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Campanu del Sella.",
+   "tecnicas": "Cucharilla y mosca",
+   "acceso": "Cotos",
+   "licencia_notas": "Licencia Asturias"
+  },
+  {
+   "id": "narcea",
+   "nombre": "Río Narcea",
+   "zona": "Asturias",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "lat": 43.4,
+   "lon": -6.0833,
+   "tipo": "rio",
+   "especies": [
+    "salmon",
+    "trucha_comun"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Río salmonero.",
+   "tecnicas": "Cucharilla y mosca",
+   "acceso": "Cotos",
+   "licencia_notas": "Licencia Asturias"
+  },
+  {
+   "id": "navia",
+   "nombre": "Río Navia",
+   "zona": "Asturias-Galicia",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "lat": 43.5333,
+   "lon": -6.7167,
+   "tipo": "rio",
+   "especies": [
+    "salmon",
+    "trucha_comun"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Río menor salmonero.",
+   "tecnicas": "Mosca",
+   "acceso": "Cotos",
+   "licencia_notas": "Licencia Asturias/Galicia"
+  },
+  {
+   "id": "tormes",
+   "nombre": "Río Tormes",
+   "zona": "Salamanca",
+   "comunidad": "Castilla y León",
+   "provincia": "Salamanca",
+   "lat": 40.9667,
+   "lon": -5.6667,
+   "tipo": "rio",
+   "especies": [
+    "trucha_comun",
+    "barbo",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Río de truchas y barbos.",
+   "tecnicas": "Mosca y fondo",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Castilla y León"
+  },
+  {
+   "id": "duero",
+   "nombre": "Río Duero",
+   "zona": "Zamora",
+   "comunidad": "Castilla y León",
+   "provincia": "Zamora",
+   "lat": 41.5,
+   "lon": -5.75,
+   "tipo": "rio",
+   "especies": [
+    "barbo",
+    "carpa",
+    "lucioperca"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Gran río ibérico.",
+   "tecnicas": "Fondo",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Castilla y León"
+  },
+  {
+   "id": "guadalquivir",
+   "nombre": "Guadalquivir (Sanlúcar)",
+   "zona": "Estuario",
+   "comunidad": "Andalucía",
+   "provincia": "Cádiz",
+   "lat": 36.7833,
+   "lon": -6.35,
+   "tipo": "ria",
+   "especies": [
+    "corvina",
+    "lubina",
+    "mujol"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Estuario con corvinas.",
+   "tecnicas": "Fondo",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Andalucía"
+  },
+  {
+   "id": "albufera",
+   "nombre": "Albufera de Valencia",
+   "zona": "Valencia",
+   "comunidad": "Comunidad Valenciana",
+   "provincia": "Valencia",
+   "lat": 39.3333,
+   "lon": -0.3333,
+   "tipo": "delta",
+   "especies": [
+    "mujol",
+    "lubina",
+    "dorada"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Laguna costera.",
+   "tecnicas": "Fondo",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Comunidad Valenciana"
+  },
+  {
+   "id": "mar-menor",
+   "nombre": "Mar Menor",
+   "zona": "Murcia",
+   "comunidad": "Región de Murcia",
+   "provincia": "Murcia",
+   "lat": 37.7,
+   "lon": -0.7833,
+   "tipo": "mar-costa",
+   "especies": [
+    "dorada",
+    "lubina",
+    "mujol"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Laguna salada.",
+   "tecnicas": "Spinning y fondo",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Región de Murcia"
+  },
+  {
+   "id": "bilbao",
+   "nombre": "Ría de Bilbao",
+   "zona": "Bizkaia",
+   "comunidad": "País Vasco",
+   "provincia": "Bizkaia",
+   "lat": 43.3667,
+   "lon": -3.0167,
+   "tipo": "ria",
+   "especies": [
+    "lubina",
+    "mujol"
+   ],
+   "mejor_epoca": "Otoño",
+   "descripcion": "Estuario urbano.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia País Vasco"
+  },
+  {
+   "id": "santander",
+   "nombre": "Bahía de Santander",
+   "zona": "Cantabria",
+   "comunidad": "Cantabria",
+   "provincia": "Cantabria",
+   "lat": 43.4667,
+   "lon": -3.8,
+   "tipo": "mar-puerto",
+   "especies": [
+    "lubina",
+    "jurel",
+    "caballa"
+   ],
+   "mejor_epoca": "Verano",
+   "descripcion": "Puerto y bahía.",
+   "tecnicas": "Spinning",
+   "acceso": "Puerto",
+   "licencia_notas": "Licencia Cantabria"
+  },
+  {
+   "id": "cies",
+   "nombre": "Islas Cíes / Ría de Vigo",
+   "zona": "Rías Baixas",
+   "comunidad": "Galicia",
+   "provincia": "Pontevedra",
+   "lat": 42.2167,
+   "lon": -8.9,
+   "tipo": "mar-costa",
+   "especies": [
+    "lubina",
+    "sargo",
+    "calamar"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Costa expuesta y rías con roca y arena.",
+   "tecnicas": "Spinning y fondo",
+   "acceso": "Barca; parque nacional con restricciones",
+   "licencia_notas": "Licencia marítima Galicia; Parque Nacional Illas Atlánticas con normas propias, verificar"
+  },
+  {
+   "id": "cabo-finisterre",
+   "nombre": "Cabo Finisterre",
+   "zona": "Costa da Morte",
+   "comunidad": "Galicia",
+   "provincia": "A Coruña",
+   "lat": 42.8833,
+   "lon": -9.2667,
+   "tipo": "mar-costa",
+   "especies": [
+    "lubina",
+    "pargo",
+    "denton"
+   ],
+   "mejor_epoca": "Otoño-invierno",
+   "descripcion": "Cabo muy expuesto, espumeros.",
+   "tecnicas": "Spinning",
+   "acceso": "Acceso a pie por caminos; peligro con oleaje",
+   "licencia_notas": "Licencia marítima Galicia"
+  },
+  {
+   "id": "ria-ferrol",
+   "nombre": "Ría de Ferrol / Ares",
+   "zona": "Rías Altas",
+   "comunidad": "Galicia",
+   "provincia": "A Coruña",
+   "lat": 43.4833,
+   "lon": -8.2333,
+   "tipo": "ria",
+   "especies": [
+    "lubina",
+    "dorada",
+    "mujol"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Ría protegida con puertos y playas.",
+   "tecnicas": "Spinning y fondo",
+   "acceso": "Playas y muelles",
+   "licencia_notas": "Licencia marítima Galicia"
+  },
+  {
+   "id": "ribadeo",
+   "nombre": "Ría de Ribadeo / Eo",
+   "zona": "Frontera Asturias-Galicia",
+   "comunidad": "Galicia",
+   "provincia": "Lugo",
+   "lat": 43.5333,
+   "lon": -7.0333,
+   "tipo": "ria",
+   "especies": [
+    "lubina",
+    "salmon",
+    "mujol"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Estuario del Eo, también río salmonero.",
+   "tecnicas": "Spinning y mosca",
+   "acceso": "Orilla",
+   "licencia_notas": "Marítima Galicia/Asturias; salmón con cotos del río Eo, verificar"
+  },
+  {
+   "id": "cudillero",
+   "nombre": "Cudillero / Costa asturiana",
+   "zona": "Asturias",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "lat": 43.5667,
+   "lon": -6.15,
+   "tipo": "mar-costa",
+   "especies": [
+    "lubina",
+    "sargo",
+    "bonito"
+   ],
+   "mejor_epoca": "Verano-otoño",
+   "descripcion": "Acantilados y puertos.",
+   "tecnicas": "Spinning",
+   "acceso": "Puerto y rocas",
+   "licencia_notas": "Licencia marítima Asturias"
+  },
+  {
+   "id": "ria-ribadesella",
+   "nombre": "Ría de Ribadesella",
+   "zona": "Asturias",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "lat": 43.4667,
+   "lon": -5.0667,
+   "tipo": "ria",
+   "especies": [
+    "lubina",
+    "salmon",
+    "mujol"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Desembocadura del Sella.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia marítima Asturias; Sella con normativa de cotos"
+  },
+  {
+   "id": "laredo",
+   "nombre": "Playa de Laredo / Santoña",
+   "zona": "Costa de Cantabria",
+   "comunidad": "Cantabria",
+   "provincia": "Cantabria",
+   "lat": 43.4167,
+   "lon": -3.4333,
+   "tipo": "playa",
+   "especies": [
+    "lubina",
+    "dorada",
+    "lenguado"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Marismas de Santoña y playa larga.",
+   "tecnicas": "Surfcasting",
+   "acceso": "Playa",
+   "licencia_notas": "Licencia marítima Cantabria"
+  },
+  {
+   "id": "donostia",
+   "nombre": "Costa de Donostia",
+   "zona": "Gipuzkoa",
+   "comunidad": "País Vasco",
+   "provincia": "Gipuzkoa",
+   "lat": 43.3183,
+   "lon": -1.9812,
+   "tipo": "mar-costa",
+   "especies": [
+    "lubina",
+    "anjova",
+    "caballa"
+   ],
+   "mejor_epoca": "Otoño",
+   "descripcion": "Costa y rompeolas.",
+   "tecnicas": "Spinning",
+   "acceso": "Puertos y espigones",
+   "licencia_notas": "Licencia País Vasco; talla de lubina distinta al este y oeste de Isla Santa Clara"
+  },
+  {
+   "id": "cap-creus",
+   "nombre": "Cap de Creus",
+   "zona": "Costa Brava",
+   "comunidad": "Cataluña",
+   "provincia": "Girona",
+   "lat": 42.3167,
+   "lon": 3.3167,
+   "tipo": "mar-costa",
+   "especies": [
+    "dorada",
+    "sargo",
+    "denton"
+   ],
+   "mejor_epoca": "Primavera-verano",
+   "descripcion": "Cabo con roca y corrientes.",
+   "tecnicas": "Spinning y jigging",
+   "acceso": "Caminos",
+   "licencia_notas": "Licencia Cataluña; zonas protegidas, verificar cupos 2025"
+  },
+  {
+   "id": "palamos",
+   "nombre": "Palamós / Costa Brava",
+   "zona": "Costa Brava",
+   "comunidad": "Cataluña",
+   "provincia": "Girona",
+   "lat": 41.85,
+   "lon": 3.1333,
+   "tipo": "mar-puerto",
+   "especies": [
+    "dorada",
+    "calamar",
+    "caballa"
+   ],
+   "mejor_epoca": "Otoño-invierno",
+   "descripcion": "Puertos y calas.",
+   "tecnicas": "Spinning y EGI",
+   "acceso": "Puerto",
+   "licencia_notas": "Licencia Cataluña"
+  },
+  {
+   "id": "alfacs",
+   "nombre": "Badía dels Alfacs",
+   "zona": "Delta del Ebro",
+   "comunidad": "Cataluña",
+   "provincia": "Tarragona",
+   "lat": 40.6,
+   "lon": 0.7167,
+   "tipo": "delta",
+   "especies": [
+    "lubina",
+    "dorada",
+    "mujol"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Bahía somera.",
+   "tecnicas": "Spinning y fondo",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Cataluña"
+  },
+  {
+   "id": "benidorm",
+   "nombre": "Costa Blanca / Benidorm",
+   "zona": "Alicante",
+   "comunidad": "Comunidad Valenciana",
+   "provincia": "Alicante",
+   "lat": 38.5333,
+   "lon": -0.1167,
+   "tipo": "mar-costa",
+   "especies": [
+    "dorada",
+    "calamar",
+    "caballa"
+   ],
+   "mejor_epoca": "Otoño-invierno",
+   "descripcion": "Calas y puertos.",
+   "tecnicas": "EGI y spinning",
+   "acceso": "Puerto",
+   "licencia_notas": "Licencia Comunidad Valenciana"
+  },
+  {
+   "id": "cabo-palos",
+   "nombre": "Cabo de Palos",
+   "zona": "Murcia",
+   "comunidad": "Región de Murcia",
+   "provincia": "Murcia",
+   "lat": 37.6333,
+   "lon": -0.6944,
+   "tipo": "mar-costa",
+   "especies": [
+    "denton",
+    "serviola",
+    "pargo"
+   ],
+   "mejor_epoca": "Primavera-verano",
+   "descripcion": "Reserva marina cercana; restricciones.",
+   "tecnicas": "Jigging",
+   "acceso": "Barca",
+   "licencia_notas": "Licencia Murcia; reserva marina, verificar"
+  },
+  {
+   "id": "malaga",
+   "nombre": "Costa del Sol / Málaga",
+   "zona": "Málaga",
+   "comunidad": "Andalucía",
+   "provincia": "Málaga",
+   "lat": 36.7167,
+   "lon": -4.4167,
+   "tipo": "mar-puerto",
+   "especies": [
+    "lubina",
+    "dorada",
+    "jurel"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Puertos y desembocaduras.",
+   "tecnicas": "Spinning",
+   "acceso": "Puerto",
+   "licencia_notas": "Licencia Andalucía"
+  },
+  {
+   "id": "bahia-cadiz",
+   "nombre": "Bahía de Cádiz",
+   "zona": "Cádiz",
+   "comunidad": "Andalucía",
+   "provincia": "Cádiz",
+   "lat": 36.5,
+   "lon": -6.25,
+   "tipo": "mar-puerto",
+   "especies": [
+    "lubina",
+    "dorada",
+    "lenguado"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Marismas y caños.",
+   "tecnicas": "Fondo y spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Andalucía"
+  },
+  {
+   "id": "tenerife",
+   "nombre": "Tenerife",
+   "zona": "Canarias",
+   "comunidad": "Canarias",
+   "provincia": "Santa Cruz de Tenerife",
+   "lat": 28.2833,
+   "lon": -16.6333,
+   "tipo": "mar-costa",
+   "especies": [
+    "serviola",
+    "sargo",
+    "pargo"
+   ],
+   "mejor_epoca": "Todo el año",
+   "descripcion": "Fondos profundos cerca de costa.",
+   "tecnicas": "Jigging",
+   "acceso": "Puertos",
+   "licencia_notas": "Licencia Canarias"
+  },
+  {
+   "id": "rio-tajo",
+   "nombre": "Río Tajo (Aranjuez)",
+   "zona": "Tajo",
+   "comunidad": "Comunidad de Madrid",
+   "provincia": "Madrid",
+   "lat": 40.0333,
+   "lon": -3.6,
+   "tipo": "rio",
+   "especies": [
+    "barbo",
+    "carpa",
+    "lucioperca"
+   ],
+   "mejor_epoca": "Primavera-otoño",
+   "descripcion": "Río con carpas y barbos.",
+   "tecnicas": "Fondo y spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Madrid"
+  },
+  {
+   "id": "rio-ebro-zaragoza",
+   "nombre": "Río Ebro (Zaragoza)",
+   "zona": "Ebro",
+   "comunidad": "Aragón",
+   "provincia": "Zaragoza",
+   "lat": 41.65,
+   "lon": -0.8833,
+   "tipo": "rio",
+   "especies": [
+    "siluro",
+    "barbo",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera-verano",
+   "descripcion": "Siluros y barbos urbanos.",
+   "tecnicas": "Fondo y spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Aragón"
+  },
+  {
+   "id": "rio-eo",
+   "nombre": "Río Eo",
+   "zona": "Asturias-Galicia",
+   "comunidad": "Asturias",
+   "provincia": "Asturias",
+   "lat": 43.4833,
+   "lon": -7.0,
+   "tipo": "rio",
+   "especies": [
+    "salmon",
+    "trucha_comun"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Río salmonero, con cotos.",
+   "tecnicas": "Mosca y cucharilla",
+   "acceso": "Cotos",
+   "licencia_notas": "Licencia Asturias/Galicia"
+  },
+  {
+   "id": "alange",
+   "nombre": "Embalse de Alange",
+   "zona": "Badajoz",
+   "comunidad": "Extremadura",
+   "provincia": "Badajoz",
+   "lat": 38.7833,
+   "lon": -6.2333,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "carpa",
+    "barbo"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Embalse cercano a Mérida.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "cijara",
+   "nombre": "Embalse de Cíjara",
+   "zona": "Badajoz",
+   "comunidad": "Extremadura",
+   "provincia": "Badajoz",
+   "lat": 39.3,
+   "lon": -4.95,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "barbo"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Embalse de paisaje abrupto.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "la-serena",
+   "nombre": "Embalse de La Serena",
+   "zona": "Badajoz",
+   "comunidad": "Extremadura",
+   "provincia": "Badajoz",
+   "lat": 38.95,
+   "lon": -5.6667,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "carpa",
+    "lucio"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "El mayor embalse de España por superficie.",
+   "tecnicas": "Spinning y carpfishing",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "sierra-brava",
+   "nombre": "Embalse de Sierra Brava",
+   "zona": "Cáceres",
+   "comunidad": "Extremadura",
+   "provincia": "Cáceres",
+   "lat": 39.3333,
+   "lon": -5.7167,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Embalse de aguas someras.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Extremadura"
+  },
+  {
+   "id": "buendia",
+   "nombre": "Embalse de Buendía",
+   "zona": "Cuenca",
+   "comunidad": "Castilla-La Mancha",
+   "provincia": "Cuenca",
+   "lat": 40.3833,
+   "lon": -2.75,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "lucioperca"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Gran embalse con lucioperca.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Castilla-La Mancha"
+  },
+  {
+   "id": "sau",
+   "nombre": "Embalse de Sau",
+   "zona": "Osona",
+   "comunidad": "Cataluña",
+   "provincia": "Barcelona",
+   "lat": 41.9667,
+   "lon": 2.3833,
+   "tipo": "embalse",
+   "especies": [
+    "black_bass",
+    "lucio",
+    "carpa"
+   ],
+   "mejor_epoca": "Primavera",
+   "descripcion": "Embalse con buenos bass.",
+   "tecnicas": "Spinning",
+   "acceso": "Orilla",
+   "licencia_notas": "Licencia Cataluña"
+  }
+ ],
+ "licencias": "En España la pesca continental se regula por cada comunidad autónoma: licencia autonómica propia (tasa y requisitos distintos). Existe una licencia interautonómica de caza/pesca (convenio 2025-2028 publicado en BOE 10/03/2026, tasa 25 EUR para pesca, validez un año, solo aguas continentales) entre un grupo de comunidades (p. ej. Extremadura, Andalucía, Aragón, Castilla-La Mancha, Castilla y León, Madrid, Comunidad Valenciana, Galicia, Murcia, Asturias; verificar la lista). Pesca marítima recreativa: RD 347/2011 (aguas exteriores) exige licencia de una comunidad litoral; en aguas interiores las comunidades regulan directamente; cada una fija tallas, cupos y vedas. Tallas mínimas generales: RD 560/1995 y reglamentos de la UE. Verificar siempre normativa autonómica, cotos y reservas (p. ej. salmón en Asturias).",
+ "fuentes": [
+  "https://www.boe.es/eli/es/rd/1995/04/07/560/con",
+  "https://www.boe.es/eli/es/rd/2011/03/11/347/con",
+  "https://www.euskadi.eus/web01-a2arraku/es/contenidos/informacion/especies_tallas_cupos/es_def/index.shtml",
+  "https://www.gobiernodecanarias.org/pesca/temas/tallas_minimas/normativa_nacional.html",
+  "https://www.juntadeandalucia.es/sites/default/files/inline-files/2025/08/Tallas%20minimas%202025_v6.pdf",
+  "https://es.ara.cat/sociedad/medio-ambiente/siete-doradas-tres-lubinas-endurecen-cuotas-diarias-aficionados-pesca_1_5463482.html",
+  "https://caib.es/webgoib/es/web/guest/-/el-govern-fixa-les-quotes-maximes-diaries-per-a-la-pesca-recreativa-d-algunes-especies-de-peixos-amb-l-objectiu-de-conservar-els-recursos-marins-de-les-illes-balears",
+  "https://boe.es/boe/dias/2026/03/10/pdfs/BOE-A-2026-5597.pdf",
+  "https://www.juntaex.es/w/5685",
+  "https://www.aragon.es/licencias-de-caza-y-pesca-en-aragon/informacion-general-y-requisitos/licencias-interautonomicas",
+  "https://medioambiente.asturias.es/documents/646140/0/GESTION+SALMON+DATOS+ACTUALES-2026.docx/99b83b4b-b334-7e66-48b3-e409d2a3392d",
+  "https://www.peche.com/article/51969/pecher-en-extremadure-depuis-le-bord-especes-et-techniques",
+  "https://www.leurredelapeche.fr/es/articles/48-que-senuelo-elegir-para-la-lubina.html"
+ ]
+}
