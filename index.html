@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b3a4a">
 <title>Marea y Pique</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b3a4a'/%3E%3Cpath d='M4 16c5-7 13-9 20-2l4-4v12l-4-4c-7 7-15 5-20-2z' fill='%233cc6b8'/%3E%3Ccircle cx='10' cy='15' r='1.6' fill='%230b3a4a'/%3E%3C/svg%3E">
+<meta name="description" content="Cuándo, dónde y con qué pescar en Madrid y alrededores: mejores horas del día, lugares, cotos, especies y señuelos.">
+<meta property="og:title" content="Marea y Pique">
+<meta property="og:description" content="Cuándo, dónde y con qué pescar en Madrid y alrededores.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aalvarong.github.io/marea-y-pique/images/pl-emb_san_juan.jpg">
 <meta name="claude:search" content="App de pesca centrada en el agua dulce de Madrid y alrededores: gráfica de 24 horas con un índice de actividad de los peces según sol, luna, marea y tiempo real de Open-Meteo. Incluye mapa de lugares, cotos con enlaces oficiales para reservar y pagar, tramos vedados y normas por comunidad, fichas de especies, guía de señuelos, informe sobre cuándo pican y diario de capturas. Parecida a una tabla solunar o un pronóstico de pesca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -82,12 +88,30 @@ input[type=range]{width:100%;accent-color:var(--lure);min-height:44px}
 .day.best .bar span{background:var(--lure)}
 .day[aria-pressed=true]{outline:2px solid var(--sea)}
 .day small{color:var(--mut);font-size:13px}
-.lure{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lure{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
 .lure:first-child{border-top:0}
-.lure svg{width:64px;height:36px}
-.buys{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px;font-size:14px}
-.buy{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
-.buy:hover{border-color:var(--foam)}
+.lthumb{width:96px;height:96px;object-fit:cover;border-radius:12px;background:#fff;display:block}
+.draw{display:grid;place-items:center;background:light-dark(#e4ecec,#12323d)}.draw svg{width:70%;height:auto}
+.pill.best{background:var(--lure);color:#1b0b03}
+.buys{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.buy{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.buy .ic{width:18px;height:18px}
+.buy.mini{min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600}.buy.mini .ic{width:15px;height:15px;color:var(--mut)}
+.buy.mini:hover{border-color:var(--lure)}
+.shophead h1{max-width:18ch}.lab{display:block;font-size:15px;margin-bottom:8px}
+.chiprail{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 12px;scrollbar-width:thin;scrollbar-color:#2a6577 transparent}
+.chiprail .chip{flex:none;background:#0a2f3c;border-color:#2a6577;color:var(--onsea)}.chiprail .chip[aria-pressed=true]{background:var(--lure);border-color:var(--lure);color:#1b0b03}
+.conds{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:14px}
+.shophead .seg button{background:#0a2f3c!important;border-color:#2a6577;color:var(--onsea)!important}.shophead .seg button[aria-pressed=true]{background:var(--onsea)!important;color:var(--sea)!important}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.prod{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pimg{position:relative;background:#fff}.pimg .pill{position:absolute;left:12px;top:12px}
+.pi{width:100%;height:200px;object-fit:cover;display:block}.pi.draw{display:grid}.pi.draw svg{width:50%}
+.pb{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}.pb p{margin:0;font-size:15px}.pb h3{font-size:21px;margin-bottom:4px}
+.pb dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}.pb dt{color:var(--mut)}.pb dd{margin:0}
+.pb .buy{margin-top:auto}.prod .btn.ghost{background:var(--bg);border:1px solid var(--line)}
+@media(min-width:760px){.prod.top{grid-column:1/-1;flex-direction:row}.prod.top .pimg{flex:0 0 46%}.prod.top .pi{height:100%;min-height:320px;position:absolute;inset:0}.prod.top .pimg{min-height:320px}.prod.top .pb{padding:28px;justify-content:center}.prod.top h3{font-size:34px}.prod.top .buy{margin-top:6px;align-self:flex-start;padding-inline:26px;min-height:52px}.prod.top dl{font-size:17px}}
+.bait{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:18px;margin-top:20px}.bait p{margin:4px 0 0}.bait .btn.ghost{background:var(--bg);border:1px solid var(--line)}
+.fgrid{display:flex;flex-wrap:wrap;gap:20px 56px;justify-content:space-between}.fgrid p{margin:8px 0 0;max-width:56ch}.fgrid ul{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}.fgrid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--onsea);text-decoration:none}.fgrid li a:hover{text-decoration:underline}
 .shopnote{font-size:13px;margin:.8em 0 0}
 .mut{color:var(--mut)}
 .factors{display:grid;gap:8px}
@@ -149,8 +173,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 .tabbar{display:none}
 @media(max-width:760px){
  header nav{display:none}.hbtn span{display:none}.hbtn{margin-left:auto}
- .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sea);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #1f5566}
- .tabbar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:#9cc3c8;font-size:12px;font-weight:600;min-height:48px;padding-top:4px;border-radius:12px}
+ .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sea);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #1f5566}
+ .tabbar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:#9cc3c8;font-size:11.5px;font-weight:600;min-height:48px;padding-top:4px;border-radius:12px}
  .tabbar a[aria-current=page]{color:var(--onsea);background:#ffffff14}
  .tabbar a[aria-current=page] .ic{stroke:var(--sun)}
  body{padding-bottom:76px}
@@ -204,12 +228,12 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 <header><div class="wrap">
   <a class="logo" href="#hoy"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 16c5-7 13-9 20-2l4-4v12l-4-4c-7 7-15 5-20-2z" fill="#3cc6b8"/><circle cx="10" cy="15" r="1.6" fill="#0b3a4a"/><path d="M2 26q4-3 8 0t8 0 8 0 6-1" stroke="#ff6a2b" stroke-width="2" fill="none"/></svg><span translate="no">Marea y Pique</span></a>
   <nav aria-label="Secciones">
-    <a href="#hoy">Previsión</a><a href="#mapa">Lugares</a><a href="#cotos">Cotos y normas</a><a href="#especies">Especies</a><a href="#senuelos">Señuelos</a><a href="#ciencia">Cuándo pican</a><a href="#diario">Diario</a>
+    <a href="#hoy">Previsión</a><a href="#mapa">Lugares</a><a href="#cotos">Cotos y normas</a><a href="#especies">Especies</a><a href="#senuelos">Tienda</a><a href="#ciencia">Cuándo pican</a><a href="#diario">Diario</a>
   </nav>
   <button class="hbtn" type="button" id="b-search" aria-label="Buscar lugar, especie o coto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
 </div></header>
 <nav class="tabbar" aria-label="Secciones principales">
-  <a href="#hoy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hoy</span></a><a href="#mapa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Lugares</span></a><a href="#cotos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span>Cotos</span></a><a href="#especies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-6 11-7 16-1l3-3v8l-3-3c-5 6-12 5-16-1z"/><circle cx="8" cy="11" r="1"/></svg><span>Especies</span></a><a href="#diario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Diario</span></a>
+  <a href="#hoy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hoy</span></a><a href="#mapa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Lugares</span></a><a href="#cotos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span>Cotos</span></a><a href="#especies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-6 11-7 16-1l3-3v8l-3-3c-5 6-12 5-16-1z"/><circle cx="8" cy="11" r="1"/></svg><span>Especies</span></a><a href="#senuelos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span>Tienda</span></a><a href="#diario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Diario</span></a>
 </nav>
 
 <main id="main" tabindex="-1">
@@ -263,6 +287,7 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
     <div class="card">
       <h3 id="r-title">Qué poner ahora</h3>
       <div id="r-lures" style="margin-top:10px"></div>
+      <div id="r-shop" style="margin-top:12px"></div>
       <div id="r-tips" style="margin-top:8px"></div>
     </div>
     <div class="card">
@@ -308,20 +333,23 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 
 <!-- ============ SEÑUELOS ============ -->
 <section class="view" id="v-senuelos">
-  <div class="band hero"><div class="wrap">
-    <h1 style="margin-bottom:8px">Elige señuelo y color</h1>
-    <p class="sub prose" style="margin:0 0 18px">Elige especie, luz y agua. El selector cruza las recomendaciones de cada ficha con la regla de color más contrastada entre pescadores: agua clara, colores naturales; agua tomada o poca luz, colores de contraste y siluetas oscuras.</p>
-    <div class="row2" style="max-width:900px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
-      <label>Especie<select id="l-sp"></select></label>
-      <label>Luz<select id="l-luz"><option value="alba">Amanecer / atardecer</option><option value="sol">Pleno sol</option><option value="nublado">Nublado</option><option value="noche">Noche</option></select></label>
-      <label>Agua<select id="l-agua"><option value="clara">Clara</option><option value="tomada">Tomada (algo turbia)</option><option value="turbia">Muy turbia</option></select></label>
+  <div class="band hero shophead"><div class="wrap">
+    <h1>Compra el señuelo adecuado</h1>
+    <p class="sub" style="margin:10px 0 20px;font-size:17px;max-width:60ch">Elige qué quieres pescar y cómo está el agua. Te decimos qué modelo, color y medida pedir.</p>
+    <b class="lab" id="l-sps-t">¿Qué quieres pescar?</b>
+    <div class="chiprail" id="l-sps" role="group" aria-labelledby="l-sps-t"></div>
+    <div class="conds">
+      <div><b class="lab" id="l-luz-t">Luz</b><div class="seg" id="l-luz" role="group" aria-labelledby="l-luz-t"></div></div>
+      <div><b class="lab" id="l-agua-t">Agua</b><div class="seg" id="l-agua" role="group" aria-labelledby="l-agua-t"></div></div>
     </div>
   </div></div>
-  <div class="band"><div class="wrap cols">
-    <div class="card"><h3>Recomendación</h3><div id="l-out" style="margin-top:10px"></div></div>
-    <div class="card"><h3>Color según luz y agua</h3><div class="colorgrid" id="l-colors" style="margin-top:12px"></div></div>
+  <div class="band"><div class="wrap">
+    <h2 id="l-title"></h2><p class="mut" id="l-sum" aria-live="polite" style="margin:8px 0 4px"></p><p class="mut" id="l-fnote" style="font-size:14px;margin:0 0 20px">Fotos orientativas del tipo de señuelo: la foto y el precio del modelo exacto los verás en Amazon.</p>
+    <div id="l-out"></div>
   </div>
-  <div class="wrap" style="margin-top:28px"><h2 style="margin-bottom:14px">Tipos de señuelo</h2><div class="scroll"><table class="stack" id="l-types"></table></div></div>
+  <div class="wrap" id="l-colbox" style="margin-top:clamp(32px,4vw,56px)"><h2 style="margin-bottom:18px">Qué color pedir</h2><div class="colorgrid card" id="l-colors"></div></div>
+  <div class="wrap" style="margin-top:clamp(32px,4vw,56px)"><h2 style="margin-bottom:18px">Compra por tipo de señuelo</h2><div class="prods" id="l-types"></div>
+  <details style="margin-top:20px;font-size:14px"><summary class="mut">Créditos de las fotos (Wikimedia Commons)</summary><ul class="mut" id="l-cred"></ul></details></div>
   </div>
 </section>
 
@@ -398,9 +426,11 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 </div></dialog>
 <dialog id="dlg"><div class="in"><button class="x" id="dlg-x" aria-label="Cerrar">×</button><div id="dlg-b"></div></div></dialog>
 
-<footer class="band"><div class="wrap" style="display:grid;gap:8px">
-  <div>Marea y Pique · Índice orientativo basado en astronomía calculada en tu dispositivo y en las condiciones que introduces. Respeta vedas, tallas mínimas y la licencia de tu comunidad autónoma.</div>
-  <div>Astronomía: fórmulas de SunCalc (Agafonkin) y Meeus. Temperatura del agua: climatología mensual aproximada.</div>
+<footer class="band"><div class="wrap" style="display:grid;gap:24px">
+  <div class="fgrid"><div><b style="color:var(--onsea);font-size:20px;font-stretch:78%" translate="no">Marea y Pique</b><p>Cuándo, dónde y con qué pescar en Madrid y alrededores.</p></div>
+  <ul><li><a href="#hoy">Previsión</a></li><li><a href="#mapa">Lugares</a></li><li><a href="#cotos">Cotos y normas</a></li><li><a href="#especies">Especies</a></li><li><a href="#senuelos">Tienda</a></li><li><a href="#ciencia">Cuándo pican</a></li><li><a href="#diario">Diario</a></li></ul></div>
+  <div>La previsión es orientativa. Antes de pescar, comprueba las vedas, las tallas mínimas y la licencia de tu comunidad autónoma.</div>
+  <div>Tiempo y mar: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Sol y luna: fórmulas de SunCalc y Meeus. Temperatura del agua en embalses y ríos: estimación.</div>
   <div id="f-shop"></div>
 </div></footer>
 

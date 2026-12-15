@@ -164,7 +164,7 @@ function fillSelects() {
   const spotOpts = Object.entries(byCom).map(([c, l]) => `<optgroup label="${esc(c)}">${l.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)} · ${esc(s.tipo_agua === 'vedado' ? 'vedado' : TIPO[s.tipo] || s.tipo)}</option>`).join('')}</optgroup>`).join('');
   $('#q-spot').innerHTML = spotOpts; $('#d-spot').innerHTML = spotOpts;
   const all = [...D.species].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(s => `<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
-  $('#l-sp').innerHTML = all; $('#d-sp').innerHTML = all;
+  $('#d-sp').innerHTML = all;
 }
 function fillSpecies() {
   const spot = SPOT[st.spot], here = spot.especies.filter(id => SP[id]);
@@ -317,33 +317,58 @@ function rankLures(sp, luz, agua) {
 /* ---------- TIENDA ---------- */
 const SHOP = window.SHOP || { tag: '', dominio: 'https://www.amazon.es', productos: {} };
 const shopTag = /^[\w-]+$/.test(SHOP.tag || '') ? SHOP.tag : '';
+const shopItem = model => { const v = (SHOP.productos || {})[model]; return typeof v === 'string' ? { asin: v } : v || {}; };
 function shopUrl(q, model) {
-  const asin = (SHOP.productos || {})[model], p = new URLSearchParams();
+  const { asin } = shopItem(model), p = new URLSearchParams();
   if (!asin) p.set('k', q);
   if (shopTag) p.set('tag', shopTag);
   const qs = p.toString();
   return SHOP.dominio + (asin ? '/dp/' + encodeURIComponent(asin) : '/s') + (qs ? '?' + qs : '');
 }
-const shopLink = (q, text, model) => `<a class="buy" href="${esc(shopUrl(q, model))}" target="_blank" rel="sponsored nofollow noopener" aria-label="Buscar ${esc(model || q)} en Amazon (se abre en otra pestaña)">${esc(text)}</a>`;
-const SHOP_KIND = [[/mosca|ninfa/, 'mosca pesca'], [/egi|potera/, 'jibionera calamar'], [/pluma|sabiki/, 'sabiki pesca'], [/spinnerbait/, 'spinnerbait'], [/crank/, 'crankbait'], [/swimbait|jerkbait|minnow flot|minnow peq/, 'señuelo pesca'], [/superficie|popper/, 'señuelo superficie pesca'], [/vinilo/, 'vinilo pesca'], [/cucharilla/, 'cucharilla pesca'], [/jig/, 'jig pesca']];
-const shopKind = t => (SHOP_KIND.find(([rx]) => rx.test(t.toLowerCase())) || [0, 'señuelo pesca'])[1];
-const shopLinks = l => `<div class="buys"><span class="mut">Ver en Amazon:</span>${(l.modelo_ejemplo || l.tipo).split(',').map(m => m.trim()).filter(Boolean).map(m => shopLink(m + ' ' + shopKind(l.tipo), m, m)).join('')}</div>`;
+const shopAttrs = (q, model) => 'href="' + esc(shopUrl(q, model)) + '" target="_blank" rel="sponsored nofollow noopener"';
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : '';
+// Clase de señuelo: decide la foto y las palabras que se buscan en Amazon.
+const KINDS = {
+  minnow: 'señuelo pesca', minnow_mini: 'señuelo pesca', swimbait: 'señuelo lucio', superficie: 'señuelo superficie', popper: 'señuelo popper pesca', vinilo: 'vinilo pesca', vinilo_mini: 'vinilo pesca', vinilo_grande: 'vinilo siluro', cabeza: 'vinilo pesca', texas: 'vinilo pesca', gusano: 'vinilo pesca', criatura: 'vinilo pesca', jig: 'jig pesca', jig_pesado: 'jig pesca', cucharilla: 'cucharilla pesca', cuchara: 'cuchara pesca', crankbait: 'crankbait', spinnerbait: 'spinnerbait', egi: 'jibionera calamar', mosca: 'mosca pesca', sabiki: 'sabiki pesca'
+};
+const KIND_RX = [
+  [/x-rap/, 'minnow'], [/senko/, 'gusano'], [/brush hog/, 'criatura'], [/countdown/, 'minnow_mini'], [/kastmaster|spoon/, 'cuchara'], [/mepps/, 'cucharilla'], [/popper|pop orca/, 'popper'], [/cebo vinilo/, 'vinilo'], [/^rapala$/, 'minnow_mini']
+];
+const TYPE_RX = [
+  [/mosca|ninfa/, 'mosca'], [/egi|potera|jibion/, 'egi'], [/pluma|sabiki/, 'sabiki'], [/spinnerbait/, 'spinnerbait'], [/crank/, 'crankbait'], [/texas/, 'texas'], [/swimbait/, 'swimbait'], [/superficie|walker/, 'superficie'], [/vinilo grande/, 'vinilo_grande'], [/vinilo (peque|mini)/, 'vinilo_mini'], [/cabeza/, 'cabeza'], [/^vinilo/, 'vinilo'], [/minnow peq/, 'minnow_mini'], [/^cucharilla/, 'cucharilla'], [/^jig lento/, 'jig'], [/^jig/, 'jig_pesado'], [/popper/, 'popper'], [/minnow|jerk/, 'minnow'], [/cuchara/, 'cuchara']
+];
+const kindOf = (l, m) => (KIND_RX.find(([rx]) => rx.test((m || '').toLowerCase())) || TYPE_RX.find(([rx]) => rx.test((l.tipo || '').toLowerCase())) || [0, 'minnow'])[1];
+const modelsOf = l => (l.modelo_ejemplo || l.tipo).split(',').map(m => m.trim()).filter(Boolean);
+const prodName = (kind, m) => kind === 'mosca' ? 'Mosca de ' + m : cap(m);
+const luImg = (l, m, kind, cls, w, hh) => {
+  const f = shopItem(m).foto || PH['lu-' + kind]?.file;
+  return f ? '<img class="' + cls + '" src="' + esc(f) + '" alt="' + esc(cap(l.tipo)) + '" width="' + w + '" height="' + hh + '" loading="lazy" decoding="async">' : '<span class="' + cls + ' draw">' + lureSvg(l) + '</span>';
+};
 const shopNote = () => shopTag ? '<p class="mut shopnote">Enlaces de publicidad: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>' : '';
 $('#f-shop').innerHTML = shopNote();
+const OUT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg>';
+const CTA = (q, m, text, cls = 'btn buy') => '<a class="' + cls + '" ' + shopAttrs(q, m) + ' aria-label="' + esc(text + ': ' + (m || q)) + ' (se abre en otra pestaña)"><span>' + esc(text) + '</span>' + OUT + '</a>';
 function lureRow(x, top) {
-  const l = x.l;
-  return `<div class="lure"><div>${lureSvg(l)}</div><div><b>${esc(l.tipo)}</b>${top ? ' <span class="pill" style="background:var(--lure);color:#1b0b03">Primera opción</span>' : ''}<div style="font-size:14px">${esc(l.color)} · ${esc(l.peso_tamano)}</div><div class="mut" style="font-size:14px">${esc(l.cuando || '')}</div>${x.why.length ? `<div class="mut" style="font-size:13px">Por qué: ${x.why.join(', ')}</div>` : ''}${shopLinks(l)}</div></div>`;
+  const l = x.l, ms = modelsOf(l), k0 = kindOf(l, ms[0]);
+  return '<div class="lure">' + luImg(l, ms[0], k0, 'lthumb', 96, 96) + '<div><b>' + esc(cap(l.tipo)) + '</b>' + (top ? ' <span class="pill best">Primera opción</span>' : '') +
+    '<div class="mut" style="font-size:14px">' + esc(cap(l.color)) + '. ' + esc(l.peso_tamano) + '</div><div class="buys">' + ms.map(m => { const k = kindOf(l, m); return CTA(m + ' ' + KINDS[k], m, prodName(k, m), 'buy mini'); }).join('') + '</div></div></div>';
+}
+function prodCard({ l, m, kind, why }, top) {
+  return '<article class="prod' + (top ? ' top' : '') + '"><div class="pimg">' + luImg(l, m, kind, 'pi', 720, 480) + (top ? '<span class="pill best">Recomendado</span>' : '') + '</div><div class="pb"><div><h3 translate="no">' + esc(prodName(kind, m)) + '</h3><p class="mut">' + esc(cap(l.tipo)) + '</p></div>' +
+    '<dl><dt>Color</dt><dd>' + esc(cap(l.color)) + '</dd><dt>Medida</dt><dd>' + esc(l.peso_tamano) + '</dd>' + (l.cuando ? '<dt>Cuándo</dt><dd>' + esc(cap(l.cuando)) + '</dd>' : '') + '</dl>' +
+    (top && why.length ? '<p class="why">Lo ponemos primero porque ' + esc(why.join(' y ')) + '.</p>' : '') + CTA(m + ' ' + KINDS[kind], m, 'Ver precio en Amazon') + '</div></article>';
 }
 function renderLures() {
   const sp = F.sp, i = hover ?? (F.wins[0]?.i ?? 48), t = F.pts[i].t, luz = lightAt(t), agua = st.cond.agua;
   const isToday = st.date === ymd(today());
   $('#r-title').textContent = isToday ? 'Qué poner hoy' : 'Qué poner ese día';
   const L = rankLures(sp, luz, agua);
-  $('#r-lures').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') + shopNote() : '<p class="mut">Para esta especie se pesca sobre todo con cebo natural.</p>') +
+  $('#r-lures').innerHTML = (L.length ? L.slice(0, 3).map((x, k) => lureRow(x, k === 0)).join('') + shopNote() : '<p class="mut">Para esta especie se pesca sobre todo con cebo natural.</p>') +
     (sp.cebos_naturales?.length ? `<p style="font-size:14px;margin:.8em 0 0"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
+  $('#r-shop').innerHTML = !(sp.senuelos?.length || sp.cebos_naturales?.length) ? '' : '<a class="btn ghost" href="#senuelos" data-shop="' + esc(sp.id) + '">Ver la tienda para ' + esc(sp.nombre.split(' (')[0].toLowerCase()) + '</a>';
   const inv = ['black_bass', 'lucio', 'lucioperca', 'carpa', 'alburno', 'trucha_arcoiris', 'carpin', 'cangrejo_rojo', 'siluro'].includes(sp.id);
   const legal = F.spot.comunidad === 'Comunidad de Madrid' && inv ? '<p class="warn" style="margin:.6em 0">En la Comunidad de Madrid es especie exótica invasora: se puede pescar sin cupo ni talla, pero <b>no se puede devolver al agua</b>.</p>' : F.spot.tipo_agua === 'vedado' ? '<p class="warn" style="margin:.6em 0"><b>Este lugar está vedado:</b> no se puede pescar.</p>' : '';
-  $('#r-tips').innerHTML = legal + `<p class="mut" style="font-size:14px;margin:.6em 0 .3em">Pensado para la mejor ventana (${luz === 'alba' ? 'luz de amanecer o atardecer' : luz === 'noche' ? 'de noche' : luz === 'nublado' ? 'día cubierto' : 'pleno sol'}, agua ${agua}).</p><ul style="margin:0;padding-left:1.1em;font-size:15px">${(sp.consejos || []).slice(0, 3).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
+  $('#r-tips').innerHTML = legal + `<p class="mut" style="font-size:14px;margin:.6em 0 .3em">Pensado para la mejor ventana (${luz === 'alba' ? 'luz de amanecer o atardecer' : luz === 'noche' ? 'de noche' : luz === 'nublado' ? 'día cubierto' : 'pleno sol'}, agua ${agua}).</p><ul style="margin:0;padding-left:1.1em;font-size:15px">${(sp.consejos || []).filter(c => !(F.spot.comunidad === 'Comunidad de Madrid' && inv && /suelta|solt|devol|freza/i.test(c))).slice(0, 3).map(c => `<li>${esc(c)}</li>`).join('')}</ul>`;
 }
 function renderWeek() {
   const base = today(), days = [];
@@ -436,7 +461,7 @@ function openSpecies(id) {
   <p style="margin:0"><b>Temperatura del agua:</b> activa entre ${s.prof.temp[0]} y ${s.prof.temp[2]} °C, mejor hacia ${s.prof.temp[1]} °C (estimación del modelo)</p>
   <p style="margin:0"><b>Talla mínima:</b> ${s.talla_minima_cm ? s.talla_minima_cm + ' cm' : 'consultar normativa'}${s.talla_nota ? ' — ' + esc(s.talla_nota) : ''}</p><p style="margin:0"><b>Vedas y cupos:</b> ${esc(s.veda_notas || 'Verificar normativa autonómica')}</p>
   <p style="margin:0"><b>Técnicas:</b> ${(s.tecnicas || []).map(esc).join(', ')}</p>
-  ${(s.senuelos || []).length ? `<h3>Señuelos</h3><div>${s.senuelos.map(l => lureRow({ l, why: [] }, false)).join('')}${shopNote()}</div>` : ''}
+  ${(s.senuelos || []).length ? `<h3>Señuelos</h3><div>${s.senuelos.map(l => lureRow({ l, why: [] }, false)).join('')}${shopNote()}</div><a class="btn" href="#senuelos" data-shop="${id}">Ver señuelos en la tienda</a>` : ''}
   ${(s.cebos_naturales || []).length ? `<p style="margin:0"><b>Cebos naturales:</b> ${s.cebos_naturales.map(esc).join(', ')}</p>` : ''}
   ${(s.consejos || []).length ? `<h3>Consejos</h3><ul style="margin:0;padding-left:1.1em">${s.consejos.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
   ${spots.length ? `<h3>Dónde buscarla</h3><div class="tags">${spots.map(p => `<button type="button" class="pill" style="border:0;min-height:40px" data-go="${esc(p.id)}" data-gosp="${id}">${esc(p.nombre)}</button>`).join('')}</div>` : ''}
@@ -468,17 +493,36 @@ const TYPES = [
   ['Jibionera / egi / potera', /jibion|egi|potera|calamar/, 'Imitación de gamba o pez con coronas de púas.', 'Calamar y sepia; de noche con luz cerca.'],
   ['Mosca / ninfa', /mosca|ninfa|seca|streamer/, 'Pesca con cola de rata; imita insectos o alevines.', 'Trucha y salmón, ríos de montaña.']
 ];
-function renderLureTool() {
-  const sp = SP[$('#l-sp').value] || SP.lubina, luz = $('#l-luz').value, agua = $('#l-agua').value;
-  const L = rankLures(sp, luz, agua);
-  $('#l-out').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') + shopNote() : '<p class="mut">Esta especie se pesca sobre todo con cebo natural.</p>') + (sp.cebos_naturales?.length ? `<p style="font-size:15px"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
-  $('#l-colors').innerHTML = CR[agua][luz].map(([n, c, d]) => `<div class="sw"><i style="background:${c}"></i><div><b>${n}</b><div class="mut" style="font-size:14px">${d}</div></div></div>`).join('');
+const shop = { sp: null, luz: 'alba', agua: st.cond.agua || 'clara' };
+const LUZ_T = { alba: 'Amanecer o atardecer', sol: 'Pleno sol', nublado: 'Nublado', noche: 'Noche' }, AGUA_T = { clara: 'Clara', tomada: 'Algo turbia', turbia: 'Muy turbia' };
+const segHtml = (o, key) => Object.entries(o).map(([k, t]) => '<button type="button" data-k="' + k + '" aria-pressed="' + (shop[key] === k) + '">' + t + '</button>').join('');
+const hasGear = s => (s.senuelos || []).length || (s.cebos_naturales || []).length;
+function renderShopSpecies() {
+  const R0 = { rio: 0, embalse: 0, mixto: 1, mar: 2 }, fav = prefs || DEF_PREFS, rk = s => s.id === shop.sp ? -2 : fav.includes(s.id) ? -1 : R0[s.tipo] ?? 1;
+  $('#l-sps').innerHTML = D.species.filter(hasGear).sort((a, b) => rk(a) - rk(b)).map(s => '<button type="button" class="chip" data-sp="' + s.id + '" aria-pressed="' + (s.id === shop.sp) + '"><i style="' + bg(spPhoto(s.id)) + '"></i>' + esc(s.nombre.split(' (')[0]) + '</button>').join('');
+  $('#l-sps').scrollLeft = 0;
 }
+function renderLureTool() {
+  const sp = hasGear(SP[shop.sp] || {}) ? SP[shop.sp] : SP.black_bass, name = sp.nombre.split(' (')[0].toLowerCase();
+  document.querySelectorAll('#l-sps .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.sp === sp.id));
+  $('#l-luz').innerHTML = segHtml(LUZ_T, 'luz'); $('#l-agua').innerHTML = segHtml(AGUA_T, 'agua');
+  const L = rankLures(sp, shop.luz, shop.agua), P = L.flatMap(x => modelsOf(x.l).map(m => ({ l: x.l, m, kind: kindOf(x.l, m), why: x.why })));
+  $('#l-fnote').hidden = $('#l-colbox').hidden = !P.length;
+  $('#l-title').textContent = P.length ? 'Señuelos para ' + name : 'Cebo para ' + name;
+  $('#l-sum').textContent = LUZ_T[shop.luz] + ', agua ' + AGUA_T[shop.agua].toLowerCase() + (P.length ? '. ' + (P.length === 1 ? '1 modelo' : P.length + ' modelos') + ', el más adecuado primero.' : '.');
+  const cebo = sp.cebos_naturales?.length ? '<div class="bait"><div><b>' + (P.length ? 'También pica a cebo' : 'Se pesca sobre todo con cebo') + '</b><p class="mut">' + esc(cap(sp.cebos_naturales.join(', '))) + '.</p></div>' + CTA('cebo pesca ' + name, '', 'Ver cebos en Amazon', 'btn ghost buy') + '</div>' : '';
+  $('#l-out').innerHTML = (P.length ? '<div class="prods">' + P.map((x, k) => prodCard(x, k === 0)).join('') + '</div>' : '') + cebo + shopNote();
+  $('#l-colors').innerHTML = CR[shop.agua][shop.luz].map(([n, c, d]) => '<div class="sw"><i style="background:' + c + '"></i><div><b>' + n + '</b><div class="mut" style="font-size:14px">' + d + '</div></div></div>').join('');
+}
+const TYPE_K = ['minnow', 'cabeza', 'superficie', 'jig', 'cucharilla', 'crankbait', 'spinnerbait', 'texas', 'egi', 'mosca'];
 function renderTypes() {
   const who = rx => D.species.filter(s => (s.senuelos || []).some(l => rx.test((l.tipo || '').toLowerCase()))).map(s => s.nombre.split(' (')[0]);
-  $('#l-types').innerHTML = `<thead><tr><th>Tipo</th><th>Qué hace</th><th>Cuándo</th><th>Especies</th><th>Comprar</th></tr></thead><tbody>${TYPES.map(([n, rx, a, b], k) => `<tr><td><b>${n}</b></td><td>${a}</td><td>${b}</td><td>${esc(who(rx).join(', ') || '—')}</td><td>${shopLink(TYPE_Q[k], 'Ver en Amazon', n)}</td></tr>`).join('')}</tbody>`;
+  $('#l-types').innerHTML = TYPES.map(([n, rx, a, b], k) => '<article class="prod"><div class="pimg">' + luImg({ tipo: n, color: '' }, n, TYPE_K[k], 'pi', 720, 480) + '</div><div class="pb"><h3>' + n + '</h3><p>' + a + '</p><dl><dt>Cuándo</dt><dd>' + b + '</dd><dt>Para</dt><dd>' + esc(who(rx).slice(0, 5).join(', ') || 'Varias especies') + '</dd></dl>' + CTA(TYPE_Q[k], n, 'Ver modelos en Amazon', 'btn ghost buy') + '</div></article>').join('');
+  $('#l-cred').innerHTML = Object.entries(PH).filter(([k]) => k.startsWith('lu-')).map(([, p]) => '<li><a href="' + esc(p.url) + '" rel="noopener">' + esc(p.autor) + ', ' + esc(p.licencia) + '</a></li>').join('');
 }
-['#l-sp', '#l-luz', '#l-agua'].forEach(id => $(id).addEventListener('change', renderLureTool));
+$('#l-sps').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (b) { shop.sp = b.dataset.sp; renderLureTool(); } });
+for (const key of ['luz', 'agua']) $('#l-' + key).addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { shop[key] = b.dataset.k; renderLureTool(); $('#l-' + key + ' [aria-pressed=true]').focus(); } });
+document.addEventListener('click', e => { const a = e.target.closest('[data-shop]'); if (a) { shop.sp = a.dataset.shop; const d = a.closest('dialog'); if (d) d.close(); if (done.sen) { renderShopSpecies(); renderLureTool(); } } });
 
 /* ---------- CIENCIA ---------- */
 function renderCiencia() {
@@ -611,7 +655,7 @@ function route() {
   if (v === 'hoy') { renderHoy(); renderTop(); }
   if (v === 'mapa') renderMap();
   if (v === 'especies' && !done.esp) { done.esp = 1; renderEsp(); }
-  if (v === 'senuelos' && !done.sen) { done.sen = 1; $('#l-sp').value = st.sp; renderLureTool(); renderTypes(); }
+  if (v === 'senuelos' && !done.sen) { done.sen = 1; if (!shop.sp) shop.sp = st.sp; renderShopSpecies(); renderLureTool(); renderTypes(); }
   if (v === 'ciencia' && !done.cie) { done.cie = 1; renderCiencia(); }
   if (v === 'diario') renderDiario();
   if (v === 'cotos') renderCotos();

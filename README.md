@@ -15,6 +15,7 @@ Es una web estática: `index.html` + `js/` + `images/`. No necesita servidor ni 
 ```bash
 node build/build-data.js    # regenera js/data.js desde research/
 node build/fetch-live.js    # copia de respaldo de los datos meteo en js/live.json
+node build/fetch-lures.js  # fotos de los tipos de señuelo
 node build/fetch-images.js  # fotos de Wikimedia Commons y sus créditos
 ```
 
