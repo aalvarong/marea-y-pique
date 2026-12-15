@@ -1,0 +1,6 @@
+{
+  // Publicar: node build/dist.js && npx wrangler deploy
+  "name": "marea-y-pique",
+  "compatibility_date": "2026-12-08",
+  "assets": { "directory": "./dist" }
+}
