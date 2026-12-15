@@ -85,6 +85,10 @@ input[type=range]{width:100%;accent-color:var(--lure);min-height:44px}
 .lure{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .lure:first-child{border-top:0}
 .lure svg{width:64px;height:36px}
+.buys{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:8px;font-size:14px}
+.buy{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+.buy:hover{border-color:var(--foam)}
+.shopnote{font-size:13px;margin:.8em 0 0}
 .mut{color:var(--mut)}
 .factors{display:grid;gap:8px}
 .f{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
@@ -397,10 +401,12 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 <footer class="band"><div class="wrap" style="display:grid;gap:8px">
   <div>Marea y Pique · Índice orientativo basado en astronomía calculada en tu dispositivo y en las condiciones que introduces. Respeta vedas, tallas mínimas y la licencia de tu comunidad autónoma.</div>
   <div>Astronomía: fórmulas de SunCalc (Agafonkin) y Meeus. Temperatura del agua: climatología mensual aproximada.</div>
+  <div id="f-shop"></div>
 </div></footer>
 
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/shop.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

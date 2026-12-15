@@ -314,16 +314,32 @@ function rankLures(sp, luz, agua) {
     return { l, sc, why };
   }).sort((a, b) => b.sc - a.sc);
 }
+/* ---------- TIENDA ---------- */
+const SHOP = window.SHOP || { tag: '', dominio: 'https://www.amazon.es', productos: {} };
+const shopTag = /^[\w-]+$/.test(SHOP.tag || '') ? SHOP.tag : '';
+function shopUrl(q, model) {
+  const asin = (SHOP.productos || {})[model], p = new URLSearchParams();
+  if (!asin) p.set('k', q);
+  if (shopTag) p.set('tag', shopTag);
+  const qs = p.toString();
+  return SHOP.dominio + (asin ? '/dp/' + encodeURIComponent(asin) : '/s') + (qs ? '?' + qs : '');
+}
+const shopLink = (q, text, model) => `<a class="buy" href="${esc(shopUrl(q, model))}" target="_blank" rel="sponsored nofollow noopener" aria-label="Buscar ${esc(model || q)} en Amazon (se abre en otra pestaña)">${esc(text)}</a>`;
+const SHOP_KIND = [[/mosca|ninfa/, 'mosca pesca'], [/egi|potera/, 'jibionera calamar'], [/pluma|sabiki/, 'sabiki pesca'], [/spinnerbait/, 'spinnerbait'], [/crank/, 'crankbait'], [/swimbait|jerkbait|minnow flot|minnow peq/, 'señuelo pesca'], [/superficie|popper/, 'señuelo superficie pesca'], [/vinilo/, 'vinilo pesca'], [/cucharilla/, 'cucharilla pesca'], [/jig/, 'jig pesca']];
+const shopKind = t => (SHOP_KIND.find(([rx]) => rx.test(t.toLowerCase())) || [0, 'señuelo pesca'])[1];
+const shopLinks = l => `<div class="buys"><span class="mut">Ver en Amazon:</span>${(l.modelo_ejemplo || l.tipo).split(',').map(m => m.trim()).filter(Boolean).map(m => shopLink(m + ' ' + shopKind(l.tipo), m, m)).join('')}</div>`;
+const shopNote = () => shopTag ? '<p class="mut shopnote">Enlaces de publicidad: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>' : '';
+$('#f-shop').innerHTML = shopNote();
 function lureRow(x, top) {
   const l = x.l;
-  return `<div class="lure"><div>${lureSvg(l)}</div><div><b>${esc(l.tipo)}</b>${top ? ' <span class="pill" style="background:var(--lure);color:#1b0b03">Primera opción</span>' : ''}<div style="font-size:14px">${esc(l.color)} · ${esc(l.peso_tamano)}</div><div class="mut" style="font-size:14px">${esc(l.modelo_ejemplo)}${l.cuando ? ' — ' + esc(l.cuando) : ''}</div>${x.why.length ? `<div class="mut" style="font-size:13px">Por qué: ${x.why.join(', ')}</div>` : ''}</div></div>`;
+  return `<div class="lure"><div>${lureSvg(l)}</div><div><b>${esc(l.tipo)}</b>${top ? ' <span class="pill" style="background:var(--lure);color:#1b0b03">Primera opción</span>' : ''}<div style="font-size:14px">${esc(l.color)} · ${esc(l.peso_tamano)}</div><div class="mut" style="font-size:14px">${esc(l.cuando || '')}</div>${x.why.length ? `<div class="mut" style="font-size:13px">Por qué: ${x.why.join(', ')}</div>` : ''}${shopLinks(l)}</div></div>`;
 }
 function renderLures() {
   const sp = F.sp, i = hover ?? (F.wins[0]?.i ?? 48), t = F.pts[i].t, luz = lightAt(t), agua = st.cond.agua;
   const isToday = st.date === ymd(today());
   $('#r-title').textContent = isToday ? 'Qué poner hoy' : 'Qué poner ese día';
   const L = rankLures(sp, luz, agua);
-  $('#r-lures').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') : '<p class="mut">Para esta especie se pesca sobre todo con cebo natural.</p>') +
+  $('#r-lures').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') + shopNote() : '<p class="mut">Para esta especie se pesca sobre todo con cebo natural.</p>') +
     (sp.cebos_naturales?.length ? `<p style="font-size:14px;margin:.8em 0 0"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
   const inv = ['black_bass', 'lucio', 'lucioperca', 'carpa', 'alburno', 'trucha_arcoiris', 'carpin', 'cangrejo_rojo', 'siluro'].includes(sp.id);
   const legal = F.spot.comunidad === 'Comunidad de Madrid' && inv ? '<p class="warn" style="margin:.6em 0">En la Comunidad de Madrid es especie exótica invasora: se puede pescar sin cupo ni talla, pero <b>no se puede devolver al agua</b>.</p>' : F.spot.tipo_agua === 'vedado' ? '<p class="warn" style="margin:.6em 0"><b>Este lugar está vedado:</b> no se puede pescar.</p>' : '';
@@ -420,7 +436,7 @@ function openSpecies(id) {
   <p style="margin:0"><b>Temperatura del agua:</b> activa entre ${s.prof.temp[0]} y ${s.prof.temp[2]} °C, mejor hacia ${s.prof.temp[1]} °C (estimación del modelo)</p>
   <p style="margin:0"><b>Talla mínima:</b> ${s.talla_minima_cm ? s.talla_minima_cm + ' cm' : 'consultar normativa'}${s.talla_nota ? ' — ' + esc(s.talla_nota) : ''}</p><p style="margin:0"><b>Vedas y cupos:</b> ${esc(s.veda_notas || 'Verificar normativa autonómica')}</p>
   <p style="margin:0"><b>Técnicas:</b> ${(s.tecnicas || []).map(esc).join(', ')}</p>
-  ${(s.senuelos || []).length ? `<h3>Señuelos</h3><div>${s.senuelos.map(l => lureRow({ l, why: [] }, false)).join('')}</div>` : ''}
+  ${(s.senuelos || []).length ? `<h3>Señuelos</h3><div>${s.senuelos.map(l => lureRow({ l, why: [] }, false)).join('')}${shopNote()}</div>` : ''}
   ${(s.cebos_naturales || []).length ? `<p style="margin:0"><b>Cebos naturales:</b> ${s.cebos_naturales.map(esc).join(', ')}</p>` : ''}
   ${(s.consejos || []).length ? `<h3>Consejos</h3><ul style="margin:0;padding-left:1.1em">${s.consejos.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
   ${spots.length ? `<h3>Dónde buscarla</h3><div class="tags">${spots.map(p => `<button type="button" class="pill" style="border:0;min-height:40px" data-go="${esc(p.id)}" data-gosp="${id}">${esc(p.nombre)}</button>`).join('')}</div>` : ''}
@@ -439,6 +455,7 @@ const CR = {
   tomada: { sol: [['Chartreuse', '#c6e63a', 'El color más visible en agua verdosa.'], ['Blanco', '#f4f4ef', 'Contraste sin asustar.']], alba: [['Chartreuse / blanco', '#c6e63a', 'Contraste máximo en la transición de luz.'], ['Naranja / firetiger', '#f08a1c', 'Destaca en agua tomada y teñida.']], nublado: [['Firetiger', '#f08a1c', 'Funciona bien en días grises.'], ['Blanco', '#f4f4ef', 'Silueta clara.']], noche: [['Negro', '#1b1b1d', 'Silueta.'], ['Luminiscente', '#e9f7c9', 'Calamar y sepia: tela o cuerpo fosforescente.']] },
   turbia: { sol: [['Negro / azul', '#1b1b1d', 'La silueta oscura se ve mejor que cualquier color en agua sucia.'], ['Chartreuse fluor', '#d6f53a', 'Si quieres color, el más visible.']], alba: [['Negro / azul', '#1b1b1d', 'Silueta más ruido o vibración.'], ['Chartreuse fluor', '#d6f53a', 'Visible a corta distancia.']], nublado: [['Negro / azul', '#1b1b1d', 'Silueta.'], ['Rojo / naranja', '#d23b2b', 'Contraste en agua color café.']], noche: [['Negro', '#1b1b1d', 'Silueta y señuelos con ruido.'], ['Luminiscente', '#e9f7c9', 'Solo cefalópodos y pesca a corta distancia.']] }
 };
+const TYPE_Q = ['señuelo minnow pesca', 'vinilo pesca cabeza plomada', 'señuelo superficie popper pesca', 'jig metálico pesca', 'cucharilla giratoria pesca', 'señuelo crankbait pesca', 'spinnerbait pesca', 'kit drop shot texas pesca', 'jibionera pesca calamar', 'moscas pesca trucha'];
 const TYPES = [
   ['Minnow / jerkbait', /minnow|jerk/, 'Pez de plástico duro con babero: nada a una profundidad fija y se para en tirones.', 'Amanecer, atardecer, espumas, agua tomada.'],
   ['Vinilo con cabeza plomada', /vinilo|shad|paddle|jig ?head|cabeza/, 'Cuerpo blando con cola vibrátil; se pesca a cualquier profundidad.', 'Corriente, pleno día, fondo, agua fría.'],
@@ -454,12 +471,12 @@ const TYPES = [
 function renderLureTool() {
   const sp = SP[$('#l-sp').value] || SP.lubina, luz = $('#l-luz').value, agua = $('#l-agua').value;
   const L = rankLures(sp, luz, agua);
-  $('#l-out').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') : '<p class="mut">Esta especie se pesca sobre todo con cebo natural.</p>') + (sp.cebos_naturales?.length ? `<p style="font-size:15px"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
+  $('#l-out').innerHTML = (L.length ? L.map((x, k) => lureRow(x, k === 0)).join('') + shopNote() : '<p class="mut">Esta especie se pesca sobre todo con cebo natural.</p>') + (sp.cebos_naturales?.length ? `<p style="font-size:15px"><b>Cebo natural:</b> ${sp.cebos_naturales.map(esc).join(', ')}</p>` : '');
   $('#l-colors').innerHTML = CR[agua][luz].map(([n, c, d]) => `<div class="sw"><i style="background:${c}"></i><div><b>${n}</b><div class="mut" style="font-size:14px">${d}</div></div></div>`).join('');
 }
 function renderTypes() {
   const who = rx => D.species.filter(s => (s.senuelos || []).some(l => rx.test((l.tipo || '').toLowerCase()))).map(s => s.nombre.split(' (')[0]);
-  $('#l-types').innerHTML = `<thead><tr><th>Tipo</th><th>Qué hace</th><th>Cuándo</th><th>Especies</th></tr></thead><tbody>${TYPES.map(([n, rx, a, b]) => `<tr><td><b>${n}</b></td><td>${a}</td><td>${b}</td><td>${esc(who(rx).join(', ') || '—')}</td></tr>`).join('')}</tbody>`;
+  $('#l-types').innerHTML = `<thead><tr><th>Tipo</th><th>Qué hace</th><th>Cuándo</th><th>Especies</th><th>Comprar</th></tr></thead><tbody>${TYPES.map(([n, rx, a, b], k) => `<tr><td><b>${n}</b></td><td>${a}</td><td>${b}</td><td>${esc(who(rx).join(', ') || '—')}</td><td>${shopLink(TYPE_Q[k], 'Ver en Amazon', n)}</td></tr>`).join('')}</tbody>`;
 }
 ['#l-sp', '#l-luz', '#l-agua'].forEach(id => $(id).addEventListener('change', renderLureTool));
 
