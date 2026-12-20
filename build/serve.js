@@ -1,4 +1,4 @@
-// Servidor estático mínimo para probar la app: node build/serve.js
-const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'..');
-const T={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.css':'text/css','.png':'image/png'};
-http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(root,p);if(!f.startsWith(root))return r.writeHead(403).end();fs.readFile(f,(e,b)=>{if(e)return r.writeHead(404).end('404');r.writeHead(200,{'Content-Type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(8765,()=>console.log('http://localhost:8765'));
+// Servidor estático mínimo para probar la app: node build/serve.js   (o: node build/serve.js dist 8766)
+const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'..',process.argv[2]||'');const port=+process.argv[3]||8765;
+const T={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p==='/')p='/index.html';if(p==='/legal.html'&&process.argv[2])return r.writeHead(307,{Location:'/legal'}).end();if(p==='/legal')p='/legal.html';const f=path.join(root,p);if(!f.startsWith(root))return r.writeHead(403).end();fs.readFile(f,(e,b)=>{if(e)return r.writeHead(404).end('404');r.writeHead(200,{'Cache-Control':'no-cache','Content-Type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(port,()=>console.log('http://localhost:'+port));

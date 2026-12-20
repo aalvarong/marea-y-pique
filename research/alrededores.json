@@ -1,25 +1,25 @@
 {
- "aviso": "Informe de investigacion a 13-12-2026. Coordenadas aproximadas (+-3-5 km). Precios de permisos de cotos NO encontrados (null/'No verificado'). Los datos de cotos de Castilla y León proceden de la MAV/10/2024 (version completa leida); la MAV/1506/2025 (vigente en 2026) no pudo abrirse y puede haber cambios (p. ej. cotos Guisando, Candeleda, La Herguijuela suprimidos; Los Vados nuevo; Aprisqueras sin muerte; ARE Eresma). Toledo no tiene cotos de pesca en la Orden 20/2026 (solo vedados). El Charco del Cura esta en Madrid, no en Ávila. Tablas de la orden CLM extraidas de PDF con columnas desordenadas: permisos/dia marcados 'tabla ambigua' deben contrastarse con el folleto 2026.",
+ "aviso": "Datos revisados el 13-12-2026. Ubicaciones aproximadas (3-5 km). Los cotos de Castilla y León proceden de la orden de 2024; la vigente en 2026 (MAV/1506/2025) puede traer cambios: por ejemplo, Guisando, Candeleda y La Herguijuela podrían estar suprimidos, Los Vados sería nuevo y Aprisqueras pasaría a ser sin muerte. En Castilla-La Mancha, contrasta los permisos por día con el folleto oficial de 2026. Toledo no tiene cotos de pesca, solo tramos vedados.",
  "regiones": [
   {
    "comunidad": "Castilla-La Mancha",
-   "normativa_resumen": "Orden 20/2026, de 4 de febrero, de vedas de pesca (DOCM nº 29 de 12-02-2026); prorroga su eficacia hasta la orden de la temporada siguiente. AGUAS TRUCHERAS: baja montana 1 abril-30 septiembre; alta montana 1 mayo-15 octubre; fuera de periodo queda prohibida la pesca de todas las especies salvo tramos senalizados 'regimen especial de ciprinidos' (cebo natural vegetal, anzuelo simple sin arponcillo). La trucha comun solo se pesca SIN MUERTE en toda la comunidad (aguas trucheras y no trucheras). En trucheras solo mosca artificial, cucharilla y senuelos con anzuelo simple (segun tramo funcional del Plan de Gestion: maxima proteccion solo mosca; conservacion mosca+cucharilla; restauracion/degradado tambien senuelos); anzuelos sin arponcillo; cebado prohibido; prohibida la pesca desde embarcacion en aguas trucheras (los 'patos' individuales no cuentan como embarcacion). EXCEPCIONES PROVINCIALES relevantes: Guadalajara - cierre trucha 31 julio en casi todas las aguas trucheras (Jarama alta montana con Madrid 19 julio); hasta 30 sept. en Jarama bajo El Vado y embalse de El Vado, Pálmaces/Cañamares, Alcorlo/Bornova, Beleña/Sorbe, Henares (Dulce-Guadalajara), Tajuña bajo La Tajera, Gallo y Tajo (Tajo aguas arriba del Ablanquejo hasta 15 oct.); apertura Jarama en Valdesotos-Puebla de Valles 31 mayo; Laguna de Somolinos 1 junio. Cuenca - Tajo desde nacimiento hasta Guadalajara apertura 1 junio; Laguna del Marquesado 1 junio. AGUAS NO TRUCHERAS: pesca con cana todo el ano con cebos no prohibidos y respetando cupos/tallas. Tallas minimas cuando se autoriza pesca extractiva: barbos 18 cm, boga 10 cm; cacho y boga del Tajo solo sin muerte en Toledo (Tajo) y cacho sin muerte en Júcar bajo Alarcon; barbo comizo no pescable en el Tajo en Toledo; Albacete: barbos y ciprinidos autoctonos solo sin muerte. ESPECIES EXOTICAS INVASORAS (black bass, lucio, lucioperca, siluro, carpa, carpin, alburno, percasol, gobio, pez gato, cangrejo rojo/senal): solo pescables en las areas de distribucion del Anexo III (lucio, lucioperca, siluro, alburno, trucha arcoiris, carpa, pez gato negro tienen listas de masas de agua); black bass figura en el Anexo I con 'control de poblaciones mediante la pesca' sin lista de masas en el texto que se pudo leer (verificar en el Anexo III del folleto antes de ir); la captura accidental de una invasora fuera de su lugar autorizado conlleva su sacrificio inmediato; se permite posesion y transporte en muerto de las capturadas en lugares autorizados. Cebado: prohibido con caracter general; excepcion en embalses no trucheros (materia vegetal no contaminante y asticot). Prohibido cebo vivo (peces, cangrejos, moluscos). Solo se comercializan tenca y trucha arcoiris. Cangrejo rojo: veda 1 febrero-31 mayo. EMBARCACIONES: sujetas a la normativa de aguas y a la Confederacion; prohibidas en aguas trucheras; prohibidas en el Tajo entre presas de Zorita y Almoguera (18,8 km) y en embalses de Zorita y Estremera del 1 enero al 15 junio; en Pálmaces y Alcorlo solo para ciprinidos del 1 julio al 31 diciembre; prohibidas en Laguna de Uña. Alarcon: prohibido pez vivo/muerto, peces artificiales de mas de 10 cm, pellets/boilies a base de huevo, atractores sonoros (clonks) y cebado que no sea vegetal; Azután y tramo Tajo Puente del Arzobispo-Valdeverdeja: prohibido pez vivo/muerto, boilies y pellets de huevo, cebado de las aguas. Desinfeccion de material (sacaderas, botas, patos) entre cuencas por mejillon cebra/almeja asiatica/moco de roca; en el Sorbe (Sonsaz-Henares) evitar suelas de fieltro por Didymosphenia.",
-   "norma_vigente": "Orden 20/2026, de 4 de febrero, de la Consejeria de Desarrollo Sostenible, de Vedas de Pesca de 2026 (DOCM nº 29, 12-02-2026). Texto leido: version firmada 22/09/2025 publicada en transparencia (el texto oficial publicado en el DOCM puede incluir cambios menores tras la informacion publica). Folleto 'La Pesca en Castilla-La Mancha / Temporada 2026'.",
+   "normativa_resumen": "Orden 20/2026, de 4 de febrero, de vedas de pesca (DOCM nº 29 de 12-02-2026); prorroga su eficacia hasta la orden de la temporada siguiente. AGUAS TRUCHERAS: baja montana 1 abril-30 septiembre; alta montana 1 mayo-15 octubre; fuera de periodo queda prohibida la pesca de todas las especies salvo tramos senalizados 'regimen especial de ciprínidos' (cebo natural vegetal, anzuelo simple sin arponcillo). La trucha comun solo se pesca SIN MUERTE en toda la comunidad (aguas trucheras y no trucheras). En trucheras solo mosca artificial, cucharilla y senuelos con anzuelo simple (según tramo funcional del Plan de Gestion: máxima protección solo mosca; conservación mosca+cucharilla; restauracion/degradado también senuelos); anzuelos sin arponcillo; cebado prohibido; prohibida la pesca desde embarcación en aguas trucheras (los 'patos' individuales no cuentan como embarcación). EXCEPCIONES PROVINCIALES relevantes: Guadalajara - cierre trucha 31 julio en casi todas las aguas trucheras (Jarama alta montana con Madrid 19 julio); hasta 30 sept. en Jarama bajo El Vado y embalse de El Vado, Pálmaces/Cañamares, Alcorlo/Bornova, Beleña/Sorbe, Henares (Dulce-Guadalajara), Tajuña bajo La Tajera, Gallo y Tajo (Tajo aguas arriba del Ablanquejo hasta 15 oct.); apertura Jarama en Valdesotos-Puebla de Valles 31 mayo; Laguna de Somolinos 1 junio. Cuenca - Tajo desde nacimiento hasta Guadalajara apertura 1 junio; Laguna del Marquesado 1 junio. AGUAS NO TRUCHERAS: pesca con cana todo el año con cebos no prohibidos y respetando cupos/tallas. Tallas mínimas cuando se autoriza pesca extractiva: barbos 18 cm, boga 10 cm; cacho y boga del Tajo solo sin muerte en Toledo (Tajo) y cacho sin muerte en Júcar bajo Alarcon; barbo comizo no pescable en el Tajo en Toledo; Albacete: barbos y ciprínidos autoctonos solo sin muerte. ESPECIES EXÓTICAS INVASORAS (black bass, lucio, lucioperca, siluro, carpa, carpin, alburno, percasol, gobio, pez gato, cangrejo rojo/senal): solo pescables en las areas de distribución del Anexo III (lucio, lucioperca, siluro, alburno, trucha arcoíris, carpa, pez gato negro tienen listas de masas de agua); black bass figura en el Anexo I con 'control de poblaciones mediante la pesca' sin lista de masas en el texto que se pudo leer (verificar en el Anexo III del folleto antes de ir); la captura accidental de una invasora fuera de su lugar autorizado conlleva su sacrificio inmediato; se permite posesión y transporte en muerto de las capturadas en lugares autorizados. Cebado: prohibido con caracter general; excepción en embalses no trucheros (materia vegetal no contaminante y asticot). Prohibido cebo vivo (peces, cangrejos, moluscos). Solo se comercializan tenca y trucha arcoíris. Cangrejo rojo: veda 1 febrero-31 mayo. EMBARCACIONES: sujetas a la normativa de aguas y a la Confederación; prohibidas en aguas trucheras; prohibidas en el Tajo entre presas de Zorita y Almoguera (18,8 km) y en embalses de Zorita y Estremera del 1 enero al 15 junio; en Pálmaces y Alcorlo solo para ciprínidos del 1 julio al 31 diciembre; prohibidas en Laguna de Uña. Alarcon: prohibido pez vivo/muerto, peces artificiales de mas de 10 cm, pellets/boilies a base de huevo, atractores sonoros (clonks) y cebado que no sea vegetal; Azután y tramo Tajo Puente del Arzobispo-Valdeverdeja: prohibido pez vivo/muerto, boilies y pellets de huevo, cebado de las aguas. Desinfección de material (sacaderas, botas, patos) entre cuencas por mejillon cebra/almeja asiatica/moco de roca; en el Sorbe (Sonsaz-Henares) evitar suelas de fieltro por Didymosphenia.",
+   "norma_vigente": "Orden 20/2026, de 4 de febrero, de la Consejeria de Desarrollo Sostenible, de Vedas de Pesca de 2026 (DOCM nº 29, 12-02-2026). Texto leido: versión firmada 22/09/2025 publicada en transparencia (el texto oficial publicado en el DOCM puede incluir cambios menores tras la información pública). Folleto 'La Pesca en Castilla-La Mancha / Temporada 2026'.",
    "url_norma": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf",
-   "licencia": "Licencia de pesca CLM: tasa 2026 de 8,88 EUR para 1 ano y 44,40 EUR para 5 anos (segun la ficha de tasa de la Consejeria y los resultados de busqueda; ficha de tasa vista solo en resultados, no abierta). Residentes en CLM: licencia anual gratuita (empadronamiento). Donde sacarla segun el folleto 2026: Delegaciones Provinciales de la Consejeria de Desarrollo Sostenible, entidades bancarias colaboradoras (Global Caja, Eurocaja Rural, Caja Rural de Villamalea), Federacion de Caza de CLM, tramitacion electronica en castillalamancha.es y aplicacion DIANA con pago por tarjeta. Existe licencia interautonomica (convenio entre comunidades, citado por Juntaex; importes fijados en el convenio de 2026, no verificados aqui).",
+   "licencia": "Licencia de pesca CLM: tasa 2026 de 8,88 EUR para 1 año y 44,40 EUR para 5 años (según la ficha de tasa de la Consejeria y los resultados de busqueda; ficha de tasa vista solo en resultados, no abierta). Residentes en CLM: licencia anual gratuita (empadronamiento). Donde sacarla según el folleto 2026: Delegaciones Provinciales de la Consejeria de Desarrollo Sostenible, entidades bancarias colaboradoras (Global Caja, Eurocaja Rural, Caja Rural de Villamalea), Federación de Caza de CLM, tramitación electrónica en castillalamancha.es y aplicación DIANA con pago por tarjeta. Existe licencia interautonómica (convenio entre comunidades, citado por Juntaex; importes fijados en el convenio de 2026, no verificados aquí).",
    "url_licencia": "https://diana.castillalamancha.es",
    "url_reserva_cotos": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
-   "como_reservar": "Cotos especiales (sin muerte, p. ej. Alto Tajo: Peralejos, Poveda, Taravilla, Ventosa; Cuenca: Cuervo, Escabas, Huelamo; Guadalajara: Dulce-Aragosa, Jarama-Montes Claros) y cotos de oferta publica gestionados por la Consejeria: tienda online 'ventaenlinea.castillalamancha.es' (pagina de cotos de pesca de Albacete, Cuenca y Guadalajara + 'Consultar, modificar o anular reserva'); el folleto 2026 indica expresamente esa aplicacion para el coto especial del rio Dulce. No se vieron precios (hay que entrar en la tienda de cada provincia). Cotos intensivos (Cifuentes, Masegoso, Puente de Trillo, Cerezo de Mohernando en Guadalajara; Puente Romano, El Chantre, La Torre, Vadocanas en Cuenca): los gestiona una sociedad colaboradora que expide el permiso y cobra el precio fijado en la concesion; al menos el 50 % de los permisos anuales debe ofertarse al publico de la provincia. Hay que contactar con la sociedad concesionaria (listada en la orden) o con la Delegacion Provincial; el precio maximo figura en el pliego/anexo de cada coto (no verificado). Toledo no tiene cotos de pesca en la orden 2026 (solo vedados y aguas de regimen privado)."
+   "como_reservar": "Cotos especiales (sin muerte, p. ej. Alto Tajo: Peralejos, Poveda, Taravilla, Ventosa; Cuenca: Cuervo, Escabas, Huelamo; Guadalajara: Dulce-Aragosa, Jarama-Montes Claros) y cotos de oferta pública gestionados por la Consejeria: tienda online 'ventaenlinea.castillalamancha.es' (página de cotos de pesca de Albacete, Cuenca y Guadalajara + 'Consultar, modificar o anular reserva'); el folleto 2026 indica expresamente esa aplicación para el coto especial del río Dulce. No se vieron precios (hay que entrar en la tienda de cada provincia). Cotos intensivos (Cifuentes, Masegoso, Puente de Trillo, Cerezo de Mohernando en Guadalajara; Puente Romano, El Chantre, La Torre, Vadocanas en Cuenca): los gestiona una sociedad colaboradora que expide el permiso y cobra el precio fijado en la concesión; al menos el 50 % de los permisos anuales debe ofertarse al público de la provincia. Hay que contactar con la sociedad concesionaria (listada en la orden) o con la Delegación Provincial; el precio máximo figura en el pliego/anexo de cada coto (no verificado). Toledo no tiene cotos de pesca en la orden 2026 (solo vedados y aguas de regimen privado)."
   },
   {
    "comunidad": "Castilla y León",
-   "normativa_resumen": "Normas Reguladoras de la Pesca: ORDEN MAV/1570/2024, de 25 de diciembre (BOCyL 31-12-2024, vigente desde 1-1-2025; sigue siendo la norma citada en el tramite de 2026/2027). Cotos, escenarios deportivo-sociales (EDS), aguas en regimen especial controlado (ARE/AREC) y refugios: ORDEN MAV/1506/2025, de 29 de diciembre (BOCyL 9-1-2026, segun resumen juridico, no pude abrir el texto); la version completa con fichas que SI pude leer es la MAV/10/2024 (puede haber cambios: segun prensa 2025 se suprimieron los cotos de Guisando, Candeleda y La Herguijuela, se creo el coto Los Vados en Avila, Aprisqueras paso a sin muerte y se creo el ARE Eresma en Segovia). AGUAS TRUCHERAS de acceso libre de Avila, Salamanca, Segovia y Valladolid: todos los dias desde el tercer sabado de marzo hasta el 31 de julio (Burgos, Leon, Palencia, Soria, Zamora: ultimo sabado de marzo-31 julio). Excepciones Avila: apertura 15 mayo en Garganta de la Covacha, Prado Puerto, Laguna del Barco y Laguna de Nava del Barco; cierre adelantado al 15 de julio en todas las trucheras salvo Alberche (Puente del Morisco-cola de El Burguillo), Cuevas, Aceña y Tormes (Las Hoyuelas-Becedillas) que cierran el 15 de octubre. Excepciones Segovia: cierre 1 julio en Cega (bajo coto La Velilla-Aguilafuente/Lastras) y Pirón (Villovela-Carbonero); cierre 15 octubre en Acebedas (Puente Alta), Eresma (Pontón Alto-Batanes), Moros (El Espinar-Tejo/Tabladillas, Los Angeles de San Rafael) y Riaza (Riofrío; Linares-Montejo de la Vega). AGUAS NO TRUCHERAS de acceso libre: todos los dias del ano. Cupos en acceso libre: TRUCHA COMUN 0 (de facto captura y suelta; no se puede portar trucha en aguas con cupo 0); barbos, bogas, bordallo, cacho, madrilla, gobio y tenca: 2 ejemplares por especie y dia, y 0 del 1 de mayo al 15 de julio para barbos, bogas, bordallo, cacho y madrilla. Tallas en libre: barbos 24 cm, bogas/madrilla/bordallo/cacho 18 cm, gobio 8 cm, tenca 25 cm, carpin sin talla. Dentro de cotos/EDS/ARE rigen sus planes de pesca (talla y cupo propios; ej. coto Hoyos del Espino: trucha 22 cm y cupo 4, dias con muerte y sin muerte alternados, una vez alcanzado el cupo hay que seguir sin muerte). ESPECIES EXOTICAS INVASORAS: los ejemplares del Catalogo Espanol no se pueden devolver al agua, salvo carpa y black bass en las masas delimitadas por la Orden FYM/339/2019 (alli pesca en todas sus modalidades); sin talla ni cupo (salvo trucha arcoiris en cotos); cangrejo rojo y senal solo del 1 de junio al 31 de diciembre. No se menciona lucio, lucioperca ni siluro como especies pescables en el Art. 1 (son invasoras: captura sin devolucion); El Burguillo: segun prensa local, lucioperca y alburno detectados. Medidas: licencia obligatoria; permisos nominativos por localizador en cotos; en las fichas de cotos 'Pesca desde aparato de flotacion: PROHIBIDO' (p. ej. Hoyos del Espino). Normativa de embarcaciones en embalses depende de la Confederacion Hidrografica (Tajo/Duero) y de cada masa (no verificado aqui). Novedad: la Junta anuncio revisar en los proximos meses cupos y tallas de ciprinidos (noticia citada en resultados, no verificada).",
+   "normativa_resumen": "Normas Reguladoras de la Pesca: ORDEN MAV/1570/2024, de 25 de diciembre (BOCyL 31-12-2024, vigente desde 1-1-2025; sigue siendo la norma citada en el trámite de 2026/2027). Cotos, escenarios deportivo-sociales (EDS), aguas en regimen especial controlado (ARE/AREC) y refugios: ORDEN MAV/1506/2025, de 29 de diciembre (BOCyL 9-1-2026, según resumen jurídico, no pude abrir el texto); la versión completa con fichas que SI pude leer es la MAV/10/2024 (puede haber cambios: según prensa 2025 se suprimieron los cotos de Guisando, Candeleda y La Herguijuela, se creo el coto Los Vados en Avila, Aprisqueras paso a sin muerte y se creo el ARE Eresma en Segovia). AGUAS TRUCHERAS de acceso libre de Avila, Salamanca, Segovia y Valladolid: todos los días desde el tercer sábado de marzo hasta el 31 de julio (Burgos, Leon, Palencia, Soria, Zamora: último sábado de marzo-31 julio). Excepciones Avila: apertura 15 mayo en Garganta de la Covacha, Prado Puerto, Laguna del Barco y Laguna de Nava del Barco; cierre adelantado al 15 de julio en todas las trucheras salvo Alberche (Puente del Morisco-cola de El Burguillo), Cuevas, Aceña y Tormes (Las Hoyuelas-Becedillas) que cierran el 15 de octubre. Excepciones Segovia: cierre 1 julio en Cega (bajo coto La Velilla-Aguilafuente/Lastras) y Pirón (Villovela-Carbonero); cierre 15 octubre en Acebedas (Puente Alta), Eresma (Pontón Alto-Batanes), Moros (El Espinar-Tejo/Tabladillas, Los Angeles de San Rafael) y Riaza (Riofrío; Linares-Montejo de la Vega). AGUAS NO TRUCHERAS de acceso libre: todos los días del año. Cupos en acceso libre: TRUCHA COMUN 0 (de facto captura y suelta; no se puede portar trucha en aguas con cupo 0); barbos, bogas, bordallo, cacho, madrilla, gobio y tenca: 2 ejemplares por especie y día, y 0 del 1 de mayo al 15 de julio para barbos, bogas, bordallo, cacho y madrilla. Tallas en libre: barbos 24 cm, bogas/madrilla/bordallo/cacho 18 cm, gobio 8 cm, tenca 25 cm, carpin sin talla. Dentro de cotos/EDS/ARE rigen sus planes de pesca (talla y cupo propios; ej. coto Hoyos del Espino: trucha 22 cm y cupo 4, días con muerte y sin muerte alternados, una vez alcanzado el cupo hay que seguir sin muerte). ESPECIES EXÓTICAS INVASORAS: los ejemplares del Catalogo Espanol no se pueden devolver al agua, salvo carpa y black bass en las masas delimitadas por la Orden FYM/339/2019 (alli pesca en todas sus modalidades); sin talla ni cupo (salvo trucha arcoíris en cotos); cangrejo rojo y senal solo del 1 de junio al 31 de diciembre. No se menciona lucio, lucioperca ni siluro como especies pescables en el Art. 1 (son invasoras: captura sin devolución); El Burguillo: según prensa local, lucioperca y alburno detectados. Medidas: licencia obligatoria; permisos nominativos por localizador en cotos; en las fichas de cotos 'Pesca desde aparato de flotación: PROHIBIDO' (p. ej. Hoyos del Espino). Normativa de embarcaciones en embalses depende de la Confederación Hidrografica (Tajo/Duero) y de cada masa (no verificado aquí). Novedad: la Junta anuncio revisar en los proximos meses cupos y tallas de ciprínidos (noticia citada en resultados, no verificada).",
    "norma_vigente": "ORDEN MAV/1570/2024, de 25 de diciembre, Normas Reguladoras de la Pesca (BOCyL 31-12-2024, en vigor 1-1-2025); cotos: ORDEN MAV/1506/2025, de 29-12-2025 (BOCyL 9-1-2026, no leida) y, como referencia leida, ORDEN MAV/10/2024, de 10 de enero (BOCyL 18-1-2024).",
    "url_norma": "https://transparencia.jcyl.es/huellanormativa/FYM/Orden de Pesca 2025/Publicación BOCYL.pdf",
-   "licencia": "Licencia de pesca CyL (sede electronica): Pescadores (P1) 15,20 EUR, valida 5 anos, BONIFICADA AL 100 % (gratuita) en 2026 y 2027 (tipo BP, se renueva de oficio por correo). Licencia interautonomica de pesca (IP): 25,00 EUR, validez 1 ano; permite pescar en las comunidades del convenio (valida tambien en CLM y Madrid segun convenio; comprobar). Solicitud telematica: con certificado digital o datos del DNI (https://www.ae.jcyl.es/seri/inicioCertificadoCazaYPesca.jsp) o con el numero de una licencia anterior (https://servicios.jcyl.es/cccp/). Las interautonomicas se pagan con tarjeta.",
+   "licencia": "Licencia de pesca CyL (sede electrónica): Pescadores (P1) 15,20 EUR, valida 5 años, BONIFICADA AL 100 % (gratuita) en 2026 y 2027 (tipo BP, se renueva de oficio por correo). Licencia interautonómica de pesca (IP): 25,00 EUR, validez 1 año; permite pescar en las comunidades del convenio (valida también en CLM y Madrid según convenio; comprobar). Solicitud telematica: con certificado digital o datos del DNI (https://www.ae.jcyl.es/seri/inicioCertificadoCazaYPesca.jsp) o con el número de una licencia anterior (https://servicios.jcyl.es/cccp/). Las interautonomicas se pagan con tarjeta.",
    "url_licencia": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181050732/enlaces/1230983945808/Tramite",
    "url_reserva_cotos": "https://servicios.jcyl.es/cope/",
-   "como_reservar": "Sistema COPE (Cotos de Pesca): 1) Sorteo anual de permisos de cotos de salmonidos y ciprinidos: solicitud unica para toda la comunidad (hasta 10 solicitantes por solicitud, cada persona en una sola) del 1 al 15 de diciembre; para la temporada 2027 el plazo es 1-15 dic 2026, sorteo publico el 8 de enero de 2027 12:00 en Valladolid, resultados desde el 12 enero, eleccion de cotos desde el 18 enero 8:00 por orden de sorteo. 2) Permisos SOBRANTES: disponibles desde el 9 de marzo (2027; en la temporada 2026 fue 9-3-2026) para cualquiera con licencia en vigor (CyL o interautonomica); eleccion por web servicios.jcyl.es/cope/ o www.jcyl.es/cazaypesca, o por telefono 012. 3) Pago solo con tarjeta bancaria en el momento de elegir; los no pagados vuelven a la oferta; el permiso llega por SMS/correo con un localizador nominal e intransferible. 4) Hay un 5 % reservado a empresas turisticas (sorteo aparte). Mapas de tramos en https://pescacastillayleon.es/visor/. Los precios dependen de cada coto y de la ocupacion/modalidad (tarifas variables): no se ven en la aplicacion sin sesion."
+   "como_reservar": "Sistema COPE (Cotos de Pesca): 1) Sorteo anual de permisos de cotos de salmónidos y ciprínidos: solicitud única para toda la comunidad (hasta 10 solicitantes por solicitud, cada persona en una sola) del 1 al 15 de diciembre; para la temporada 2027 el plazo es 1-15 dic 2026, sorteo público el 8 de enero de 2027 12:00 en Valladolid, resultados desde el 12 enero, elección de cotos desde el 18 enero 8:00 por orden de sorteo. 2) Permisos SOBRANTES: disponibles desde el 9 de marzo (2027; en la temporada 2026 fue 9-3-2026) para cualquiera con licencia en vigor (CyL o interautonómica); elección por web servicios.jcyl.es/cope/ o www.jcyl.es/cazaypesca, o por teléfono 012. 3) Pago solo con tarjeta bancaria en el momento de elegir; los no pagados vuelven a la oferta; el permiso llega por SMS/correo con un localizador nominal e intransferible. 4) Hay un 5 % reservado a empresas turisticas (sorteo aparte). Mapas de tramos en https://pescacastillayleon.es/visor/. Los precios dependen de cada coto y de la ocupacion/modalidad (tarifas variables): no se ven en la aplicación sin sesión."
   }
  ],
  "cotos": [
@@ -29,21 +29,21 @@
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
    "rio_o_embalse": "Tajo",
-   "municipio": "Peralejos de las Truchas (limite Taravilla)",
+   "municipio": "Peralejos de las Truchas (límite Taravilla)",
    "tipo": "sin muerte",
    "especies": [
     "trucha_comun"
    ],
    "temporada": "1 mayo - 30 septiembre",
    "dias_habiles": "Todos; lunes reservado a pescadores ribereños",
-   "permisos_dia": "8 (columna ambigua en la extraccion; verificar)",
+   "permisos_dia": "8 (columna ambigua en la extracción; verificar)",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial o cucharilla",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial. (la orden indica gestion de la Delegacion Provincial de Guadalajara)",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial. (la orden indica gestion de la Delegación Provincial de Guadalajara)",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.74,
    "lon": -2.2,
-   "notas": "Tramo 6,3 km: Puente Martinete (ctra. Molina-Peralejos) hasta la Heredad de Pedro Benito, 1 km aguas abajo del limite Peralejos/Taravilla. Dentro del Parque Natural del Alto Tajo. Precio no encontrado. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Tramo 6,3 km: Puente Martinete (ctra. Molina-Peralejos) hasta la Heredad de Pedro Benito, 1 km aguas abajo del límite Peralejos/Taravilla. Dentro del Parque Natural del Alto Tajo. Precio no encontrado. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "peralejos_superior",
@@ -56,16 +56,16 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "No verificado en la extraccion (probablemente similar al inferior)",
+   "temporada": "No verificado en la extracción (probablemente similar al inferior)",
    "dias_habiles": "No verificado",
    "permisos_dia": "No verificado",
    "precio": null,
    "cupo": "Sin muerte",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.75,
    "lon": -2.2,
-   "notas": "Aparece en la tabla de cotos especiales de Guadalajara pero los datos quedaron truncados en la extraccion PDF; consultar el folleto 2026. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Aparece en la tabla de cotos especiales de Guadalajara pero los datos quedaron truncados en la extracción PDF; consultar el folleto 2026. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "poveda_sierra",
@@ -83,15 +83,15 @@
    "permisos_dia": "6-8 (tabla ambigua)",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial o cucharilla",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.77,
    "lon": -2.08,
-   "notas": "5,9 km: presa de la central electrica de Poveda hasta la confluencia con el rio Tajuelo (o de la Hoz). Precio no encontrado. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "5,9 km: presa de la central electrica de Poveda hasta la confluencia con el río Tajuelo (o de la Hoz). Precio no encontrado. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "taravilla_cabrillas",
-   "nombre": "Coto especial Taravilla (rio Cabrillas)",
+   "nombre": "Coto especial Taravilla (río Cabrillas)",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
    "rio_o_embalse": "Cabrillas",
@@ -105,7 +105,7 @@
    "permisos_dia": "8 (tabla ambigua)",
    "precio": null,
    "cupo": "Sin muerte",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.71,
    "lon": -2.09,
@@ -113,7 +113,7 @@
   },
   {
    "id": "ventosa_gallo",
-   "nombre": "Coto especial Ventosa (rio Gallo)",
+   "nombre": "Coto especial Ventosa (río Gallo)",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
    "rio_o_embalse": "Gallo",
@@ -127,15 +127,15 @@
    "permisos_dia": "No verificado",
    "precio": null,
    "cupo": "Sin muerte; en el Gallo cacho y bordallo se devuelven vivos",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.8,
    "lon": -1.98,
-   "notas": "6 km: ermita de Ntra. Sra. de la Hoz hasta la confluencia con el rio Bullones (margen izquierda). Ubicacion del municipio muy aproximada. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "6 km: ermita de Ntra. Sra. de la Hoz hasta la confluencia con el río Bullones (margen izquierda). Ubicación del municipio muy aproximada. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "dulce_aragosa",
-   "nombre": "Coto especial Aragosa (rio Dulce)",
+   "nombre": "Coto especial Aragosa (río Dulce)",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
    "rio_o_embalse": "Dulce",
@@ -149,7 +149,7 @@
    "permisos_dia": "No verificado",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial",
-   "como_reservar": "Aplicacion indicada en el folleto 2026 para el 'Coto especial del rio Dulce'",
+   "como_reservar": "Aplicación indicada en el folleto 2026 para el 'Coto especial del río Dulce'",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 41.07,
    "lon": -2.64,
@@ -171,11 +171,11 @@
    "permisos_dia": "8",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 41.15,
    "lon": -3.46,
-   "notas": "5,7 km desde la confluencia con el arroyo de las Huelgas hasta el camino de Colmenar de la Sierra a Matallana. Rio Jarama alta montana: en la zona limite con Madrid el cierre es 19 de julio en aguas libres (el coto cierra 31 julio segun orden). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "5,7 km desde la confluencia con el arroyo de las Huelgas hasta el camino de Colmenar de la Sierra a Matallana. Río Jarama alta montana: en la zona límite con Madrid el cierre es 19 de julio en aguas libres (el coto cierra 31 julio según orden). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "cerezo_mohernando",
@@ -190,11 +190,11 @@
     "trucha_comun"
    ],
    "temporada": "1 abril - 30 septiembre",
-   "dias_habiles": "Martes a domingo (lunes cerrado; si lunes festivo se descansa el siguiente dia habil)",
-   "permisos_dia": "30 oferta publica + 30 socios (tabla ambigua)",
+   "dias_habiles": "Martes a domingo (lunes cerrado; si lunes festivo se descansa el siguiente día hábil)",
+   "permisos_dia": "30 oferta pública + 30 socios (tabla ambigua)",
    "precio": null,
-   "cupo": "Pesca con trucha arcoiris de suelta; mosca, cucharilla, maiz y masilla vegetal con anzuelo simple sin arponcillo",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial.",
+   "cupo": "Pesca con trucha arcoíris de suelta; mosca, cucharilla, maiz y masilla vegetal con anzuelo simple sin arponcillo",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial.",
    "url_reserva": null,
    "lat": 40.72,
    "lon": -3.18,
@@ -214,14 +214,14 @@
    ],
    "temporada": "1 abril - 30 septiembre",
    "dias_habiles": "Martes a domingo (lunes cerrado)",
-   "permisos_dia": "Oferta publica y socios (tabla ambigua: ~15-40/dia segun dia)",
+   "permisos_dia": "Oferta pública y socios (tabla ambigua: ~15-40/dia según día)",
    "precio": null,
    "cupo": "Cebos: mosca, cucharilla, maiz y masilla vegetal; anzuelo simple sin arponcillo",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionario: Club Deportivo de Pesca Pescadores de Masegoso.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionario: Club Deportivo de Pesca Pescadores de Masegoso.",
    "url_reserva": null,
    "lat": 40.78,
    "lon": -2.62,
-   "notas": "500 m aguas arriba del puente de Masegoso hasta el limite Masegoso/Valderrebollo. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "500 m aguas arriba del puente de Masegoso hasta el límite Masegoso/Valderrebollo. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "puente_trillo",
@@ -236,19 +236,19 @@
     "trucha_comun"
    ],
    "temporada": "1 abril - 30 septiembre",
-   "dias_habiles": "Sabado a jueves/viernes cerrado segun tabla (consultar)",
-   "permisos_dia": "Oferta publica y socios (tabla ambigua)",
+   "dias_habiles": "Sábado a jueves/viernes cerrado según tabla (consultar)",
+   "permisos_dia": "Oferta pública y socios (tabla ambigua)",
    "precio": null,
    "cupo": "Mosca, cucharilla, maiz y masilla vegetal",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionario: Club Deportivo de Pesca Puente de Trillo.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionario: Club Deportivo de Pesca Puente de Trillo.",
    "url_reserva": null,
    "lat": 40.7,
    "lon": -2.59,
-   "notas": "1.000 m aguas arriba del Puente Romano de Trillo hasta 250 m aguas abajo. Rio Tajo con trucha arcoiris autorizada en Trillo (Anexo III). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "1.000 m aguas arriba del Puente Romano de Trillo hasta 250 m aguas abajo. Río Tajo con trucha arcoíris autorizada en Trillo (Anexo III). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "cifuentes_intensivo",
-   "nombre": "Coto intensivo Cifuentes (rio Cifuentes/Tajuña)",
+   "nombre": "Coto intensivo Cifuentes (río Cifuentes/Tajuña)",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
    "rio_o_embalse": "Cifuentes / Tajuña",
@@ -259,15 +259,15 @@
     "trucha_comun"
    ],
    "temporada": "1 abril - 30 septiembre",
-   "dias_habiles": "Segun tabla (varios cierres semanales)",
-   "permisos_dia": "Oferta publica y socios",
+   "dias_habiles": "Según tabla (varios cierres semanales)",
+   "permisos_dia": "Oferta pública y socios",
    "precio": null,
    "cupo": "Mosca, cucharilla, maiz y masilla vegetal",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionario: Club Deportivo Basico de Pesca Trucha Cifontina. Hay tambien un coto 'La Tajera' (embalse de La Tajera, Cifuentes/Las Inviernas) citado en el anuncio de la Viceconsejeria.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionario: Club Deportivo Basico de Pesca Trucha Cifontina. Hay también un coto 'La Tajera' (embalse de La Tajera, Cifuentes/Las Inviernas) citado en el anuncio de la Viceconsejeria.",
    "url_reserva": null,
    "lat": 40.78,
    "lon": -2.62,
-   "notas": "Tramo del rio Cifuentes desde la poblacion hasta 300 m aguas abajo del puente de Gargoles de Arriba (segun anuncio). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Tramo del río Cifuentes desde la población hasta 300 m aguas abajo del puente de Gargoles de Arriba (según anuncio). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "cuervo_alto",
@@ -281,15 +281,15 @@
     "trucha_comun"
    ],
    "temporada": "1 junio - 31 julio",
-   "dias_habiles": "Lunes, martes, miercoles, sabado, domingo y festivos; miercoles reservado a ribereños",
+   "dias_habiles": "Lunes, martes, miércoles, sábado, domingo y festivos; miércoles reservado a ribereños",
    "permisos_dia": "4",
    "precio": null,
    "cupo": "Sin muerte; solo mosca artificial",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.2,
    "lon": -1.99,
-   "notas": "4,2 km: Puente del Barrio de las Cuevas hasta Puente de las Chorretas. Ubicacion del puesto muy aproximada. El nacimiento del Cuervo (3,1 km) es vedado. Mas de 2 h desde Madrid (~2,5 h). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "4,2 km: Puente del Barrio de las Cuevas hasta Puente de las Chorretas. Ubicación del puesto muy aproximada. El nacimiento del Cuervo (3,1 km) es vedado. Mas de 2 h desde Madrid (~2,5 h). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "escabas_tejadillos",
@@ -303,15 +303,15 @@
     "trucha_comun"
    ],
    "temporada": "1 junio - 31 julio",
-   "dias_habiles": "Lunes, martes, miercoles, sabado, domingo y festivos",
+   "dias_habiles": "Lunes, martes, miércoles, sábado, domingo y festivos",
    "permisos_dia": "4",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.3,
    "lon": -1.95,
-   "notas": "5,7 km desde la desembocadura del arroyo Valquemado hasta el arroyo de la Toba/Dehesa/Barbazoso. Ubicacion aproximada. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "5,7 km desde la desembocadura del arroyo Valquemado hasta el arroyo de la Toba/Dehesa/Barbazoso. Ubicación aproximada. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "escabas_priego",
@@ -325,11 +325,11 @@
     "trucha_comun"
    ],
    "temporada": "1 abril - 15 septiembre",
-   "dias_habiles": "Lunes, martes, miercoles, sabado, domingo y festivos",
+   "dias_habiles": "Lunes, martes, miércoles, sábado, domingo y festivos",
    "permisos_dia": "6",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial o cucharilla",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.44,
    "lon": -2.31,
@@ -347,11 +347,11 @@
     "trucha_comun"
    ],
    "temporada": "1 mayo - 30 septiembre",
-   "dias_habiles": "Lunes, martes, miercoles, sabado, domingo y festivos",
+   "dias_habiles": "Lunes, martes, miércoles, sábado, domingo y festivos",
    "permisos_dia": "6",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial o cucharilla",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.14,
    "lon": -1.92,
@@ -369,11 +369,11 @@
     "trucha_comun"
    ],
    "temporada": "1 mayo - 30 septiembre",
-   "dias_habiles": "Lunes, martes, miercoles, sabado, domingo y festivos",
+   "dias_habiles": "Lunes, martes, miércoles, sábado, domingo y festivos",
    "permisos_dia": "4",
    "precio": null,
    "cupo": "Sin muerte; mosca artificial",
-   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegacion Provincial.",
+   "como_reservar": "Tienda online ventaenlinea.castillalamancha.es (cotos de pesca de la provincia) o Delegación Provincial.",
    "url_reserva": "https://ventaenlinea.castillalamancha.es/ventaenlinea/publico/tiendas/tiendasSOCO.jsf",
    "lat": 40.13,
    "lon": -1.93,
@@ -392,15 +392,15 @@
     "trucha_comun"
    ],
    "temporada": "Todo el año",
-   "dias_habiles": "Martes, miercoles, sabado, domingo y festivos",
-   "permisos_dia": "20 oferta publica + 20 socios",
+   "dias_habiles": "Martes, miércoles, sábado, domingo y festivos",
+   "permisos_dia": "20 oferta pública + 20 socios",
    "precio": null,
    "cupo": "Todos los cebos legales; sin arponcillo",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionaria: Asociacion Provincial de Pescadores Deportivos Conquenses.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionaria: Asociación Provincial de Pescadores Deportivos Conquenses.",
    "url_reserva": null,
    "lat": 40.07,
    "lon": -2.13,
-   "notas": "Tramo del Jucar aguas abajo de la capital. Trucha arcoiris autorizada desde la presa de La Torre. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Tramo del Jucar aguas abajo de la capital. Trucha arcoíris autorizada desde la presa de La Torre. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "jucar_chantre",
@@ -419,11 +419,11 @@
    "permisos_dia": "No verificado",
    "precio": null,
    "cupo": "No verificado",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionaria: Sociedad de Pescadores San Rafael.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionaria: Sociedad de Pescadores San Rafael.",
    "url_reserva": null,
    "lat": 40.08,
    "lon": -2.12,
-   "notas": "Datos de la tabla confusos en la extraccion PDF. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Datos de la tabla confusos en la extracción PDF. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "jucar_la_torre",
@@ -437,12 +437,12 @@
     "trucha_arcoiris",
     "trucha_comun"
    ],
-   "temporada": "Desde el primer sabado de marzo hasta el ultimo domingo de noviembre (lectura de la tabla; verificar)",
-   "dias_habiles": "Miercoles, jueves, sabado, domingo y festivos",
-   "permisos_dia": "25 oferta publica + 15 socios",
+   "temporada": "Desde el primer sábado de marzo hasta el último domingo de noviembre (lectura de la tabla; verificar)",
+   "dias_habiles": "Miércoles, jueves, sábado, domingo y festivos",
+   "permisos_dia": "25 oferta pública + 15 socios",
    "precio": null,
    "cupo": "Todos los cebos legales",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionaria: Club Deportivo de Caza y Tiro de Cuenca.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionaria: Club Deportivo de Caza y Tiro de Cuenca.",
    "url_reserva": null,
    "lat": 40.03,
    "lon": -2.1,
@@ -461,15 +461,15 @@
     "trucha_comun"
    ],
    "temporada": "1 febrero - 15 noviembre",
-   "dias_habiles": "Viernes, sabado, domingo y festivos",
-   "permisos_dia": "Oferta publica V:20, S/D/F:32; socios V:12, S/D/F:22",
+   "dias_habiles": "Viernes, sábado, domingo y festivos",
+   "permisos_dia": "Oferta pública V:20, S/D/F:32; socios V:12, S/D/F:22",
    "precio": null,
    "cupo": "Mosca artificial, cucharilla y senuelos con anzuelo simple sin arponcillo",
-   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesion (>=50 % de los permisos para oferta publica provincial); contactar con la sociedad o la Delegacion Provincial. Concesionario: Club Deportivo Especial Pescadores Deportivos de San Julian.",
+   "como_reservar": "Lo expide la sociedad concesionaria cobrando el precio de la concesión (>=50 % de los permisos para oferta pública provincial); contactar con la sociedad o la Delegación Provincial. Concesionario: Club Deportivo Especial Pescadores Deportivos de San Julian.",
    "url_reserva": null,
    "lat": 39.78,
    "lon": -1.62,
-   "notas": "Ubicacion muy aproximada; tramo de 1.000 m arriba a 600 m abajo de la casa de la Huerta de las Escobas. Lejos de Madrid (~2,5 h). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Ubicación muy aproximada; tramo de 1.000 m arriba a 600 m abajo de la casa de la Huerta de las Escobas. Lejos de Madrid (~2,5 h). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "escuela_pesca_una",
@@ -487,11 +487,11 @@
    "permisos_dia": "Uso exclusivo",
    "precio": null,
    "cupo": "Sin muerte; mosca o cucharilla",
-   "como_reservar": "Solo Escuela Regional de Pesca (no para publico general)",
+   "como_reservar": "Solo Escuela Regional de Pesca (no para público general)",
    "url_reserva": null,
    "lat": 40.19,
    "lon": -1.98,
-   "notas": "0,5 km desde la salida de la piscifactoria de Una hasta la laguna de Una. No util para pescador libre. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "0,5 km desde la salida de la piscifactoria de Una hasta la laguna de Una. No útil para pescador libre. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "hoyos_espino_tormes",
@@ -507,16 +507,16 @@
     "boga",
     "cacho"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio",
-   "dias_habiles": "Dias con muerte: jueves (6 permisos) y miercoles/sabado/domingo/festivo segun plan; el resto sin muerte (mixto)",
+   "temporada": "Tercer sábado de marzo - 15 julio",
+   "dias_habiles": "Días con muerte: jueves (6 permisos) y miercoles/sabado/domingo/festivo según plan; el resto sin muerte (mixto)",
    "permisos_dia": "6 por dia",
-   "precio": "Variable segun ocupacion/modalidad (no verificado)",
-   "cupo": "Trucha 22 cm, cupo 4/dia; barbos 18 cm; ciprinidos 6 por especie (0 en mayo y junio); alcanzado el cupo se sigue sin muerte",
+   "precio": "Variable según ocupacion/modalidad (no verificado)",
+   "cupo": "Trucha 22 cm, cupo 4/dia; barbos 18 cm; ciprínidos 6 por especie (0 en mayo y junio); alcanzado el cupo se sigue sin muerte",
    "como_reservar": "Sorteo diciembre / sobrantes desde 9 marzo en COPE (servicios.jcyl.es/cope/); pago con tarjeta; llamada 012.",
    "url_reserva": "https://servicios.jcyl.es/cope/",
    "lat": 40.33,
    "lon": -5.14,
-   "notas": "3,28 km hasta el Charco de las Navas. Prohibida la pesca desde aparato de flotacion. Mas de 2 h desde Madrid (~2 h 15). Datos de la orden MAV/10/2024. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "3,28 km hasta el Charco de las Navas. Prohibida la pesca desde aparato de flotación. Mas de 2 h desde Madrid (~2 h 15). Datos de la orden MAV/10/2024. Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "hoyocasero_alberche",
@@ -529,11 +529,11 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio",
-   "dias_habiles": "Mixto (dias con y sin muerte segun plan; ver orden)",
+   "temporada": "Tercer sábado de marzo - 15 julio",
+   "dias_habiles": "Mixto (días con y sin muerte según plan; ver orden)",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
-   "cupo": "Segun plan de pesca",
+   "cupo": "Según plan de pesca",
    "como_reservar": "Sorteo diciembre / sobrantes desde 9 marzo en COPE (servicios.jcyl.es/cope/); pago con tarjeta; llamada 012.",
    "url_reserva": "https://servicios.jcyl.es/cope/",
    "lat": 40.37,
@@ -551,7 +551,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio",
+   "temporada": "Tercer sábado de marzo - 15 julio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -573,7 +573,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio",
+   "temporada": "Tercer sábado de marzo - 15 julio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -595,7 +595,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio",
+   "temporada": "Tercer sábado de marzo - 15 julio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -617,7 +617,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio",
+   "temporada": "Tercer sábado de marzo - 15 julio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -661,7 +661,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 15 julio (EDS El Hornillo cierra 30 junio)",
+   "temporada": "Tercer sábado de marzo - 15 julio (EDS El Hornillo cierra 30 junio)",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -692,7 +692,7 @@
    "url_reserva": "https://servicios.jcyl.es/cope/",
    "lat": 40.33,
    "lon": -5.16,
-   "notas": "Cotos sin muerte: Los Llanos (4,2 km), Zapardiel de la Ribera (3,67 km, Tormes), Navalonguilla (Garganta de los Caballeros, 4,81 km), Barbellido (7,49 km). Segun prensa 2025 se suprimieron Guisando, Candeleda y La Herguijuela y se creo Los Vados (no verificado). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "Cotos sin muerte: Los Llanos (4,2 km), Zapardiel de la Ribera (3,67 km, Tormes), Navalonguilla (Garganta de los Caballeros, 4,81 km), Barbellido (7,49 km). Según prensa 2025 se suprimieron Guisando, Candeleda y La Herguijuela y se creo Los Vados (no verificado). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "villovela_piron",
@@ -705,7 +705,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 30 junio",
+   "temporada": "Tercer sábado de marzo - 30 junio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -714,7 +714,7 @@
    "url_reserva": "https://servicios.jcyl.es/cope/",
    "lat": 41.03,
    "lon": -4.19,
-   "notas": "8,0 km. Piron: otro coto Aprisqueras (Basardilla, 0,54 km) que desde 2025 es solo sin muerte (segun prensa). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
+   "notas": "8,0 km. Piron: otro coto Aprisqueras (Basardilla, 0,54 km) que desde 2025 es solo sin muerte (según prensa). Coordenadas aproximadas (centro del municipio/embalse, +-3-5 km), NO del puesto de pesca."
   },
   {
    "id": "sepulveda_duraton",
@@ -727,7 +727,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 31 julio",
+   "temporada": "Tercer sábado de marzo - 31 julio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -749,7 +749,7 @@
    "especies": [
     "trucha_comun"
    ],
-   "temporada": "Tercer sabado de marzo - 30 junio",
+   "temporada": "Tercer sábado de marzo - 30 junio",
    "dias_habiles": "Mixto",
    "permisos_dia": "Segun plan",
    "precio": "No verificado",
@@ -863,27 +863,27 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Tajo - refugio Pareja/Entrepeñas",
+   "nombre": "Río Tajo - refugio Pareja/Entrepeñas",
    "provincia": "Guadalajara",
    "rio": "Tajo",
    "desde": "Confluencia arroyo de la Hoz con arroyo de los Barrancos",
-   "hasta": "Confluencia barranco de Corcoles (excluido), 7,3 km (REFUGIO DE PESCA, incluye aguas vertientes); el tramo siguiente (2,3 km hasta Entrepeñas) tambien vedado salvo control de cangrejo rojo",
-   "motivo": "Refugio de pesca / proteccion",
-   "vigencia": "Orden 20/2026 (Anexo II). Lectura de tabla PDF: verificar limites en el folleto",
+   "hasta": "Confluencia barranco de Corcoles (excluido), 7,3 km (REFUGIO DE PESCA, incluye aguas vertientes); el tramo siguiente (2,3 km hasta Entrepeñas) también vedado salvo control de cangrejo rojo",
+   "motivo": "Refugio de pesca / protección",
+   "vigencia": "Orden 20/2026 (Anexo II). Lectura de tabla PDF: verificar límites en el folleto",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Gallo, Ompolveda y otros del Alto Tajo",
+   "nombre": "Río Gallo, Ompolveda y otros del Alto Tajo",
    "provincia": "Guadalajara",
    "rio": "Gallo, Ompolveda, Cabrillas",
    "desde": "Tramos vedados de nacimientos",
    "hasta": "Gallo: 22,7 km y tramo 8,2 km en Rillo de Gallo; Ompolveda 21,6-27,4 km",
-   "motivo": "Vedados de nacimientos de ríos (conservacion de trucha)",
-   "vigencia": "Orden 20/2026; asignacion exacta de cada longitud a cada rio puede estar mezclada en mi lectura; verificar en el folleto",
+   "motivo": "Vedados de nacimientos de ríos (conservación de trucha)",
+   "vigencia": "Orden 20/2026; asignación exacta de cada longitud a cada río puede estar mezclada en mi lectura; verificar en el folleto",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Jaramilla, Berbellido y afluentes",
+   "nombre": "Río Jaramilla, Berbellido y afluentes",
    "provincia": "Guadalajara",
    "rio": "Jaramilla, Berbellido, Cañamar, Veguillas",
    "desde": "Nacimiento",
@@ -893,17 +893,17 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Pelagallinas / Bornova alto / Condemios",
+   "nombre": "Río Pelagallinas / Bornova alto / Condemios",
    "provincia": "Guadalajara",
    "rio": "Pelagallinas, Bornova, Condemios",
    "desde": "Nacimiento",
-   "hasta": "Rio Bornova / Condemios",
+   "hasta": "Río Bornova / Condemios",
    "motivo": "Vedados; Pelagallinas es REFUGIO DE PESCA (15,7 km)",
    "vigencia": "Orden 20/2026",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Lozoya - Pontón de la Oliva (limite con Madrid)",
+   "nombre": "Río Lozoya - Pontón de la Oliva (límite con Madrid)",
    "provincia": "Guadalajara",
    "rio": "Lozoya",
    "desde": "Confluencia barranco de Reduvia",
@@ -913,17 +913,17 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Cuervo - cabecera",
+   "nombre": "Río Cuervo - cabecera",
    "provincia": "Cuenca",
    "rio": "Cuervo",
    "desde": "Nacimiento",
    "hasta": "Puente ctra. Tragacete-Masegosa (3,1 km)",
-   "motivo": "Vedado; tambien vedados arroyos Vaquerizas (7,3 km) y Migueletes (5 km)",
+   "motivo": "Vedado; también vedados arroyos Vaquerizas (7,3 km) y Migueletes (5 km)",
    "vigencia": "Orden 20/2026",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Escabas - Parque del Hosquillo y arroyo del Peral",
+   "nombre": "Río Escabas - Parque del Hosquillo y arroyo del Peral",
    "provincia": "Cuenca",
    "rio": "Escabas",
    "desde": "Parque del Hosquillo (5,1 km)",
@@ -933,17 +933,17 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Jucar - cabecera (Tragacete)",
+   "nombre": "Río Jucar - cabecera (Tragacete)",
    "provincia": "Cuenca",
    "rio": "Jucar",
    "desde": "Nacimiento",
    "hasta": "Confluencia con el arroyo Salado (7,5 km, REFUGIO DE PESCA)",
-   "motivo": "Refugio; arroyo Herreria de los Chorros 12,1 km tambien refugio",
+   "motivo": "Refugio; arroyo Herreria de los Chorros 12,1 km también refugio",
    "vigencia": "Orden 20/2026",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Laguna del Marquesado y rio Mayor/Laguna",
+   "nombre": "Laguna del Marquesado y río Mayor/Laguna",
    "provincia": "Cuenca",
    "rio": "Cabriel (rio Mayor)",
    "desde": "Nacimiento/laguna",
@@ -958,7 +958,7 @@
    "rio": "Jucar",
    "desde": "Toda la laguna",
    "hasta": "",
-   "motivo": "Ciprinidos con cebo vegetal en veda de trucha; prohibidos patos, barquitos cebadores y objetos flotantes (PORN)",
+   "motivo": "Ciprínidos con cebo vegetal en veda de trucha; prohibidos patos, barquitos cebadores y objetos flotantes (PORN)",
    "vigencia": "Orden 20/2026",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
@@ -977,7 +977,7 @@
    "provincia": "Toledo",
    "rio": "Tajo",
    "desde": "Tramo embalsado de Alcubillete",
-   "hasta": "Hasta 25,9 km salvo margen derecha entre la derivacion del canal y 600 m arriba",
+   "hasta": "Hasta 25,9 km salvo margen derecha entre la derivación del canal y 600 m arriba",
    "motivo": "Vedado (aves y gestion)",
    "vigencia": "Orden 20/2026",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
@@ -993,7 +993,7 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Torcon y rio Pusa/arroyo del Chorro",
+   "nombre": "Río Torcon y río Pusa/arroyo del Chorro",
    "provincia": "Toledo",
    "rio": "Torcon, Pusa",
    "desde": "Nacimientos",
@@ -1003,7 +1003,7 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Tajo - Zorita a Almoguera (embarcaciones)",
+   "nombre": "Río Tajo - Zorita a Almoguera (embarcaciones)",
    "provincia": "Guadalajara",
    "rio": "Tajo",
    "desde": "Presa de Zorita",
@@ -1013,7 +1013,7 @@
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
-   "nombre": "Rio Tajo en Toledo - barbo comizo",
+   "nombre": "Río Tajo en Toledo - barbo comizo",
    "provincia": "Toledo",
    "rio": "Tajo",
    "desde": "Entrada en la provincia",
@@ -1036,7 +1036,7 @@
    "nombre": "Refugios del Alberche y afluentes (Ávila)",
    "provincia": "Ávila",
    "rio": "Alberche",
-   "desde": "Garganta de Iruelas, Piquillo, Navalvao, Arroyo del Pinar, Rio Astillero, Serranillos, Peñaltar/Cabrera, Navarenas/Arenillas, Chicas",
+   "desde": "Garganta de Iruelas, Piquillo, Navalvao, Arroyo del Pinar, Río Astillero, Serranillos, Peñaltar/Cabrera, Navarenas/Arenillas, Chicas",
    "hasta": "",
    "motivo": "Refugios de pesca (prohibido pescar)",
    "vigencia": "MAV/10/2024 (comprobar cambios en MAV/1506/2025)",
@@ -1046,7 +1046,7 @@
    "nombre": "Refugios del Tiétar y afluentes (Gredos sur)",
    "provincia": "Ávila",
    "rio": "Tiétar",
-   "desde": "Gargantas de Alardos, Tejea, Chilla, Remolinos, Blanca, Lobrega, Santa Maria, Pinar, Torres/Mijares, rios Zarzoso, Arenal, Placero, Cuevas, Cantos...",
+   "desde": "Gargantas de Alardos, Tejea, Chilla, Remolinos, Blanca, Lobrega, Santa Maria, Pinar, Torres/Mijares, ríos Zarzoso, Arenal, Placero, Cuevas, Cantos...",
    "hasta": "",
    "motivo": "Refugios de pesca",
    "vigencia": "MAV/10/2024",
@@ -1058,8 +1058,8 @@
    "rio": "Eresma",
    "desde": "Embalse del Pontón Alto",
    "hasta": "2,18 km",
-   "motivo": "Refugio de pesca. Ademas ARE Eresma (2025) en el tramo urbano de Segovia",
-   "vigencia": "MAV/10/2024 + novedad 2025 segun prensa",
+   "motivo": "Refugio de pesca. Además ARE Eresma (2025) en el tramo urbano de Segovia",
+   "vigencia": "MAV/10/2024 + novedad 2025 según prensa",
    "fuente_url": "https://transparencia.jcyl.es/medioambiente/informacionpublica-mam/Orden MAV_10_2024 de planes de pesca BOCyL.pdf"
   },
   {
@@ -1105,10 +1105,10 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 40 (Sacedón ~100 km)",
    "mejor_epoca": "Primavera y otoño; black bass mayo-junio; lucio/lucioperca otoño-invierno",
-   "descripcion": "Gran embalse de cabecera del Tajo con aguas profundas y orillas rocosas; nivel muy variable segun trasvase y año. Lucio, lucioperca y siluro estan autorizados en las masas de Entrepeñas segun el Anexo III de la orden 2026. Coordenadas aproximadas (centro del embalse).",
+   "descripcion": "Gran embalse de cabecera del Tajo con aguas profundas y orillas rocosas; nivel muy variable según trasvase y año. Lucio, lucioperca y siluro estan autorizados en las masas de Entrepeñas según el Anexo III de la orden 2026. Coordenadas aproximadas (centro del embalse).",
    "tecnicas": "Spinning/crankbaits y vinilos para black bass y lucioperca; jerkbaits y vinilos grandes para lucio; carpfishing en cola; siluro con senuelos grandes o cebo vegetal/muerto.",
    "acceso": "Pistas y accesos en Sacedón, Pareja y Alcocer; vehiculo recomendado en orillas.",
-   "normas_especificas": "Pez vivo prohibido; invasoras solo en masas autorizadas; embarcaciones segun CH Tajo; tras el 15 jun/Zorita no aplica aqui.",
+   "normas_especificas": "Pez vivo prohibido; invasoras solo en masas autorizadas; embarcaciones según CH Tajo; tras el 15 jun/Zorita no aplica aquí.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
@@ -1135,7 +1135,7 @@
    "descripcion": "Mayor embalse de CLM tras Entrepeñas, vecino de este; alcanza la Alcarria conquense. Mismas especies autorizadas; fondos de arcilla y pedrera con buenos lucioperca y black bass. Coordenadas aproximadas.",
    "tecnicas": "Spinning, vinilos, jerkbait; carpfishing en cuevas y puntas.",
    "acceso": "Accesos desde Buendía, Alcocer, Sacedón; embarcaderos.",
-   "normas_especificas": "Cuenca: solo ciprinidos en veda de trucha donde se senala; resto de invasoras autorizadas (Anexo III); pez vivo prohibido.",
+   "normas_especificas": "Cuenca: solo ciprínidos en veda de trucha donde se senala; resto de invasoras autorizadas (Anexo III); pez vivo prohibido.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
@@ -1162,7 +1162,7 @@
    "descripcion": "Embalse mas pequeno y cercano al Tajo medio, con aguas mas estables que Entrepeñas/Buendía. Autorizados lucio, lucioperca, siluro y alburno. Coordenadas aproximadas.",
    "tecnicas": "Spinning y vinilos para black bass; peces artificiales; carpfishing.",
    "acceso": "Carreteras locales desde Almonacid y Auñón.",
-   "normas_especificas": "Embarcaciones segun CH Tajo.",
+   "normas_especificas": "Embarcaciones según CH Tajo.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
@@ -1209,10 +1209,10 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 30",
    "mejor_epoca": "Abril-septiembre",
-   "descripcion": "Embalse de aguas declaradas trucheras (baja montaña): trucha sin muerte hasta el 30 septiembre; ciprinidos con cebo vegetal en veda de trucha. Embarcaciones solo para ciprinidos del 1 julio al 31 diciembre. Coordenadas aproximadas.",
-   "tecnicas": "Mosca/ninfa o cucharilla sin arponcillo para trucha; cebo vegetal para ciprinidos.",
+   "descripcion": "Embalse de aguas declaradas trucheras (baja montaña): trucha sin muerte hasta el 30 septiembre; ciprínidos con cebo vegetal en veda de trucha. Embarcaciones solo para ciprínidos del 1 julio al 31 diciembre. Coordenadas aproximadas.",
+   "tecnicas": "Mosca/ninfa o cucharilla sin arponcillo para trucha; cebo vegetal para ciprínidos.",
    "acceso": "Camino al embalse desde la zona de Bornova/Tamajón.",
-   "normas_especificas": "No hay black bass en mi informacion de CLM; sin muerte trucha; prohibido cebado.",
+   "normas_especificas": "No hay black bass en mi información de CLM; sin muerte trucha; prohibido cebado.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
@@ -1233,8 +1233,8 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 10",
    "mejor_epoca": "Abril-septiembre",
-   "descripcion": "Embalse y cauce del Sorbe hasta el Henares con cierre trucha 30 septiembre; ciprinidos con cebo vegetal fuera de la temporada de trucha. En el Sorbe (Sonsaz-Henares) evitar suelas de fieltro por Didymosphenia. Coordenadas aproximadas.",
-   "tecnicas": "Mosca, cucharilla; cebo vegetal para ciprinidos.",
+   "descripcion": "Embalse y cauce del Sorbe hasta el Henares con cierre trucha 30 septiembre; ciprínidos con cebo vegetal fuera de la temporada de trucha. En el Sorbe (Sonsaz-Henares) evitar suelas de fieltro por Didymosphenia. Coordenadas aproximadas.",
+   "tecnicas": "Mosca, cucharilla; cebo vegetal para ciprínidos.",
    "acceso": "Accesos desde Beleña, Muriel y Valdesotos.",
    "normas_especificas": "Desinfectar material con lejia al 2 %.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
@@ -1256,7 +1256,7 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 40",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse de aguas trucheras donde se autorizan ciprinidos con cebo vegetal en veda de trucha; carpa tambien listada en Anexo III. Coordenadas aproximadas.",
+   "descripcion": "Embalse de aguas trucheras donde se autorizan ciprínidos con cebo vegetal en veda de trucha; carpa también listada en Anexo III. Coordenadas aproximadas.",
    "tecnicas": "Cebo vegetal, carpfishing ligero.",
    "acceso": "Pista desde el Atance.",
    "normas_especificas": "Prohibido cebado; cebo vivo prohibido.",
@@ -1280,7 +1280,7 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 40",
    "mejor_epoca": "Abril-octubre",
-   "descripcion": "Embalse trucheros con cierre trucha 30 septiembre; en octubre se autoriza pesca de ciprinidos con mosca y anzuelo sin arponcillo; embarcaciones solo para ciprinidos del 1 julio al 31 diciembre. Coordenadas aproximadas.",
+   "descripcion": "Embalse trucheros con cierre trucha 30 septiembre; en octubre se autoriza pesca de ciprínidos con mosca y anzuelo sin arponcillo; embarcaciones solo para ciprínidos del 1 julio al 31 diciembre. Coordenadas aproximadas.",
    "tecnicas": "Mosca (octubre), cebo vegetal.",
    "acceso": "Pistas desde Pálmaces.",
    "normas_especificas": "Embarcaciones restringidas.",
@@ -1304,8 +1304,8 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 20",
    "mejor_epoca": "Abril-septiembre",
-   "descripcion": "Aguas embalsadas de El Vado con cierre de la trucha el 30 septiembre (resto de aguas del Jarama el 31 julio). Rio Jarama aguas abajo del Vado: tramo de baja montaña limítrofe con Madrid solo mosca y cucharilla. Coordenadas aproximadas.",
-   "tecnicas": "Mosca y cucharilla; cebo vegetal en ciprinidos.",
+   "descripcion": "Aguas embalsadas de El Vado con cierre de la trucha el 30 septiembre (resto de aguas del Jarama el 31 julio). Río Jarama aguas abajo del Vado: tramo de baja montaña limítrofe con Madrid solo mosca y cucharilla. Coordenadas aproximadas.",
+   "tecnicas": "Mosca y cucharilla; cebo vegetal en ciprínidos.",
    "acceso": "Desde Tortuero/Valdesotos.",
    "normas_especificas": "Apertura 31 mayo en tramo Valdesotos-Puebla de Valles.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
@@ -1323,17 +1323,17 @@
     "trucha_comun"
    ],
    "tipo_agua": "coto",
-   "distancia_madrid": "~2 h 40 (fuera del limite de 2 h)",
+   "distancia_madrid": "~2 h 40 (fuera del límite de 2 h)",
    "mejor_epoca": "Mayo-septiembre",
-   "descripcion": "Mejor trucha común de la zona; cotos especiales sin muerte (Peralejos inferior/superior, Poveda de la Sierra, Taravilla-Cabrillas, Ventosa-Gallo) con permisos limitados a 6-8 por dia. Parque Natural del Alto Tajo. Coordenadas aproximadas (centro del tramo).",
+   "descripcion": "Mejor trucha común de la zona; cotos especiales sin muerte (Peralejos inferior/superior, Poveda de la Sierra, Taravilla-Cabrillas, Ventosa-Gallo) con permisos limitados a 6-8 por día. Parque Natural del Alto Tajo. Coordenadas aproximadas (centro del tramo).",
    "tecnicas": "Mosca seca/ninfa, cucharilla.",
-   "acceso": "Pistas locales por Peralejos de las Truchas; senalizacion de coto.",
-   "normas_especificas": "Maxima proteccion solo mosca artificial; sin muerte; prohibido cebado; reservas por ventaenlinea.",
+   "acceso": "Pistas locales por Peralejos de las Truchas; senalización de coto.",
+   "normas_especificas": "Máxima protección solo mosca artificial; sin muerte; prohibido cebado; reservas por ventaenlinea.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
    "id": "tajo_aranjuez",
-   "nombre": "Rio Tajo en Aranjuez / Toledo",
+   "nombre": "Río Tajo en Aranjuez / Toledo",
    "tipo": "rio",
    "provincia": "Madrid/Toledo",
    "comunidad": "Castilla-La Mancha",
@@ -1351,7 +1351,7 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~50 min (Aranjuez)",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Tajo medio con barbo, carpa y black bass; en Toledo no se puede pescar el barbo comizo y la boga y el cacho solo sin muerte; el tramo desde la confluencia del Jarama presenta contaminacion por metales pesados (no consumo). Coordenadas aproximadas.",
+   "descripcion": "Tajo medio con barbo, carpa y black bass; en Toledo no se puede pescar el barbo comizo y la boga y el cacho solo sin muerte; el tramo desde la confluencia del Jarama presenta contaminación por metales pesados (no consumo). Coordenadas aproximadas.",
    "tecnicas": "Cebo vegetal, carpfishing, spinning ligero.",
    "acceso": "Orilla: sotos del Tajo; accesos urbanos.",
    "normas_especificas": "Boga y cacho solo sin muerte; barbo comizo prohibido; no consumir peces desde el Jarama.",
@@ -1401,7 +1401,7 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~1 h 15",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse con zona vedada (tramo embalsado del arroyo Alcubillete, 25,9 km salvo margen derecha de la derivacion). Lucio y lucioperca listados en el Anexo III. Coordenadas aproximadas.",
+   "descripcion": "Embalse con zona vedada (tramo embalsado del arroyo Alcubillete, 25,9 km salvo margen derecha de la derivación). Lucio y lucioperca listados en el Anexo III. Coordenadas aproximadas.",
    "tecnicas": "Spinning, carpfishing.",
    "acceso": "Accesos por Burujón/Polán.",
    "normas_especificas": "Respetar el vedado; no cebado según Anexo.",
@@ -1474,7 +1474,7 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~2 h",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse del Tiétar en la linde con Ávila; lucioperca autorizada en Rosarito, Navalcán y rio Tiétar. Coordenadas aproximadas.",
+   "descripcion": "Embalse del Tiétar en la linde con Ávila; lucioperca autorizada en Rosarito, Navalcán y río Tiétar. Coordenadas aproximadas.",
    "tecnicas": "Spinning, vinilos, peces artificiales.",
    "acceso": "Pistas desde Oropesa/Candeleda.",
    "normas_especificas": "Segun Anexo III.",
@@ -1503,7 +1503,7 @@
    "descripcion": "Embalse conocido por lucio y carpa; prohibido pez vivo/muerto, peces artificiales >10 cm, pellets/boilies de huevo y clonks; solo cebado vegetal. Tramo del Júcar bajo la presa: cacho devuelto vivo. Coordenadas aproximadas.",
    "tecnicas": "Spinning, vinilos, jerkbaits (<10 cm), carpfishing con maiz/cebos vegetales.",
    "acceso": "Accesos por Alarcón y orillas.",
-   "normas_especificas": "Normas Alarcón (ver descripcion).",
+   "normas_especificas": "Normas Alarcón (ver descripción).",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
@@ -1512,7 +1512,7 @@
    "tipo": "embalse",
    "provincia": "Cuenca/Valencia",
    "comunidad": "Castilla-La Mancha",
-   "municipio": "Villargordo del Cabriel (limite)",
+   "municipio": "Villargordo del Cabriel (límite)",
    "lat": 39.63,
    "lon": -1.5,
    "especies": [
@@ -1525,7 +1525,7 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~2 h 30",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse en el limite Cuenca-Valencia con lucio, lucioperca y siluro autorizados en la parte conquense (Anexo III). Coordenadas aproximadas.",
+   "descripcion": "Embalse en el límite Cuenca-Valencia con lucio, lucioperca y siluro autorizados en la parte conquense (Anexo III). Coordenadas aproximadas.",
    "tecnicas": "Spinning, carpfishing.",
    "acceso": "Carreteras desde Minglanilla/Villargordo.",
    "normas_especificas": "Segun Anexo III.",
@@ -1548,15 +1548,15 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~2 h 45",
    "mejor_epoca": "Abril-septiembre",
-   "descripcion": "Embalse de aguas trucheras de alta montaña donde se autoriza ciprinidos con cebo vegetal en veda de trucha y cebado con materia vegetal. Coordenadas aproximadas.",
+   "descripcion": "Embalse de aguas trucheras de alta montaña donde se autoriza ciprínidos con cebo vegetal en veda de trucha y cebado con materia vegetal. Coordenadas aproximadas.",
    "tecnicas": "Cebo vegetal, mosca.",
    "acceso": "Pistas por Serranía de Cuenca.",
-   "normas_especificas": "Solo cebo vegetal en ciprinidos.",
+   "normas_especificas": "Solo cebo vegetal en ciprínidos.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
    "id": "jucar_cuenca",
-   "nombre": "Rio Júcar en Cuenca",
+   "nombre": "Río Júcar en Cuenca",
    "tipo": "rio",
    "provincia": "Cuenca",
    "comunidad": "Castilla-La Mancha",
@@ -1572,15 +1572,15 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~2 h",
    "mejor_epoca": "Marzo-octubre (cotos todo el año)",
-   "descripcion": "Cotos intensivos Puente Romano, El Chantre y La Torre sobre trucha arcoiris; tramo libre trucha sin muerte. Cabecera protegida con refugios. Coordenadas aproximadas.",
-   "tecnicas": "Mosca, ninfa, cucharilla; cebo vegetal para ciprinidos.",
+   "descripcion": "Cotos intensivos Puente Romano, El Chantre y La Torre sobre trucha arcoíris; tramo libre trucha sin muerte. Cabecera protegida con refugios. Coordenadas aproximadas.",
+   "tecnicas": "Mosca, ninfa, cucharilla; cebo vegetal para ciprínidos.",
    "acceso": "Acceso urbano a Cuenca capital y pistas.",
    "normas_especificas": "Cotos con permiso; resto sin muerte.",
    "fuente_url": "https://transparencia.castillalamancha.es/sites/default/files/migrate/actuaciones/77e7e1d9_19._orden_vedas_de_pesca_2026_.pdf"
   },
   {
    "id": "henares_dulce_sorbe",
-   "nombre": "Rio Henares y Dulce (Guadalajara)",
+   "nombre": "Río Henares y Dulce (Guadalajara)",
    "tipo": "rio",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
@@ -1596,7 +1596,7 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~1 h 20",
    "mejor_epoca": "Abril-julio",
-   "descripcion": "Aguas trucheras del Henares con cierre 31 julio (30 sept. entre el Dulce y Guadalajara). Coto especial Aragosa (rio Dulce), coto intensivo Cerezo de Mohernando; no consumir pescado desde el Puente Arabe de Guadalajara (metales pesados). Coordenadas aproximadas.",
+   "descripcion": "Aguas trucheras del Henares con cierre 31 julio (30 sept. entre el Dulce y Guadalajara). Coto especial Aragosa (río Dulce), coto intensivo Cerezo de Mohernando; no consumir pescado desde el Puente Arabe de Guadalajara (metales pesados). Coordenadas aproximadas.",
    "tecnicas": "Mosca, cucharilla.",
    "acceso": "Pistas locales.",
    "normas_especificas": "Sin muerte trucha; ver cotos.",
@@ -1604,7 +1604,7 @@
   },
   {
    "id": "tajuna_cifuentes",
-   "nombre": "Rio Tajuña (Cifuentes - Masegoso - Brihuega)",
+   "nombre": "Río Tajuña (Cifuentes - Masegoso - Brihuega)",
    "tipo": "rio",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
@@ -1619,7 +1619,7 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~1 h 30",
    "mejor_epoca": "Abril-septiembre",
-   "descripcion": "Tajuña con embalse de La Tajera y cotos intensivos de Cifuentes y Masegoso; trucha arcoiris autorizada en El Sotillo, Las Inviernas, Cifuentes, Masegoso, Valderrebollo, Barriopedro, Brihuega. Coordenadas aproximadas.",
+   "descripcion": "Tajuña con embalse de La Tajera y cotos intensivos de Cifuentes y Masegoso; trucha arcoíris autorizada en El Sotillo, Las Inviernas, Cifuentes, Masegoso, Valderrebollo, Barriopedro, Brihuega. Coordenadas aproximadas.",
    "tecnicas": "Mosca, cucharilla, maiz/masilla en cotos.",
    "acceso": "Pistas desde Cifuentes.",
    "normas_especificas": "Cierre trucha 31 julio salvo bajo La Tajera (30 sept.).",
@@ -1643,15 +1643,15 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 20",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse grande en Gredos; segun prensa local se han detectado lucioperca y alburno recientemente; black bass y carpa son las especies mas citadas por pescadores (Fishbrain, poco fiable). Coordenadas aproximadas.",
+   "descripcion": "Embalse grande en Gredos; según prensa local se han detectado lucioperca y alburno recientemente; black bass y carpa son las especies mas citadas por pescadores (Fishbrain, poco fiable). Coordenadas aproximadas.",
    "tecnicas": "Spinning, vinilos; carpfishing.",
    "acceso": "Accesos por Burgohondo, Navaluenga y Cebreros.",
-   "normas_especificas": "Black bass y carpa solo en masas de la Orden FYM/339/2019; resto invasoras no devolucion; Alberche trucha hasta 15 oct. aguas arriba.",
+   "normas_especificas": "Black bass y carpa solo en masas de la Orden FYM/339/2019; resto invasoras no devolución; Alberche trucha hasta 15 oct. aguas arriba.",
    "fuente_url": "https://avilared.com/art/15782/alertan-sobre-nuevas-especies-invasoras-en-las-aguas-de-avila"
   },
   {
    "id": "alberche_avila",
-   "nombre": "Rio Alberche (Hoyocasero - Burgohondo)",
+   "nombre": "Río Alberche (Hoyocasero - Burgohondo)",
    "tipo": "rio",
    "provincia": "Ávila",
    "comunidad": "Castilla y León",
@@ -1668,7 +1668,7 @@
    "distancia_madrid": "~1 h 30",
    "mejor_epoca": "Marzo-octubre",
    "descripcion": "Cotos Hoyocasero y Navalosa; tramo libre sin muerte de trucha; cierre 15 octubre entre el Puente del Morisco (Burgohondo) y el inicio de El Burguillo. Coordenadas aproximadas.",
-   "tecnicas": "Mosca, cucharilla; cebo vegetal en ciprinidos.",
+   "tecnicas": "Mosca, cucharilla; cebo vegetal en ciprínidos.",
    "acceso": "Carretera local AV-P-1xx.",
    "normas_especificas": "Trucha cupo 0 en libre; barbos 24 cm (cupo 2).",
    "fuente_url": "https://transparencia.jcyl.es/huellanormativa/FYM/Orden de Pesca 2025/Publicación BOCYL.pdf"
@@ -1693,10 +1693,10 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse popular entre pescadores de Madrid; la mitad abulense depende de las normas de CyL (carpa y black bass permitidos en masas delimitadas; invasoras sin devolucion) y la mitad madrilena de la Comunidad de Madrid. No he podido verificar normas especificas. Coordenadas aproximadas.",
+   "descripcion": "Embalse popular entre pescadores de Madrid; la mitad abulense depende de las normas de CyL (carpa y black bass permitidos en masas delimitadas; invasoras sin devolución) y la mitad madrilena de la Comunidad de Madrid. No he podido verificar normas especificas. Coordenadas aproximadas.",
    "tecnicas": "Spinning, carpfishing.",
    "acceso": "Accesos desde San Martin de Valdeiglesias / Cadalso.",
-   "normas_especificas": "Verificar jurisdiccion de cada orilla antes de pescar.",
+   "normas_especificas": "Verificar jurisdicción de cada orilla antes de pescar.",
    "fuente_url": "https://transparencia.jcyl.es/huellanormativa/FYM/Orden de Pesca 2025/Publicación BOCYL.pdf"
   },
   {
@@ -1723,7 +1723,7 @@
   },
   {
    "id": "tormes_alto",
-   "nombre": "Rio Tormes alto (Hoyos del Espino - Navalperal)",
+   "nombre": "Río Tormes alto (Hoyos del Espino - Navalperal)",
    "tipo": "rio",
    "provincia": "Ávila",
    "comunidad": "Castilla y León",
@@ -1740,12 +1740,12 @@
    "descripcion": "Cotos Hoyos del Espino (mixto), Lanchar, Navalperal, Zapardiel, Aliseda de Tormes (EDS) y Laguna de Gredos; tramos libres con trucha sin muerte hasta el 15 julio (15 oct. entre Las Hoyuelas y Becedillas). Coordenadas aproximadas.",
    "tecnicas": "Mosca, cucharilla.",
    "acceso": "Carretera de Hoyos del Espino a Plataforma de Gredos.",
-   "normas_especificas": "Prohibida pesca desde aparato de flotacion en coto; cotos con permiso por COPE.",
+   "normas_especificas": "Prohibida pesca desde aparato de flotación en coto; cotos con permiso por COPE.",
    "fuente_url": "https://transparencia.jcyl.es/medioambiente/informacionpublica-mam/Orden MAV_10_2024 de planes de pesca BOCyL.pdf"
   },
   {
    "id": "tietar_avila",
-   "nombre": "Rio Tiétar y gargantas de Gredos sur",
+   "nombre": "Río Tiétar y gargantas de Gredos sur",
    "tipo": "rio",
    "provincia": "Ávila",
    "comunidad": "Castilla y León",
@@ -1761,7 +1761,7 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~1 h 45 - 2 h",
    "mejor_epoca": "Abril-julio",
-   "descripcion": "Gargantas con trucha en refugios y cotos (El Hornillo II, Embalse de Piedralaves con muerte hasta 15 octubre, Embalse del rio Cuevas). Tiétar bajo con barbo y ciprinidos. Coordenadas aproximadas.",
+   "descripcion": "Gargantas con trucha en refugios y cotos (El Hornillo II, Embalse de Piedralaves con muerte hasta 15 octubre, Embalse del río Cuevas). Tiétar bajo con barbo y ciprínidos. Coordenadas aproximadas.",
    "tecnicas": "Mosca, cebo vegetal.",
    "acceso": "Carreteras de Gredos sur.",
    "normas_especificas": "Muchos refugios; verificar cada garganta.",
@@ -1784,7 +1784,7 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~1 h 15",
    "mejor_epoca": "Marzo-octubre",
-   "descripcion": "Cotos Cambrones (sin muerte) y refugio de Pontón Alto; cierre 15 octubre entre Pontón Alto y Batanes; ARE Eresma (2025) protege ciprinidos en la ciudad de Segovia. Coordenadas aproximadas.",
+   "descripcion": "Cotos Cambrones (sin muerte) y refugio de Pontón Alto; cierre 15 octubre entre Pontón Alto y Batanes; ARE Eresma (2025) protege ciprínidos en la ciudad de Segovia. Coordenadas aproximadas.",
    "tecnicas": "Mosca, cucharilla.",
    "acceso": "Carretera de Valsain/La Granja.",
    "normas_especificas": "Varios refugios; trucha cupo 0 en libre.",
@@ -1813,7 +1813,7 @@
   },
   {
    "id": "cega",
-   "nombre": "Rio Cega (Pedraza - Cuéllar)",
+   "nombre": "Río Cega (Pedraza - Cuéllar)",
    "tipo": "rio",
    "provincia": "Segovia",
    "comunidad": "Castilla y León",
@@ -1876,7 +1876,7 @@
    "tipo_agua": "libre",
    "distancia_madrid": "~1 h 50",
    "mejor_epoca": "Primavera-otoño",
-   "descripcion": "Embalse del Riaza entre Segovia y Burgos; sin datos oficiales leidos para este embalse. Coordenadas aproximadas y localizacion exacta sin verificar.",
+   "descripcion": "Embalse del Riaza entre Segovia y Burgos; sin datos oficiales leidos para este embalse. Coordenadas aproximadas y localización exacta sin verificar.",
    "tecnicas": "Spinning, carpfishing.",
    "acceso": "Por Montejo de la Vega.",
    "normas_especificas": "Verificar en el visor.",
@@ -1884,7 +1884,7 @@
   },
   {
    "id": "piron",
-   "nombre": "Rio Pirón (Villovela / Aprisqueras)",
+   "nombre": "Río Pirón (Villovela / Aprisqueras)",
    "tipo": "rio",
    "provincia": "Segovia",
    "comunidad": "Castilla y León",
@@ -1902,7 +1902,7 @@
    "descripcion": "Cotos Villovela (mixto, cierra 30 junio) y Aprisqueras (sin muerte desde 2025). Tramo Villovela-Carbonero cierra 1 julio. Coordenadas aproximadas.",
    "tecnicas": "Mosca; cebo vegetal.",
    "acceso": "Carreteras de Segovia a Cuéllar.",
-   "normas_especificas": "Segun plan de cada coto.",
+   "normas_especificas": "Según plan de cada coto.",
    "fuente_url": "https://transparencia.jcyl.es/medioambiente/informacionpublica-mam/Orden MAV_10_2024 de planes de pesca BOCyL.pdf"
   },
   {
@@ -1925,12 +1925,12 @@
    "descripcion": "Coto Sepúlveda (6,89 km mixto); cierre 31 julio. Coordenadas aproximadas.",
    "tecnicas": "Mosca, cucharilla.",
    "acceso": "A-1 + Sepúlveda.",
-   "normas_especificas": "Segun plan de coto.",
+   "normas_especificas": "Según plan de coto.",
    "fuente_url": "https://transparencia.jcyl.es/medioambiente/informacionpublica-mam/Orden MAV_10_2024 de planes de pesca BOCyL.pdf"
   },
   {
    "id": "moros_espinar",
-   "nombre": "Rio Moros (El Espinar)",
+   "nombre": "Río Moros (El Espinar)",
    "tipo": "rio",
    "provincia": "Segovia",
    "comunidad": "Castilla y León",
@@ -1951,7 +1951,7 @@
   },
   {
    "id": "jarama_valdesotos",
-   "nombre": "Rio Jarama (Valdesotos - Tortuero)",
+   "nombre": "Río Jarama (Valdesotos - Tortuero)",
    "tipo": "rio",
    "provincia": "Guadalajara",
    "comunidad": "Castilla-La Mancha",
@@ -1964,7 +1964,7 @@
    "tipo_agua": "mixto",
    "distancia_madrid": "~1 h 15",
    "mejor_epoca": "Junio-julio",
-   "descripcion": "Jarama alta montaña con apertura el 31 mayo en el tramo de Valdesotos-Puebla de Valles y cierre el 19 de julio en el limite con Madrid. Coordenadas aproximadas.",
+   "descripcion": "Jarama alta montaña con apertura el 31 mayo en el tramo de Valdesotos-Puebla de Valles y cierre el 19 de julio en el límite con Madrid. Coordenadas aproximadas.",
    "tecnicas": "Mosca.",
    "acceso": "Carretera desde Valdesotos.",
    "normas_especificas": "Solo mosca y cucharilla en baja montaña limitrofe con Madrid.",

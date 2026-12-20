@@ -1,5 +1,5 @@
 {
- "aviso": "Datos orientativos. Tallas, cupos y vedas cambian por caladero y comunidad: verificar siempre la normativa vigente. Campos null o 'verificar normativa autonómica' = dato no confirmado. Las coordenadas de los spots son aproximadas (zona general, no punto exacto de pesca).",
+ "aviso": "Datos orientativos. Tallas, cupos y vedas cambian por caladero y comunidad: verificar siempre la normativa vigente. Las ubicaciones son aproximadas: indican la zona, no el punto exacto de pesca.",
  "species": [
   {
    "id": "lubina",

@@ -10,11 +10,17 @@
 <meta property="og:title" content="Marea y Pique">
 <meta property="og:description" content="Cuándo, dónde y con qué pescar en Madrid y alrededores.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aalvarong.github.io/marea-y-pique/images/pl-emb_san_juan.jpg">
+<meta property="og:url" content="https://mareaypique.com/">
+<link rel="canonical" href="https://mareaypique.com/">
+<meta property="og:image" content="https://mareaypique.com/images/pl-emb_san_juan.jpg">
 <meta name="claude:search" content="App de pesca centrada en el agua dulce de Madrid y alrededores: gráfica de 24 horas con un índice de actividad de los peces según sol, luna, marea y tiempo real de Open-Meteo. Incluye mapa de lugares, cotos con enlaces oficiales para reservar y pagar, tramos vedados y normas por comunidad, fichas de especies, guía de señuelos, informe sobre cuándo pican y diario de capturas. Parecida a una tabla solunar o un pronóstico de pesca.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Marea y Pique">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#06161d);--ink:light-dark(#0b2230,#e6f0f2);--mut:light-dark(#4f6672,#93aab3);
 --card:light-dark(#f1f5f4,#0c232c);--line:light-dark(#d8e2e2,#1b3a45);
@@ -40,6 +46,10 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin-inline:auto}
 .scroll{overflow-x:auto}
 /* barra superior */
+#net{background:#ffc24a;color:#1d1400;font-size:15px}#net .wrap{display:flex;align-items:center;gap:6px 16px;padding:4px max(5vw,16px);max-width:none}#net span{flex:1;padding:8px 0;line-height:1.35}#net button{min-height:44px;min-width:88px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#upd .btn:disabled{opacity:.75}#net button:disabled{opacity:.7;cursor:default}
+#net button:focus-visible{outline:3px solid #1d1400;outline-offset:-3px}
+#upd{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:24px;width:min(460px,calc(100vw - 24px));display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;border-radius:16px;background:var(--sea2);color:var(--onsea);box-shadow:0 8px 28px #0006}#upd span{flex:1;line-height:1.3}#upd .x{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#net[hidden],#upd[hidden]{display:none}
 header{background:var(--sea);color:var(--onsea);position:sticky;top:0;z-index:20}
 header .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:75%;font-size:22px;text-decoration:none;white-space:nowrap}
@@ -55,7 +65,7 @@ section.view{display:none}section.view.on{display:block}
 .ctl{display:grid;gap:12px;align-content:start}
 label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .hero label{color:#bcd9dc}
-select,input[type=date],input[type=number],input[type=text],textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
+select,input[type=date],input[type=time],input[type=search],input[type=number],input[type=text],textarea{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);width:100%}
 .hero select,.hero input{background:#0a2f3c;border-color:#2a6577;color:var(--onsea)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .big{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -112,6 +122,8 @@ input[type=range]{width:100%;accent-color:var(--lure);min-height:44px}
 @media(min-width:760px){.prod.top{grid-column:1/-1;flex-direction:row}.prod.top .pimg{flex:0 0 46%}.prod.top .pi{height:100%;min-height:320px;position:absolute;inset:0}.prod.top .pimg{min-height:320px}.prod.top .pb{padding:28px;justify-content:center}.prod.top h3{font-size:34px}.prod.top .buy{margin-top:6px;align-self:flex-start;padding-inline:26px;min-height:52px}.prod.top dl{font-size:17px}}
 .bait{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;background:var(--card);border-radius:16px;padding:18px;margin-top:20px}.bait p{margin:4px 0 0}.bait .btn.ghost{background:var(--bg);border:1px solid var(--line)}
 .fgrid{display:flex;flex-wrap:wrap;gap:20px 56px;justify-content:space-between}.fgrid p{margin:8px 0 0;max-width:56ch}.fgrid ul{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}.fgrid li a{display:inline-flex;align-items:center;min-height:36px;color:var(--onsea);text-decoration:none}.fgrid li a:hover{text-decoration:underline}
+.ad{max-width:1240px;margin:0 auto;padding:24px max(5vw,16px) 40px}.ad[hidden]{display:none}.ad small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}.adbox{min-height:280px}.adbox.demo{display:grid;place-items:center;border:2px dashed var(--line);border-radius:16px;color:var(--mut)}
+.flegal,#f-legal:not([hidden]){display:flex;flex-wrap:wrap;gap:0 24px}.flegal a{min-height:44px;display:flex;align-items:center}.flegal button:not([hidden]){min-height:44px;padding:0;border:0;font-size:inherit;background:none;text-decoration:underline}
 .shopnote{font-size:13px;margin:.8em 0 0}
 .mut{color:var(--mut)}
 .factors{display:grid;gap:8px}
@@ -123,9 +135,9 @@ input[type=range]{width:100%;accent-color:var(--lure);min-height:44px}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px}
 @media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}.list{max-height:none;overflow:visible}}
 #map{width:100%;height:auto;display:block;background:light-dark(#dcefF2,#0b2a35);border-radius:18px}
-#map .land{fill:light-dark(#f6f1e4,#24434d);stroke:light-dark(#b9c9c6,#2d5563);stroke-width:1}
+#map .prov{fill:light-dark(#f4f0e3,#1d3f4a);stroke:light-dark(#8fa6a8,#5d8a97);stroke-width:1.6;stroke-linejoin:round}#map .prov.mad{fill:light-dark(#ffe3b8,#2c6472);stroke:light-dark(#0f5266,#ffc24a);stroke-width:2.6}#map .prov.dim{fill:light-dark(#e9ebe4,#153540)}
 #map .pt{fill:light-dark(#0f5266,#3cc6b8);stroke:var(--bg);stroke-width:2;cursor:pointer}
-#map .pt.fresh{fill:#2f8f5b}
+#map .pt.fresh{fill:light-dark(#2f8f5b,#4fd08a)}
 #map .pt.ved{fill:#d0505a}
 #map .city{fill:var(--ink)}
 .coto{background:var(--card);border-radius:16px;padding:16px;display:grid;gap:8px;align-content:start}
@@ -133,8 +145,8 @@ input[type=range]{width:100%;accent-color:var(--lure);min-height:44px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;justify-content:center}
 .card .btn.ghost,.coto .btn.ghost{background:var(--bg)}
 .warn{background:#d0505a22;border-radius:12px;padding:10px 12px;font-size:14px}
-#map .pt.on{fill:var(--lure);r:9}
-#map text{font-size:12px;fill:var(--mut)}
+#map .pt.on{fill:var(--lure)}
+#map text{fill:light-dark(#4f6672,#b4cbd1);paint-order:stroke;stroke:light-dark(#ffffffcc,#0b2a35cc);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .list{display:grid;gap:8px;max-height:640px;overflow:auto;padding-right:4px}
 .spot{content-visibility:auto;contain-intrinsic-size:auto 96px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;display:grid;gap:4px}
 .spot[aria-pressed=true]{border-color:var(--lure);box-shadow:inset 4px 0 0 var(--lure)}
@@ -173,6 +185,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 .tabbar{display:none}
 @media(max-width:760px){
  header nav{display:none}.hbtn span{display:none}.hbtn{margin-left:auto}
+ #upd{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sea);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #1f5566}
  .tabbar a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:#9cc3c8;font-size:11.5px;font-weight:600;min-height:48px;padding-top:4px;border-radius:12px}
  .tabbar a[aria-current=page]{color:var(--onsea);background:#ffffff14}
@@ -183,7 +196,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 .hphoto{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.0}
 .hphoto.on{opacity:1}
 .hphoto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#082b37f2 0%,#082b37d9 38%,#082b37a6 70%,#082b378c 100%)}
-@media(max-width:900px){.hphoto::after{background:linear-gradient(180deg,#082b37bf 0%,#082b37f0 45%,#082b37 100%)}}
+@media(max-width:900px){.hero{background:var(--sea)}.hphoto{bottom:auto;height:600px}.hphoto::after{background:linear-gradient(180deg,#082b3799 0%,#082b37b3 45%,#0b3a4a 100%)}}
 .titlerow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .fav{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid #ffffff40;background:#00000030;display:grid;place-items:center}
 .fav svg{width:22px;height:22px;fill:none;stroke:var(--onsea);stroke-width:1.8}
@@ -217,6 +230,42 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 .results button{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px;min-height:52px}
 .results button i{width:40px;height:40px;border-radius:10px;background:#0f5266 center/cover;flex:none}
 .results small{display:block;color:var(--mut)}
+/* portada: primero la respuesta */
+[hidden]{display:none!important}
+.pickrow{margin-bottom:22px}.pickrow .lab{font-size:17px}.pickrow .chiprail{padding-bottom:6px;scrollbar-width:none}
+.pickrow .more{padding-inline:16px;text-decoration:none}
+.pickbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}.pickbox .wide{grid-column:1/-1}
+.answer{display:flex;gap:20px;align-items:flex-end;justify-content:space-between;border-block:1px solid #ffffff2e;padding-block:14px}
+.answer>div{display:grid;gap:4px}.time{font-size:clamp(64px,19vw,104px);font-stretch:66%;font-weight:800;line-height:.82;font-variant-numeric:tabular-nums;color:var(--sun)}
+.count{font-weight:700;font-size:17px;min-height:1.5em}.idx{text-align:right}.idx b{font-size:40px;font-stretch:70%;line-height:.9;font-variant-numeric:tabular-nums}.idx span{font-weight:700}.idx small{color:#a9c8cc;font-size:13px}
+.better{display:grid;gap:8px}.better:empty{display:none}
+.better button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;min-height:56px;padding:9px 14px;border-radius:12px;border:1px solid #ffffff3d;background:#06222cd9;color:var(--onsea)}
+.better button small{color:#a9c8cc;font-size:14px}.better button strong{font-size:17px;line-height:1.2}.better button b{grid-column:2;grid-row:1/3;font-size:30px;font-stretch:70%;color:var(--sun)}
+.better button:hover{border-color:var(--sun)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{flex:1 1 auto}.btn.line{background:#06222cb3;color:var(--onsea);border:1px solid #ffffff3d}
+.fold summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px 12px;flex:none}
+.fold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+#h-msg:empty{display:none}.calb{display:grid;gap:8px}
+.fold{padding-block:10px}.homecols{align-items:start}.homecols>.card:first-child{grid-column:1/-1}
+@media(min-width:900px){#r-lures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}#r-lures .lure{border-top:0}#r-lures>p{grid-column:1/-1}}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+#chart{touch-action:pan-y}
+.prose{overflow-wrap:anywhere}.prose table{display:block;overflow-x:auto}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.mine button{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 14px 8px 8px;min-height:72px}
+.mine i{width:56px;height:56px;border-radius:10px;background:#0f5266 center/cover}.mine small{display:block;color:var(--mut);font-size:14px}.mine b.n{font-size:30px;font-stretch:70%}.mine button:hover{border-color:var(--foam)}
+.col{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
+.col button{border:0;background:none;padding:0;text-align:left;display:grid;gap:6px;align-content:start;font-size:14px;line-height:1.25}
+.col i{display:block;aspect-ratio:4/3;border-radius:12px;background:#0f5266 center/cover;filter:grayscale(1) brightness(.55);opacity:.75}
+.col .got i{filter:none;opacity:1;box-shadow:0 0 0 3px var(--lure)}.col small{display:block;color:var(--mut)}
+.slide{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}.slide button{flex:none}
+@media(max-width:600px){
+ .sgrid .sp{grid-template-columns:112px minmax(0,1fr);gap:8px 12px;padding:12px}.sp .spimg,.sp svg.fish{grid-row:1/3;height:100%;min-height:88px;border-radius:10px}.sp .months{grid-column:1/-1}.sp>.mut{display:none}.sp .tags .pill{font-size:12px;padding:2px 8px}
+ #k-norm{display:flex;flex-direction:column-reverse}.week{gap:4px}.day .bar{height:72px}.day small{font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+ .acts #h-cal{flex-basis:100%}
+}
 footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.f{grid-template-columns:90px minmax(0,1fr) 40px}.ev{grid-template-columns:minmax(0,1fr) auto}.ev p{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -232,6 +281,8 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
   </nav>
   <button class="hbtn" type="button" id="b-search" aria-label="Buscar lugar, especie o coto"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Buscar</span></button>
 </div></header>
+<div id="net" hidden><div class="wrap"><span id="net-t" role="status"></span><button type="button" id="net-r">Reintentar</button></div></div>
+<div id="upd" role="status" hidden><span>Hay una versión nueva de la web.</span><button type="button" class="btn" id="upd-ok">Actualizar</button><button type="button" class="x" id="upd-no" aria-label="Cerrar aviso">✕</button></div>
 <nav class="tabbar" aria-label="Secciones principales">
   <a href="#hoy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Hoy</span></a><a href="#mapa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span>Lugares</span></a><a href="#cotos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span>Cotos</span></a><a href="#especies"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-6 11-7 16-1l3-3v8l-3-3c-5 6-12 5-16-1z"/><circle cx="8" cy="11" r="1"/></svg><span>Especies</span></a><a href="#senuelos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/></svg><span>Tienda</span></a><a href="#diario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>Diario</span></a>
 </nav>
@@ -239,18 +290,24 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 <main id="main" tabindex="-1">
 <!-- ============ PREVISIÓN ============ -->
 <section class="view" id="v-hoy">
-  <div class="band hero" id="h-hero"><div class="hphoto" id="h-photo"></div><div class="wrap grid">
+  <div class="band hero" id="h-hero"><div class="hphoto" id="h-photo"></div><div class="wrap pickrow">
+    <b class="lab" id="h-sps-t">¿Qué quieres pescar hoy?</b>
+    <div class="chiprail" id="h-sps" role="group" aria-labelledby="h-sps-t"></div>
+  </div><div class="wrap grid">
     <div class="ctl">
-      <div class="titlerow"><h1 id="h-title">Previsión de pique</h1><button class="fav" type="button" id="h-fav" aria-pressed="false" aria-label="Guardar en mis sitios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></div>
-      <p class="plain" id="o-plain"></p>
-      <label>Lugar<select id="q-spot"></select></label>
-      <label>Especie objetivo<select id="q-sp"></select></label>
-      <div class="row2">
+      <div class="titlerow"><h1 id="h-title">Previsión de pique</h1><button class="fav" type="button" id="h-fav" aria-pressed="false" aria-label="Guardar en tus sitios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button></div>
+      <div class="pickbox">
+        <label class="wide">Lugar<select id="q-spot"></select></label>
+        <label>Especie<select id="q-sp"></select></label>
         <label>Día<input type="date" id="q-date" name="fecha" autocomplete="off"></label>
-        <label>Agua (°C)<input type="number" id="q-temp" name="temperatura-agua" autocomplete="off" step="0.5" min="0" max="32"></label>
       </div>
-      <div class="big"><div class="score" id="o-score">–</div><div><div class="verdict" id="o-verdict"></div><div class="sub" id="o-now"></div></div></div>
-      <div class="sub" id="o-astro"></div>
+      <div class="answer"><div><span class="sub" id="o-when">Mejor hora</span><b class="time" id="o-time">–</b><span class="count" id="o-count"></span></div>
+        <div class="idx"><b id="o-score">–</b><span id="o-verdict"></span><small>índice de 0 a 100</small></div></div>
+      <p class="plain" id="o-plain"></p>
+      <div class="better" id="o-better"></div>
+      <div class="acts"><button class="btn" type="button" id="h-cal">Ponerme un recordatorio</button><button class="btn line" type="button" id="h-share">Compartir</button><button class="btn line" type="button" id="h-log">He pescado algo</button></div>
+      <p class="sub" id="h-msg" aria-live="polite" style="margin:0"></p>
+      <div class="sub" id="o-astro"></div><div class="sub" id="o-now" style="font-size:14px"></div>
     </div>
     <div>
       <div class="chartbox">
@@ -264,14 +321,28 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
     </div>
   </div></div>
 
+  <div class="band"><div class="wrap">
+    <h2 id="wk-title">Esta semana</h2><p class="mut" id="wk-sub" style="margin:.3em 0 16px"></p>
+    <div class="week" id="o-week"></div>
+  </div></div>
+
+  <div class="band" id="mine" style="padding-block:0" hidden><div class="wrap"><h2 style="margin-bottom:12px">Tus sitios</h2><div class="mine" id="mine-l"></div></div></div>
+
   <div class="band top"><div class="wrap">
     <div class="rowhead"><div><h2 id="t-title">Mejores sitios hoy cerca de Madrid</h2><p class="mut" id="t-sub" style="margin:.3em 0 0"></p></div><button class="btn ghost" type="button" id="t-prefs">Cambiar mis especies</button></div>
     <div class="rail" id="t-rail"></div>
   </div></div>
 
-  <div class="band"><div class="wrap cols">
+  <div class="band"><div class="wrap cols homecols">
     <div class="card">
-      <h3>Condiciones del día</h3>
+      <h3 id="r-title">Qué poner ahora</h3>
+      <div id="r-lures" style="margin-top:10px"></div>
+      <div id="r-shop" style="margin-top:12px"></div>
+      <div id="r-tips" style="margin-top:8px"></div>
+    </div>
+    <details class="card fold">
+      <summary><h3>Tiempo y agua hora a hora</h3></summary>
+      <label style="max-width:260px;margin-bottom:12px">Temperatura del agua (°C)<input type="number" id="q-temp" name="temperatura-agua" autocomplete="off" step="0.5" min="0" max="32"></label>
       <p class="mut" style="margin:.3em 0 .8em;font-size:14px">Con datos reales, presión, viento, nubes, lluvia, oleaje, temperatura del mar y marea llegan hora a hora de Open-Meteo. En manual, ajústalas tú.</p>
       <div class="seg" id="c-mode" style="margin-bottom:12px"></div>
       <div id="c-live" style="font-size:15px"></div>
@@ -283,25 +354,17 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
         <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Lluvia</div><div class="seg" id="c-lluvia"></div></div>
         <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Estado del agua</div><div class="seg" id="c-agua"></div></div>
       </div>
-    </div>
-    <div class="card">
-      <h3 id="r-title">Qué poner ahora</h3>
-      <div id="r-lures" style="margin-top:10px"></div>
-      <div id="r-shop" style="margin-top:12px"></div>
-      <div id="r-tips" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-      <h3>Por qué este índice</h3>
+    </details>
+    <details class="card fold">
+      <summary><h3>Por qué sale este índice</h3></summary>
       <p class="mut" style="margin:.3em 0 1em;font-size:14px" id="w-hour" aria-live="polite"></p>
       <div class="factors" id="w-f"></div>
       <p class="mut" style="font-size:13px;margin-top:14px">Marea: nivel del mar de Open-Meteo cuando hay dato; si no, cálculo astronómico desde el tránsito lunar. Para horas exactas de puerto consulta Puertos del Estado o el IHM.</p>
-    </div>
+      <a class="btn ghost" href="#ciencia">Cuándo pican los peces</a>
+    </details>
   </div></div>
 
-  <div class="band" style="padding-top:0"><div class="wrap">
-    <h2 style="margin-bottom:16px" id="wk-title">Los próximos 7 días</h2>
-    <div class="week" id="o-week"></div>
-  </div></div>
+<aside class="ad" hidden aria-label="Publicidad"><small>Publicidad</small><div class="adbox"></div></aside>
 </section>
 
 <!-- ============ LUGARES ============ -->
@@ -309,7 +372,7 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
   <div class="band"><div class="wrap">
     <h1 style="margin-bottom:8px">Dónde pescar</h1>
     <p class="mut prose" id="m-intro" style="margin:0 0 18px"></p>
-    <div class="seg" id="m-f" style="margin-bottom:16px"></div>
+    <div class="seg slide" id="m-f" style="margin-bottom:16px"></div>
     <div class="mapgrid">
       <div><svg id="map" viewBox="0 0 800 640" role="img" aria-label="Mapa de España con los lugares de pesca"></svg></div>
       <div><div id="m-card" class="card" style="margin-bottom:12px"></div><div class="list" id="m-list"></div></div>
@@ -329,6 +392,7 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
     <div class="seg" id="e-f" style="margin-bottom:18px"></div>
     <div class="sgrid" id="e-grid"></div>
   </div></div>
+<aside class="ad" hidden aria-label="Publicidad"><small>Publicidad</small><div class="adbox"></div></aside>
 </section>
 
 <!-- ============ SEÑUELOS ============ -->
@@ -351,6 +415,7 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
   <div class="wrap" style="margin-top:clamp(32px,4vw,56px)"><h2 style="margin-bottom:18px">Compra por tipo de señuelo</h2><div class="prods" id="l-types"></div>
   <details style="margin-top:20px;font-size:14px"><summary class="mut">Créditos de las fotos (Wikimedia Commons)</summary><ul class="mut" id="l-cred"></ul></details></div>
   </div>
+<aside class="ad" hidden aria-label="Publicidad"><small>Publicidad</small><div class="adbox"></div></aside>
 </section>
 
 <!-- ============ CIENCIA ============ -->
@@ -359,14 +424,15 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
     <h1 style="margin-bottom:8px">Cuándo pican los peces</h1>
     <p class="prose" style="font-size:18px;margin:0 0 18px" id="s-lead"></p>
     <div class="scroll" style="margin-bottom:22px"><div class="toc" id="s-toc"></div></div>
-    <div class="cols" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+    <div class="cols two">
       <div><h2 style="margin-bottom:6px">Qué pesa en el modelo</h2><p class="mut" style="margin:0 0 10px">Cada factor, su nivel de evidencia y su peso en el índice de esta app.</p><div id="s-ev"></div></div>
       <div class="card"><h3>Cómo se calcula el índice</h3><div id="s-model" class="prose" style="font-size:15px"></div></div>
     </div>
     <div id="s-body" class="prose" style="margin-top:28px"></div>
-    <h3 style="margin-top:28px">Fuentes consultadas</h3>
-    <ul id="s-src" class="mut" style="font-size:14px;overflow-wrap:anywhere"></ul>
+    <details style="margin-top:28px"><summary><b>Fuentes consultadas y créditos</b></summary>
+    <ul id="s-src" class="mut" style="font-size:14px;overflow-wrap:anywhere"></ul></details>
   </div></div>
+<aside class="ad" hidden aria-label="Publicidad"><small>Publicidad</small><div class="adbox"></div></aside>
 </section>
 
 <!-- ============ COTOS Y NORMAS ============ -->
@@ -383,9 +449,10 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
       <div style="display:flex;gap:10px;flex-wrap:wrap"><label>Especie<select id="k-sp"></select></label><label>Buscar<input type="text" id="k-q" name="buscar-coto" autocomplete="off" placeholder="Lozoya, Alberche…"></label></div>
     </div>
     <div class="sgrid" id="k-cotos"></div>
+    <button class="btn ghost" type="button" id="k-more" style="margin-top:16px" hidden></button>
     <h2 style="margin:36px 0 6px">Tramos vedados, refugios y sin muerte</h2>
     <p class="mut prose" style="margin:0 0 14px">Antes de pescar en un río, comprueba aquí y en la orden de vedas del año que el tramo no está vedado.</p>
-    <div class="scroll"><table class="stack" id="k-ved"></table></div>
+    <details class="card fold"><summary><h3 id="k-ved-t">Ver los tramos</h3></summary><div class="scroll"><table class="stack" id="k-ved"></table></div></details>
     <p class="mut" style="font-size:13px;margin-top:16px" id="k-src"></p>
   </div></div>
 </section>
@@ -394,12 +461,12 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
 <section class="view" id="v-diario">
   <div class="band"><div class="wrap">
     <h1 style="margin-bottom:8px">Diario de capturas</h1>
-    <p class="mut prose" style="margin:0 0 18px">Apunta cada salida. Con el tiempo verás qué índice, hora y señuelo te funcionan a ti. Se guarda solo en este navegador.</p>
+    <p class="mut prose" style="margin:0 0 18px">Apunta lo que pesques y descubrirás qué hora y qué señuelo te funcionan a ti. Se guarda solo en este navegador.</p>
     <div class="stats" id="d-stats" style="margin-bottom:22px"></div>
-    <div class="cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+    <div class="cols two">
       <form class="card" id="d-form" style="display:grid;gap:10px">
         <h3>Nueva captura</h3>
-        <div class="row2"><label>Fecha<input type="date" id="d-date" name="fecha-captura" autocomplete="off" required></label><label>Hora<input type="text" id="d-hora" name="hora-captura" autocomplete="off" placeholder="07:30…" inputmode="numeric"></label></div>
+        <div class="row2"><label>Fecha<input type="date" id="d-date" name="fecha-captura" autocomplete="off" required></label><label>Hora<input type="time" id="d-hora" name="hora-captura" autocomplete="off"></label></div>
         <label>Especie<select id="d-sp"></select></label>
         <label>Lugar<select id="d-spot"></select></label>
         <div class="row2"><label>Peso (kg)<input type="number" id="d-kg" name="peso-kg" autocomplete="off" step="0.05" min="0"></label><label>Talla (cm)<input type="number" id="d-cm" name="talla-cm" autocomplete="off" step="1" min="0"></label></div>
@@ -410,6 +477,7 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
       </form>
       <div><div class="scroll"><table class="stack" id="d-table"></table></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn ghost" id="d-undo" type="button">Deshacer último borrado</button><button class="btn ghost" id="d-copy" type="button">Copiar como CSV</button></div></div>
     </div>
+    <h2 style="margin:36px 0 6px">Tu colección</h2><p class="mut prose" id="d-col-t" style="margin:0 0 14px"></p><div class="col" id="d-col"></div>
   </div></div>
 </section>
 </main>
@@ -419,6 +487,13 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
   <p class="mut" style="margin:0">Elige una o varias especies. La portada te enseñará cada día los mejores sitios para ellas cerca de Madrid.</p>
   <div class="chips" id="onb-sp"></div>
   <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn ghost" type="button" id="onb-skip">Ahora no</button><button class="btn" type="button" id="onb-ok">Ver mis sitios</button></div>
+</div></dialog>
+<dialog id="cal" aria-labelledby="cal-t"><div class="in">
+  <h2 id="cal-t">Guardar en tu calendario</h2>
+  <p id="cal-x" style="margin:0"></p>
+  <div class="calb"><a class="btn" id="cal-g" target="_blank" rel="noopener">Google Calendar</a><a class="btn ghost" id="cal-o" target="_blank" rel="noopener">Outlook</a><a class="btn ghost" id="cal-i" download="pesca.ics">iPhone u otro calendario</a></div>
+  <p class="mut" id="cal-m" aria-live="polite" style="margin:0;font-size:14px">Se abrirá con todo relleno. Solo tienes que pulsar Guardar.</p>
+  <button class="btn ghost" type="button" id="cal-c" style="justify-self:end">Cerrar</button>
 </div></dialog>
 <dialog id="srch" aria-label="Buscar"><div class="in">
   <label>Buscar lugar, especie o coto<input type="search" id="srch-q" placeholder="Valmayor, trucha, Lozoya…" autocomplete="off"></label>
@@ -430,13 +505,21 @@ footer{background:var(--sea);color:#a9c8cc;font-size:14px}
   <div class="fgrid"><div><b style="color:var(--onsea);font-size:20px;font-stretch:78%" translate="no">Marea y Pique</b><p>Cuándo, dónde y con qué pescar en Madrid y alrededores.</p></div>
   <ul><li><a href="#hoy">Previsión</a></li><li><a href="#mapa">Lugares</a></li><li><a href="#cotos">Cotos y normas</a></li><li><a href="#especies">Especies</a></li><li><a href="#senuelos">Tienda</a></li><li><a href="#ciencia">Cuándo pican</a></li><li><a href="#diario">Diario</a></li></ul></div>
   <div>La previsión es orientativa. Antes de pescar, comprueba las vedas, las tallas mínimas y la licencia de tu comunidad autónoma.</div>
-  <div>Tiempo y mar: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Sol y luna: fórmulas de SunCalc y Meeus. Temperatura del agua en embalses y ríos: estimación.</div>
+  <div>Tiempo y mar: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0). Sol y luna: fórmulas de SunCalc y Meeus. Temperatura del agua en embalses y ríos: estimación. Mapa: límites provinciales © Instituto Geográfico Nacional (CC BY 4.0).</div>
   <div id="f-shop"></div>
+  <div class="flegal"><span id="f-legal" hidden><a href="legal.html#aviso">Aviso legal</a> <a href="legal.html#privacidad">Privacidad</a> <a href="legal.html#cookies">Cookies</a> <a href="legal.html#contacto">Contacto</a></span><button type="button" id="f-consent" hidden>Privacidad de los anuncios</button></div>
+  <button class="btn" type="button" id="f-install" style="justify-self:start" hidden>Instalar en el móvil</button>
+  <div id="f-ios" hidden>Para tenerla como una app en tu iPhone, pulsa Compartir en Safari y elige «Añadir a pantalla de inicio».</div>
+  <div>Después de la primera visita, la web se abre también sin cobertura, con la última previsión guardada.<span id="f-ver"></span></div>
 </div></footer>
 
 <script src="js/data.js"></script>
+<script src="js/provinces.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/shop.js"></script>
+<script src="js/site.js"></script>
 <script src="js/app.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/offline.js"></script>
 </body>
 </html>
