@@ -20,7 +20,9 @@ const AGUA = { libre: 'Aguas libres', coto: 'Coto', vedado: 'Vedado: prohibido p
 const PH = D.photos || {};
 const spPhoto = id => PH['sp-' + id] || null;
 const spotPhoto = p => PH['pl-' + p.id] ? Object.assign({ own: true }, PH['pl-' + p.id]) : (p.especies.map(spPhoto).find(Boolean) ? Object.assign({ own: false }, p.especies.map(spPhoto).find(Boolean)) : null);
+const sized = (ph, d) => ph.file.replace('images/', 'images/' + d + '/');
 const bg = ph => ph ? `background-image:url('${ph.file}')` : '';
+const bgMini = ph => ph ? `background-image:url('${sized(ph, 'mini')}')` : '', bgCard = ph => ph ? `background-image:url('${sized(ph, 'media')}')` : '';
 const credit = ph => ph ? `Foto: ${ph.autor} · ${ph.licencia} · Wikimedia Commons` : '';
 let favs = store.get('favs', []), prefs = store.get('prefs', null);
 const safeUrl = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
@@ -332,7 +334,7 @@ function renderPick() {
   if (!ids.includes(st.sp)) ids.unshift(st.sp);
   if (box.dataset.k !== ids.join()) {
     box.dataset.k = ids.join();
-    box.innerHTML = ids.map(id => `<button type="button" class="chip" data-hsp="${id}"><i style="${bg(spPhoto(id))}"></i>${esc(short(id))}</button>`).join('') + '<a class="chip more" href="#especies">Ver todas</a>';
+    box.innerHTML = ids.map(id => `<button type="button" class="chip" data-hsp="${id}"><i style="${bgMini(spPhoto(id))}"></i>${esc(short(id))}</button>`).join('') + '<a class="chip more" href="#especies">Ver todas</a>';
   }
   box.querySelectorAll('[data-hsp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.hsp === st.sp));
   const on = box.querySelector('[aria-pressed=true]'), l = on.offsetLeft - box.offsetLeft, pad = 24;   // que la especie elegida quede a la vista
@@ -512,7 +514,7 @@ const luImg = (l, m, kind, cls, w, hh) => {
 const shopNote = () => shopTag ? '<p class="mut shopnote">Enlaces de publicidad: en calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>' : '';
 $('#f-shop').innerHTML = shopNote();
 const OUT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></svg>';
-const CTA = (q, m, text, cls = 'btn buy') => '<a class="' + cls + '" ' + shopAttrs(q, m) + ' aria-label="' + esc(text + ': ' + (m || q)) + ' (se abre en otra pestaña)"><span>' + esc(text) + '</span>' + OUT + '</a>';
+const CTA = (q, m, text, cls = 'btn buy') => '<a class="' + cls + '" ' + shopAttrs(q, m) + ' aria-label="' + esc(text + ': ' + (m || q)) + ' (se abre en otra pestaña)"><span>' + esc(text) + (shopTag ? ' <small>(publicidad)</small>' : '') + '</span>' + OUT + '</a>';
 function lureRow(x, top) {
   const l = x.l, ms = modelsOf(l), k0 = kindOf(l, ms[0]);
   return '<div class="lure">' + luImg(l, ms[0], k0, 'lthumb', 96, 96) + '<div><b>' + esc(cap(l.tipo)) + '</b>' + (top ? ' <span class="pill best">Primera opción</span>' : '') +
@@ -596,7 +598,7 @@ function renderMap() {
   }
   s += list.map(p => { const [x, y] = Z ? [Z.x(p.lon), Z.y(p.lat)] : proj(p); return `<circle class="pt${p.tipo_agua === 'vedado' ? ' ved' : isFresh(p) ? ' fresh' : ''}${mapSel === p.id ? ' on' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${mapSel === p.id ? R * 1.5 : Z ? R : R * .75}" data-spot="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.nombre)}"><title>${esc(p.nombre)}</title></circle>`; }).join('') + names;
   $('#map').innerHTML = s;
-  $('#m-list').innerHTML = list.map(p => `<button class="spot" type="button" data-spot="${esc(p.id)}" aria-pressed="${mapSel === p.id}"><span class="thumb" style="${bg(spotPhoto(p))}"></span><span class="st"><span style="display:flex;justify-content:space-between;gap:8px">${favs.includes(p.id) ? '★ ' : ''}<b>${esc(p.nombre)}</b><span class="pill" title="Mejor índice hoy">${p.tipo_agua === 'vedado' ? 'vedado' : spotScore(p)}</span></span><span class="mut" style="font-size:14px">${esc(TIPO[p.tipo] || p.tipo)}${p.tipo_agua ? ' · ' + esc(AGUA[p.tipo_agua] || p.tipo_agua) : ''} · ${esc(p.municipio || p.provincia)}${p.distancia_madrid ? ' · ' + esc(p.distancia_madrid) : ''} · ${p.especies.filter(id => SP[id]).map(id => esc(SP[id].nombre.split(' (')[0])).join(', ')}</span></span></button>`).join('');
+  $('#m-list').innerHTML = list.map(p => `<button class="spot" type="button" data-spot="${esc(p.id)}" aria-pressed="${mapSel === p.id}"><span class="thumb" style="${bgMini(spotPhoto(p))}"></span><span class="st"><span style="display:flex;justify-content:space-between;gap:8px">${favs.includes(p.id) ? '★ ' : ''}<b>${esc(p.nombre)}</b><span class="pill" title="Mejor índice hoy">${p.tipo_agua === 'vedado' ? 'vedado' : spotScore(p)}</span></span><span class="mut" style="font-size:14px">${esc(TIPO[p.tipo] || p.tipo)}${p.tipo_agua ? ' · ' + esc(AGUA[p.tipo_agua] || p.tipo_agua) : ''} · ${esc(p.municipio || p.provincia)}${p.distancia_madrid ? ' · ' + esc(p.distancia_madrid) : ''} · ${p.especies.filter(id => SP[id]).map(id => esc(SP[id].nombre.split(' (')[0])).join(', ')}</span></span></button>`).join('');
   renderSpotCard();
 }
 function cotoBox(p) {
@@ -608,7 +610,7 @@ function renderSpotCard() {
   const p = SPOT[mapSel];
   if (!p) { $('#m-card').innerHTML = `<h3>Elige un lugar</h3><p class="mut" style="margin:.4em 0 0">Pulsa un punto del mapa o uno de la lista. El número es su índice de hoy, de 0 a 100.</p>`; return; }
   const ph = spotPhoto(p);
-  $('#m-card').innerHTML = `${ph ? `<div class="mapphoto" style="${bg(ph)}"><small>${ph.own ? '' : 'Foto de la especie · '}${esc(ph.licencia)}</small></div>` : ''}<div class="titlerow"><h3>${esc(p.nombre)}</h3><button class="btn ghost" type="button" data-fav="${esc(p.id)}">${favs.includes(p.id) ? '★ En mis sitios' : '☆ Guardar'}</button></div><div class="tags" style="margin:.5em 0"><span class="pill">${esc(TIPO[p.tipo] || p.tipo)}</span><span class="pill">${esc(p.comunidad)}</span><span class="pill">${esc(p.mejor_epoca)}</span></div><p style="margin:.3em 0">${esc(p.descripcion)}</p>${p.tipo_agua === 'vedado' ? '<p class="warn"><b>Vedado:</b> aquí no se puede pescar.</p>' : ''}<p style="margin:.3em 0;font-size:15px">${p.tipo_agua ? `<b>Tipo de agua:</b> ${esc(AGUA[p.tipo_agua] || p.tipo_agua)}<br>` : ''}${p.municipio ? `<b>Municipio:</b> ${esc(p.municipio)}${p.distancia_madrid ? ' · ' + esc(p.distancia_madrid) + ' desde Madrid' : ''}<br>` : ''}<b>Técnicas:</b> ${esc(p.tecnicas)}<br><b>Acceso:</b> ${esc(p.acceso)}<br><b>Normas:</b> ${esc(p.licencia_notas)}</p>${cotoBox(p)}${p.coord_fiabilidad && /estimad|aprox/i.test(p.coord_fiabilidad) ? '<p class="mut" style="font-size:13px;margin:0">Ubicación aproximada en el mapa.</p>' : ''}${safeUrl(p.fuente_url) ? `<p style="font-size:13px;margin:.3em 0"><a href="${esc(p.fuente_url)}" rel="noopener">Fuente oficial</a></p>` : ''}<div class="tags" style="margin:.6em 0">${p.especies.filter(id => SP[id]).map(id => `<button type="button" class="pill" style="border:0;min-height:36px" data-sp="${id}">${esc(SP[id].nombre.split(' (')[0])}</button>`).join('')}</div><button class="btn" type="button" data-go="${esc(p.id)}">Ver previsión aquí</button>`;
+  $('#m-card').innerHTML = `${ph ? `<div class="mapphoto" style="${bgCard(ph)}"><small>${ph.own ? '' : 'Foto de la especie · '}${esc(ph.licencia)}</small></div>` : ''}<div class="titlerow"><h3>${esc(p.nombre)}</h3><button class="btn ghost" type="button" data-fav="${esc(p.id)}">${favs.includes(p.id) ? '★ En mis sitios' : '☆ Guardar'}</button></div><div class="tags" style="margin:.5em 0"><span class="pill">${esc(TIPO[p.tipo] || p.tipo)}</span><span class="pill">${esc(p.comunidad)}</span><span class="pill">${esc(p.mejor_epoca)}</span></div><p style="margin:.3em 0">${esc(p.descripcion)}</p>${p.tipo_agua === 'vedado' ? '<p class="warn"><b>Vedado:</b> aquí no se puede pescar.</p>' : ''}<p style="margin:.3em 0;font-size:15px">${p.tipo_agua ? `<b>Tipo de agua:</b> ${esc(AGUA[p.tipo_agua] || p.tipo_agua)}<br>` : ''}${p.municipio ? `<b>Municipio:</b> ${esc(p.municipio)}${p.distancia_madrid ? ' · ' + esc(p.distancia_madrid) + ' desde Madrid' : ''}<br>` : ''}<b>Técnicas:</b> ${esc(p.tecnicas)}<br><b>Acceso:</b> ${esc(p.acceso)}<br><b>Normas:</b> ${esc(p.licencia_notas)}</p>${cotoBox(p)}${p.coord_fiabilidad && /estimad|aprox/i.test(p.coord_fiabilidad) ? '<p class="mut" style="font-size:13px;margin:0">Ubicación aproximada en el mapa.</p>' : ''}${safeUrl(p.fuente_url) ? `<p style="font-size:13px;margin:.3em 0"><a href="${esc(p.fuente_url)}" rel="noopener">Fuente oficial</a></p>` : ''}<div class="tags" style="margin:.6em 0">${p.especies.filter(id => SP[id]).map(id => `<button type="button" class="pill" style="border:0;min-height:36px" data-sp="${id}">${esc(SP[id].nombre.split(' (')[0])}</button>`).join('')}</div><button class="btn" type="button" data-go="${esc(p.id)}">Ver previsión aquí</button>`;
 }
 $('#v-mapa').addEventListener('click', e => {
   const f = e.target.closest('[data-mf]'); if (f) { mapF = f.dataset.mf; renderMap(); return; }
@@ -625,7 +627,7 @@ function renderEsp() {
   const q = $('#e-q').value.trim().toLowerCase(), m = new Date().getMonth() + 1, onlyNow = $('#e-now').checked;
   $('#e-f').innerHTML = [['todas', 'Todas'], ['mar', 'Mar'], ['rio', 'Río'], ['embalse', 'Embalse']].map(([v, l]) => `<button type="button" data-ef="${v}" aria-pressed="${eF === v}">${l}</button>`).join('');
   const RK = { rio: 0, embalse: 0, mixto: 1, mar: 2 }; const list = [...D.species].sort((a, b) => (RK[a.tipo] ?? 1) - (RK[b.tipo] ?? 1)).filter(s => (eF === 'todas' || s.tipo === eF || (eF === 'mar' && s.tipo === 'mixto')) && (!q || (s.nombre + ' ' + s.cientifico).toLowerCase().includes(q)) && (!onlyNow || inSeason(s, m)));
-  $('#e-grid').innerHTML = list.map(s => `<button class="sp" type="button" data-open="${s.id}">${spPhoto(s.id) ? `<img class="spimg" src="${spPhoto(s.id).file}" alt="${esc(s.nombre)}" width="560" height="300" loading="lazy" decoding="async">` : fishSvg(s)}<span><b style="font-size:19px">${esc(s.nombre)}</b><br><i class="mut" style="font-size:14px">${esc(s.cientifico)}</i></span><span class="tags"><span class="pill" style="background:var(--bg)">${esc(TIPO[s.tipo] || s.tipo)}</span>${s.talla_minima_cm ? `<span class="pill" style="background:var(--bg)">Talla ${s.talla_minima_cm} cm*</span>` : ''}<span class="pill" style="background:var(--bg)">Dificultad ${'●'.repeat(s.dificultad || 0)}${'○'.repeat(5 - (s.dificultad || 0))}</span></span><span class="months">${MES.map((n, i) => `<span class="${inSeason(s, i + 1) ? 'on' : ''}${i + 1 === m ? ' now' : ''}">${n[0].toUpperCase()}</span>`).join('')}</span><span class="mut" style="font-size:14px">${esc(s.horas_mejores)}</span></button>`).join('') || '<p class="mut">Ninguna especie coincide con la búsqueda.</p>';
+  $('#e-grid').innerHTML = list.map(s => `<button class="sp" type="button" data-open="${s.id}">${spPhoto(s.id) ? `<img class="spimg" src="${sized(spPhoto(s.id), 'media')}" alt="${esc(s.nombre)}" width="560" height="300" loading="lazy" decoding="async">` : fishSvg(s)}<span><b style="font-size:19px">${esc(s.nombre)}</b><br><i class="mut" style="font-size:14px">${esc(s.cientifico)}</i></span><span class="tags"><span class="pill" style="background:var(--bg)">${esc(TIPO[s.tipo] || s.tipo)}</span>${s.talla_minima_cm ? `<span class="pill" style="background:var(--bg)">Talla ${s.talla_minima_cm} cm*</span>` : ''}<span class="pill" style="background:var(--bg)">Dificultad ${'●'.repeat(s.dificultad || 0)}${'○'.repeat(5 - (s.dificultad || 0))}</span></span><span class="months">${MES.map((n, i) => `<span class="${inSeason(s, i + 1) ? 'on' : ''}${i + 1 === m ? ' now' : ''}">${n[0].toUpperCase()}</span>`).join('')}</span><span class="mut" style="font-size:14px">${esc(s.horas_mejores)}</span></button>`).join('') || '<p class="mut">Ninguna especie coincide con la búsqueda.</p>';
 }
 function openSpecies(id) {
   const s = SP[id]; if (!s) return;
@@ -675,7 +677,7 @@ const segHtml = (o, key) => Object.entries(o).map(([k, t]) => '<button type="but
 const hasGear = s => (s.senuelos || []).length || (s.cebos_naturales || []).length;
 function renderShopSpecies() {
   const R0 = { rio: 0, embalse: 0, mixto: 1, mar: 2 }, fav = prefs || DEF_PREFS, rk = s => s.id === shop.sp ? -2 : fav.includes(s.id) ? -1 : R0[s.tipo] ?? 1;
-  $('#l-sps').innerHTML = D.species.filter(hasGear).sort((a, b) => rk(a) - rk(b)).map(s => '<button type="button" class="chip" data-sp="' + s.id + '" aria-pressed="' + (s.id === shop.sp) + '"><i style="' + bg(spPhoto(s.id)) + '"></i>' + esc(s.nombre.split(' (')[0]) + '</button>').join('');
+  $('#l-sps').innerHTML = D.species.filter(hasGear).sort((a, b) => rk(a) - rk(b)).map(s => '<button type="button" class="chip" data-sp="' + s.id + '" aria-pressed="' + (s.id === shop.sp) + '"><i style="' + bgMini(spPhoto(s.id)) + '"></i>' + esc(s.nombre.split(' (')[0]) + '</button>').join('');
   $('#l-sps').scrollLeft = 0;
 }
 function renderLureTool() {
@@ -708,7 +710,7 @@ function renderCiencia() {
   $('#s-ev').innerHTML = EV.map(([n, l, w, d]) => `<div class="ev"><b>${n}</b><p class="mut" style="margin:0;font-size:14px">${d}</p><div style="text-align:right"><div class="lvl" title="Evidencia ${['', 'baja', 'media', 'alta'][l]}">${[1, 2, 3].map(k => `<i class="${k <= l ? 'on' : ''}"></i>`).join('')}</div><small class="mut">${w}</small></div></div>`).join('');
   $('#s-model').innerHTML = `<p>Para cada cuarto de hora del día la app calcula la posición del sol y de la luna en tu lugar, la marea aproximada y suma puntos:</p><p><b>Índice = (base + luz + solunar + luna + marea) × meteo × temperatura × temporada</b></p><ul style="padding-left:1.1em"><li><b>Luz:</b> e<sup>−(Δt)²/2σ²</sup> con σ ≈ 57 min alrededor del orto y el ocaso, más un extra nocturno en especies de noche y una resta con sol alto.</li><li><b>Solunar:</b> tránsito y antitránsito lunar (σ ≈ 42 min) y salida o puesta de luna, al 60 %.</li><li><b>Marea:</b> velocidad del agua |dh/dt| respecto al máximo; la estoa resta. Mareas vivas suman un 30 %.</li><li><b>Temperatura:</b> lineal entre mínimo, óptimo y máximo de la especie: de ×0,64 a ×1.</li><li><b>Temporada:</b> ×0,82 fuera de los mejores meses.</li></ul><p class="mut" style="font-size:14px">Los pesos salen del informe de abajo. Los rangos de temperatura por especie son estimaciones: tu diario de capturas es la mejor forma de calibrarlos.</p>`;
   $('#s-body').innerHTML = D.science.html;
-  $('#s-src').innerHTML = D.fuentes.map(u => /^https?:/.test(u) ? `<li><a href="${esc(u)}" rel="noopener">${esc(u)}</a></li>` : `<li>${esc(u)}</li>`).join('') + `<li>${esc(D.licencias)}</li>` + Object.values(PH).map(p => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.file.replace('images/', ''))}</a>: ${esc(p.autor)}, ${esc(p.licencia)}</li>`).join('');
+  $('#s-src').innerHTML = D.fuentes.map(u => /^https?:/.test(u) ? `<li><a href="${esc(u)}" rel="noopener">${esc(u)}</a></li>` : `<li>${esc(u)}</li>`).join('') + `<li>${esc(D.licencias)} Las fotos están recortadas y reducidas de tamaño.</li>` + Object.values(PH).map(p => `<li><a href="${esc(p.url)}" rel="noopener">${esc(p.file.replace('images/', ''))}</a>: ${esc(p.autor)}, ${esc(p.licencia)}</li>`).join('');
 }
 $('#s-toc').addEventListener('click', e => { const a = e.target.closest('[data-to]'); if (!a) return; e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: 'smooth' }); });
 
@@ -762,7 +764,7 @@ function renderDiario() {
   $('#d-col-t').textContent = got ? `Llevas ${got} de ${col.length} especies. Pulsa una que te falte para ver dónde buscarla.` : `Hay ${col.length} especies que pescar cerca de Madrid. Cada una se ilumina con tu primera captura. Pulsa cualquiera para ver dónde buscarla.`;
   $('#d-col').innerHTML = col.sort((x, y) => !!cnt(y.id) - !!cnt(x.id)).map(s => {
     const c = cnt(s.id), kg = Math.max(0, ...log.filter(e => e.sp === s.id).map(e => +e.kg || 0));
-    return `<button type="button" data-col="${s.id}" class="${c ? 'got' : ''}"><i style="${bg(spPhoto(s.id))}"></i><span>${esc(short(s.id))}<small>${c ? (c === 1 ? '1 captura' : c + ' capturas') + (kg ? ', récord ' + String(kg).replace('.', ',') + ' kg' : '') : 'Sin pescar'}</small></span></button>`;
+    return `<button type="button" data-col="${s.id}" class="${c ? 'got' : ''}"><i style="${bgMini(spPhoto(s.id))}"></i><span>${esc(short(s.id))}<small>${c ? (c === 1 ? '1 captura' : c + ' capturas') + (kg ? ', récord ' + String(kg).replace('.', ',') + ' kg' : '') : 'Sin pescar'}</small></span></button>`;
   }).join('');
   if (!n) $('#d-table').innerHTML = '<tbody><tr><td class="mut">Aún no hay capturas. Apunta la primera con el formulario.</td></tr></tbody>';
 }
@@ -796,7 +798,7 @@ function renderTop() {
   rows.sort((a, b) => b.f.dayScore - a.f.dayScore);
   const names = want.map(id => SP[id]?.nombre.split(' (')[0].toLowerCase()).filter(Boolean);
   $('#t-sub').textContent = 'Para ' + names.join(', ') + '. Pulsa uno para ver su previsión.';
-  $('#t-rail').innerHTML = rows.slice(0, 12).map(({ p, id, f, fav }) => { const own = spotPhoto(p), ph = own?.own ? own : spPhoto(id) || own; return `<button class="pc" type="button" data-go="${esc(p.id)}" data-gosp="${id}"><span class="ph" style="${bg(ph)}"><b>${f.dayScore}</b><span class="sp">${esc(SP[id].nombre.split(' (')[0])}</span></span><span class="tx"><strong>${fav ? '★ ' : ''}${esc(p.nombre)}</strong><span class="mut" style="font-size:14px">Mejor hora ${hm(f.wins[0]?.peak)} · ${esc(p.distancia_madrid || p.municipio || p.provincia || '')}</span><span style="font-size:14px">${esc(AGUA[p.tipo_agua] || '')}</span></span></button>`; }).join('') || '<p class="mut">No hay sitios para esas especies cerca de Madrid. Cambia tus especies.</p>';
+  $('#t-rail').innerHTML = rows.slice(0, 12).map(({ p, id, f, fav }) => { const own = spotPhoto(p), ph = own?.own ? own : spPhoto(id) || own; return `<button class="pc" type="button" data-go="${esc(p.id)}" data-gosp="${id}"><span class="ph" style="${bgCard(ph)}"><b>${f.dayScore}</b><span class="sp">${esc(SP[id].nombre.split(' (')[0])}</span></span><span class="tx"><strong>${fav ? '★ ' : ''}${esc(p.nombre)}</strong><span class="mut" style="font-size:14px">Mejor hora ${hm(f.wins[0]?.peak)} · ${esc(p.distancia_madrid || p.municipio || p.provincia || '')}</span><span style="font-size:14px">${esc(AGUA[p.tipo_agua] || '')}</span></span></button>`; }).join('') || '<p class="mut">No hay sitios para esas especies cerca de Madrid. Cambia tus especies.</p>';
 }
 function renderMine() {
   const l = favs.filter(id => SPOT[id]); $('#mine').hidden = !l.length; if (!l.length) return;
@@ -806,7 +808,7 @@ function renderMine() {
     for (const s of want.length ? want : ids) for (let k = 0; k < 7; k++) { const d = addDays(today(), k), v = forecast(id, s, d, st.cond, null).dayScore; if (!k && (!b || v > b.v)) b = { s, v }; if (!w || v > w.v) w = { v, d, k }; }
     if (!b) return '';
     const txt = p.tipo_agua === 'vedado' ? 'Vedado' : w.k === 0 ? 'Hoy es su mejor día de la semana' : `Mejor el ${DIAL[w.d.getDay()]}, con ${w.v}`;
-    return `<button type="button" data-go="${esc(id)}" data-gosp="${b.s}"><i style="${bg(spotPhoto(p))}"></i><span><b>${esc(p.nombre)}</b><small>${txt}</small></span><b class="n">${b.v}</b></button>`;
+    return `<button type="button" data-go="${esc(id)}" data-gosp="${b.s}"><i style="${bgMini(spotPhoto(p))}"></i><span><b>${esc(p.nombre)}</b><small>${txt}</small></span><b class="n">${b.v}</b></button>`;
   }).join('');
 }
 $('#mine-l').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) goSpot(b.dataset.go, b.dataset.gosp); });
@@ -819,7 +821,7 @@ const ONB = ['black_bass', 'trucha_comun', 'carpa', 'lucio', 'lucioperca', 'barb
 let chosen = new Set(prefs || DEF_PREFS);
 function openOnb() {
   chosen = new Set(prefs || DEF_PREFS);
-  $('#onb-sp').innerHTML = ONB.filter(id => SP[id]).map(id => `<button type="button" class="chip" data-pick="${id}" aria-pressed="${chosen.has(id)}"><i style="${bg(spPhoto(id))}"></i>${esc(SP[id].nombre.split(' (')[0])}</button>`).join('');
+  $('#onb-sp').innerHTML = ONB.filter(id => SP[id]).map(id => `<button type="button" class="chip" data-pick="${id}" aria-pressed="${chosen.has(id)}"><i style="${bgMini(spPhoto(id))}"></i>${esc(SP[id].nombre.split(' (')[0])}</button>`).join('');
   $('#onb').showModal();
 }
 $('#onb-sp').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const id = b.dataset.pick; chosen.has(id) ? chosen.delete(id) : chosen.add(id); b.setAttribute("aria-pressed", chosen.has(id)); });
@@ -831,8 +833,8 @@ const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u030
 function search(q) {
   q = norm(q.trim()); if (q.length < 2) return '<p class="mut">Escribe al menos 2 letras.</p>';
   const r = [];
-  for (const p of D.spots) if (norm(p.nombre + ' ' + (p.municipio || '') + ' ' + (p.provincia || '')).includes(q)) r.push(`<button type="button" data-r="spot:${esc(p.id)}"><i style="${bg(spotPhoto(p))}"></i><span><b>${esc(p.nombre)}</b><small>Lugar · ${esc(p.municipio || p.provincia || p.comunidad)}</small></span></button>`);
-  for (const s of D.species) if (norm(s.nombre + ' ' + s.cientifico).includes(q)) r.push(`<button type="button" data-r="sp:${s.id}"><i style="${bg(spPhoto(s.id))}"></i><span><b>${esc(s.nombre)}</b><small>Especie</small></span></button>`);
+  for (const p of D.spots) if (norm(p.nombre + ' ' + (p.municipio || '') + ' ' + (p.provincia || '')).includes(q)) r.push(`<button type="button" data-r="spot:${esc(p.id)}"><i style="${bgMini(spotPhoto(p))}"></i><span><b>${esc(p.nombre)}</b><small>Lugar · ${esc(p.municipio || p.provincia || p.comunidad)}</small></span></button>`);
+  for (const s of D.species) if (norm(s.nombre + ' ' + s.cientifico).includes(q)) r.push(`<button type="button" data-r="sp:${s.id}"><i style="${bgMini(spPhoto(s.id))}"></i><span><b>${esc(s.nombre)}</b><small>Especie</small></span></button>`);
   for (const c of D.cotos) if (norm(c.nombre + ' ' + c.rio_o_embalse + ' ' + c.municipio).includes(q)) r.push(`<button type="button" data-r="coto:${esc(c.comunidad)}"><i></i><span><b>${esc(c.nombre)}</b><small>Coto · ${esc(c.provincia || '')}</small></span></button>`);
   return r.slice(0, 30).join('') || '<p class="mut">Nada coincide. Prueba con el nombre del río, del embalse o del pueblo.</p>';
 }

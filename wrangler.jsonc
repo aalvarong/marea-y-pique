@@ -2,7 +2,7 @@
   // Publicar: node build/dist.js && npx wrangler deploy
   "name": "marea-y-pique",
   "compatibility_date": "2026-12-08",
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   "workers_dev": true, // la dirección antigua sigue funcionando
   "routes": [
     { "pattern": "mareaypique.com", "custom_domain": true },

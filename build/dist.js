@@ -13,8 +13,12 @@ if (S.adsense && !legal) stop('para usar anuncios rellena titular y email en js/
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-for (const f of ['index.html', 'manifest.webmanifest', 'js', 'fonts', 'images', ...(legal ? ['legal.html'] : [])]) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
+for (const f of ['index.html', 'manifest.webmanifest', '404.html', 'robots.txt', 'js', 'fonts', 'images', ...(legal ? ['legal.html'] : [])]) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 fs.rmSync(path.join(out, 'js/live.json'), { force: true });   // copia antigua del tiempo: ya no se usa
+const small = f => ['mini', 'media'].filter(d => !fs.existsSync(path.join(root, 'images', d, f)));
+for (const f of fs.readdirSync(path.join(root, 'images'))) if (/^(sp|pl)-.*\.jpg$/.test(f) && small(f).length) stop('falta la versión pequeña de ' + f + '. Ejecuta: python build/photos.py');
+const today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mareaypique.com/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
 if (S.adsense) {
   const f = path.join(out, 'index.html');
   const code = `<meta name="google-adsense-account" content="${S.adsense}">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${S.adsense}" crossorigin="anonymous"></script>\n</head>`;
@@ -26,7 +30,7 @@ if (!legal) console.log('Aviso: falta titular o email en js/site.js; legal.html 
 
 // ---------- modo sin conexión
 const read = f => fs.readFileSync(path.join(out, f)), hash = fs2 => { const h = require('crypto').createHash('sha256'); for (const f of fs2) h.update(f).update(read(f)); return h.digest('hex').slice(0, 10); };
-const list = d => fs.readdirSync(path.join(out, d)).sort().map(f => d + '/' + f);
+const list = d => fs.readdirSync(path.join(out, d), { withFileTypes: true }).filter(e => e.isFile()).map(e => d + '/' + e.name).sort();
 if (process.argv.includes('--sin-offline')) {
   fs.writeFileSync(path.join(out, 'sw.js'), `self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('myp-')&&k!=='myp-data')await caches.delete(k);await self.registration.unregister();for(const c of await self.clients.matchAll({type:'window'}))c.navigate(c.url)})()));\n`);
@@ -35,7 +39,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await 
 } else {
   const f = path.join(out, 'index.html'), day = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('<span id="f-ver"></span>', `<span id="f-ver"> Versión del ${day}.</span>`));
-  const fotos = list('images'), icons = fotos.filter(x => /icon-/.test(x));
+  const fotos = [...list('images'), ...list('images/mini'), ...list('images/media')], icons = fotos.filter(x => /icon-/.test(x));
   const web = ['index.html', ...(legal ? ['legal.html'] : []), 'manifest.webmanifest', ...list('js').filter(x => x.endsWith('.js')), ...list('fonts').filter(x => x.endsWith('.woff2')), ...icons];
   const tpl = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
   const version = require('crypto').createHash('sha256').update(tpl + hash(web)).digest('hex').slice(0, 10);

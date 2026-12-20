@@ -33,3 +33,7 @@ Las fotos son de Wikimedia Commons con licencias libres (CC BY, CC BY-SA, CC0 o 
 ## Modo sin conexión
 
 `node build/dist.js` genera `dist/sw.js` a partir de `build/sw.js`. Cada cambio publicado crea una versión nueva, que los móviles descargan y activan solos. La última previsión se guarda en el dispositivo. Para probarlo: `node build/dist.js && node build/serve.js dist 8766`. Para retirarlo de todos los móviles: `node build/dist.js --sin-offline` y publicar.
+
+## Fotos
+
+Al añadir o cambiar fotos de `images/`, ejecuta `python build/photos.py` para crear sus versiones pequeñas (`mini` y `media`). Si falta alguna, `node build/dist.js` avisa y no genera la web.

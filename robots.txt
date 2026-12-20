@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mareaypique.com/sitemap.xml
